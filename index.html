@@ -957,9 +957,31 @@
       <div class="fieldrow"><span class="k">Type</span><span class="v">StructProperty</span></div>
       <div class="fieldrow"><span class="k">Variant</span><span class="v">CustomEffectParameter</span></div>
       <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée.</p>
+      <p>Après les index 4 et 5, <strong>répéter la même opération</strong> pour créer les index 6 à 19 : sur chaque nouvelle ligne <code class="mono">*</code>, saisir le numéro d'index comme Name, puis :</p>
+      <table>
+        <thead>
+          <tr><th>Index créé</th><th>Name</th><th>Type</th><th>Variant</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">6</td><td class="mono">6</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">7</td><td class="mono">7</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">8</td><td class="mono">8</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">9</td><td class="mono">9</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">10</td><td class="mono">10</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">11</td><td class="mono">11</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">12</td><td class="mono">12</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">13</td><td class="mono">13</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">14</td><td class="mono">14</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">15</td><td class="mono">15</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">16</td><td class="mono">16</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">17</td><td class="mono">17</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">18</td><td class="mono">18</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">19</td><td class="mono">19</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        </tbody>
+      </table>
       <div class="callout info">
         <p class="callout-title">✔ Résultat attendu</p>
-        <p>Après les index 4 et 5, <strong>répéter la même opération</strong> pour créer les index 6 à 19 : le tableau de la section 2 liste les 16 effets du build. L'arbre à gauche doit indiquer au final <code>CustomEffectParameters (20)</code> — les 16 structures créées (index 4 à 19) sont vides, chacune notée <code>(0)</code>.</p>
+        <p>L'arbre à gauche doit indiquer au final <code>CustomEffectParameters (20)</code> — les 16 structures créées (index 4 à 19) sont vides, chacune notée <code>(0)</code>.</p>
       </div>
     </div>
 
@@ -1003,12 +1025,244 @@
       <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.409</span></div>
       <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">5 (2)</code>.</p>
 
-      <h3 style="font-size:1rem">C. Répéter pour les index 6 à 19</h3>
-      <p>Pour chaque entrée restante du build (index 6 à 19), même opération que ci-dessus, en suivant le tableau de la section 2 :</p>
+      <h3 style="font-size:1rem">C. Remplir l'index 6 (Vol de vie)</h3>
       <ol>
-        <li><strong>Effect</strong> — <code class="inline">ObjectProperty</code>, avec le <strong>Variant</strong> indiqué dans le tableau de la section 2 (il pointe vers la classe <code class="inline">_C</code> de l'effet, importée à l'étape 2).</li>
-        <li><strong>Value</strong> — <code class="inline">FloatProperty</code>, avec la <strong>Value</strong> du tableau (règle observée : <code class="inline">Value = % ÷ 220</code>, négatif = réduction).</li>
+        <li>Sélectionner <code class="mono">6 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
       </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-25</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_ItemLifestealMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">6 (2)</code>.</p>
+      <h3 style="font-size:1rem">D. Remplir l'index 7 (Coût des capacités de focus)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">7 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-27</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_VampireFocusAbilityCostMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">7 (2)</code>.</p>
+      <h3 style="font-size:1rem">E. Remplir l'index 8 (Charges de focus par coup)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">8 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-29</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_FocusChargesOnHitRegenMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.455</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">8 (2)</code>.</p>
+      <h3 style="font-size:1rem">F. Remplir l'index 9 (Coût d'endurance des attaques)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">9 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-31</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_AttackStaminaCostMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">9 (2)</code>.</p>
+      <h3 style="font-size:1rem">G. Remplir l'index 10 (Coût d'endurance de l'esquive)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">10 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-33</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_DodgeStaminaCostMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">10 (2)</code>.</p>
+      <h3 style="font-size:1rem">H. Remplir l'index 11 (Coût d'endurance du blocage)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">11 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-35</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_OmniblockStaminaCostMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">11 (2)</code>.</p>
+      <h3 style="font-size:1rem">I. Remplir l'index 12 (Endurance maximale)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">12 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-37</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_StaminaAmountMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">12 (2)</code>.</p>
+      <h3 style="font-size:1rem">J. Remplir l'index 13 (Fenêtre de parade)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">13 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-39</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_ParryWindowMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">13 (2)</code>.</p>
+      <h3 style="font-size:1rem">K. Remplir l'index 14 (Endurance restaurée à la parade)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">14 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-41</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_ParryStaminaRestoreMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.455</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">14 (2)</code>.</p>
+      <h3 style="font-size:1rem">L. Remplir l'index 15 (Charges de focus à la parade)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">15 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-43</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_FocusChargesOnParryRegenMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.455</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">15 (2)</code>.</p>
+      <h3 style="font-size:1rem">M. Remplir l'index 16 (Coût des sorts)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">16 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-45</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_MagicCostMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">16 (2)</code>.</p>
+      <h3 style="font-size:1rem">N. Remplir l'index 17 (Dégâts magiques)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">17 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-47</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_MagicDamageMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">17 (2)</code>.</p>
+      <h3 style="font-size:1rem">O. Remplir l'index 18 (Résistance magique)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">18 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-49</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_MagicResistanceMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">18 (2)</code>.</p>
+      <h3 style="font-size:1rem">P. Remplir l'index 19 (Recharge des sorts)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">19 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-51</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_SpellCooldownMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">19 (2)</code>.</p>
       <div class="callout info">
         <p class="callout-title">✔ Résultat attendu</p>
         <p>À la fin, chaque nœud de 4 à 19 affiche <code class="mono">(2)</code> enfants, et l'arbre indique <code class="mono">CustomEffectParameters (20)</code>.</p>
@@ -1150,8 +1404,9 @@
          · v2.22 section 7 : catalogue complet des 34 effets GE_ + recettes rapides (FR/EN)
          · v2.23 sections 2/4/7 : build étendu à 16 effets (10 demandés) + catalogue au format tableau continuation, échelle Value = % ÷ 220 (FR/EN)
          · v2.24 annexe section 7 restaurée + section 8 continuation du tableau (index 20-33) + 4 effets magie dans le tableau principal (FR/EN)
-         · v2.25 continuation déplacée sur une page dédiée (imports + entrées des 14 effets) + section 3 extraction to-legacy & mapping UE4SS + cohérence sections 2/4/5 avec le build 20 entrées (FR/EN) -->
-    <p>Guide de référence — Modding d'arme · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.25</p>
+         · v2.25 continuation déplacée sur une page dédiée (imports + entrées des 14 effets) + section 3 extraction to-legacy & mapping UE4SS + cohérence sections 2/4/5 avec le build 20 entrées (FR/EN)
+         · v2.26 étapes 4 et 5 détaillées pour les 16 effets : table de création des structures 6-19 + remplissages explicites C à P (FR/EN) -->
+    <p>Guide de référence — Modding d'arme · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.26</p>
   </footer>
 </div>
 
@@ -1556,7 +1811,33 @@
       <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter.</p>
       <div class="callout info">
         <p class="callout-title">✔ Expected result</p>
-        <p>The tree on the left now shows <code>CustomEffectParameters (6)</code> with <code>4 (0)</code> and <code>5 (0)</code> — structs created but empty. After indexes 4 and 5, <strong>repeat the same operation</strong> to create indexes 6 to 19: the section 2 table lists the build's 16 effects. The tree must finally show <code>CustomEffectParameters (20)</code> — the 16 created structs (indexes 4 to 19) are empty, each marked <code>(0)</code>.</p>
+        <p>The tree on the left now shows <code>CustomEffectParameters (6)</code> with <code>4 (0)</code> and <code>5 (0)</code> — structs created but empty. After indexes 4 and 5, <strong>repeat the same operation</strong> to create indexes 6 to 19: on each new <code class="mono">*</code> row, type the index number as Name, then:</p>
+      </div>
+      <p>After indexes 4 and 5, <strong>repeat the same operation</strong> to create indexes 6 to 19: on each new <code class="mono">*</code> row, type the index number as Name, then:</p>
+      <table>
+        <thead>
+          <tr><th>Index created</th><th>Name</th><th>Type</th><th>Variant</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">6</td><td class="mono">6</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">7</td><td class="mono">7</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">8</td><td class="mono">8</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">9</td><td class="mono">9</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">10</td><td class="mono">10</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">11</td><td class="mono">11</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">12</td><td class="mono">12</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">13</td><td class="mono">13</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">14</td><td class="mono">14</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">15</td><td class="mono">15</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">16</td><td class="mono">16</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">17</td><td class="mono">17</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">18</td><td class="mono">18</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">19</td><td class="mono">19</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        </tbody>
+      </table>
+      <div class="callout info">
+        <p class="callout-title">✔ Expected result</p>
+        <p>The tree must finally show <code>CustomEffectParameters (20)</code> — the 16 created structs (indexes 4 to 19) are empty, each marked <code>(0)</code>.</p>
       </div>
     </div>
 
@@ -1600,12 +1881,244 @@
       <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.409</span></div>
       <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">5 (2)</code>.</p>
 
-      <h3 style="font-size:1rem">C. Repeat for indexes 6 to 19</h3>
-      <p>For each remaining entry of the build (indexes 6 to 19), same operation as above, following the section 2 table:</p>
+      <h3 style="font-size:1rem">C. Fill in index 6 (Lifesteal)</h3>
       <ol>
-        <li><strong>Effect</strong> — <code class="inline">ObjectProperty</code>, with the <strong>Variant</strong> given in the section 2 table (it points to the effect's <code class="inline">_C</code> class, imported in step 2).</li>
-        <li><strong>Value</strong> — <code class="inline">FloatProperty</code>, with the table's <strong>Value</strong> (observed rule: <code class="inline">Value = % ÷ 220</code>, negative = reduction).</li>
+        <li>Select <code class="mono">6 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
       </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-25</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_ItemLifestealMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">6 (2)</code>.</p>
+      <h3 style="font-size:1rem">D. Fill in index 7 (Focus ability cost)</h3>
+      <ol>
+        <li>Select <code class="mono">7 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-27</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_VampireFocusAbilityCostMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">7 (2)</code>.</p>
+      <h3 style="font-size:1rem">E. Fill in index 8 (Focus charges per hit)</h3>
+      <ol>
+        <li>Select <code class="mono">8 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-29</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_FocusChargesOnHitRegenMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.455</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">8 (2)</code>.</p>
+      <h3 style="font-size:1rem">F. Fill in index 9 (Attack stamina cost)</h3>
+      <ol>
+        <li>Select <code class="mono">9 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-31</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_AttackStaminaCostMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">9 (2)</code>.</p>
+      <h3 style="font-size:1rem">G. Fill in index 10 (Dodge stamina cost)</h3>
+      <ol>
+        <li>Select <code class="mono">10 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-33</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_DodgeStaminaCostMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">10 (2)</code>.</p>
+      <h3 style="font-size:1rem">H. Fill in index 11 (Block stamina cost)</h3>
+      <ol>
+        <li>Select <code class="mono">11 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-35</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_OmniblockStaminaCostMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">11 (2)</code>.</p>
+      <h3 style="font-size:1rem">I. Fill in index 12 (Maximum stamina)</h3>
+      <ol>
+        <li>Select <code class="mono">12 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-37</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_StaminaAmountMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">12 (2)</code>.</p>
+      <h3 style="font-size:1rem">J. Fill in index 13 (Parry window)</h3>
+      <ol>
+        <li>Select <code class="mono">13 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-39</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_ParryWindowMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">13 (2)</code>.</p>
+      <h3 style="font-size:1rem">K. Fill in index 14 (Stamina restored on parry)</h3>
+      <ol>
+        <li>Select <code class="mono">14 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-41</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_ParryStaminaRestoreMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.455</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">14 (2)</code>.</p>
+      <h3 style="font-size:1rem">L. Fill in index 15 (Focus charges on parry)</h3>
+      <ol>
+        <li>Select <code class="mono">15 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-43</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_FocusChargesOnParryRegenMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.455</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">15 (2)</code>.</p>
+      <h3 style="font-size:1rem">M. Fill in index 16 (Spell cost)</h3>
+      <ol>
+        <li>Select <code class="mono">16 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-45</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_MagicCostMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">16 (2)</code>.</p>
+      <h3 style="font-size:1rem">N. Fill in index 17 (Magic damage)</h3>
+      <ol>
+        <li>Select <code class="mono">17 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-47</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_MagicDamageMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">17 (2)</code>.</p>
+      <h3 style="font-size:1rem">O. Fill in index 18 (Magic resistance)</h3>
+      <ol>
+        <li>Select <code class="mono">18 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-49</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_MagicResistanceMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">18 (2)</code>.</p>
+      <h3 style="font-size:1rem">P. Fill in index 19 (Spell cooldown)</h3>
+      <ol>
+        <li>Select <code class="mono">19 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-51</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_SpellCooldownMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">19 (2)</code>.</p>
       <div class="callout info">
         <p class="callout-title">✔ Expected result</p>
         <p>At the end, every node from 4 to 19 shows <code class="mono">(2)</code> children, and the tree displays <code class="mono">CustomEffectParameters (20)</code>.</p>
@@ -1739,7 +2252,7 @@
   </section>
 
   <footer class="site">
-    <p>Reference guide — Weapon modding · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.25</p>
+    <p>Reference guide — Weapon modding · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.26</p>
   </footer>
 </div>
 
