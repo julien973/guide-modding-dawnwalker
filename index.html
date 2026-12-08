@@ -743,7 +743,7 @@
   <section class="section" id="s2-fr">
     <h2><span class="num">2</span> Tableau récapitulatif des statistiques</h2>
     <div class="card">
-    <p>État final visé du tableau <code class="inline">CustomEffectParameters</code> après modification :</p>
+    <p>État final visé du tableau <code class="inline">CustomEffectParameters</code> après modification — build complet à <strong>16 entrées</strong> : les 6 d'origine, puis les 10 effets demandés (vol de vie, charges de focus, endurance, parade). Les valeurs sont des exemples : ajuste-les à ta guise :</p>
     <table>
       <thead>
         <tr><th>Index</th><th>Statistique visée</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
@@ -755,8 +755,22 @@
         <tr><td class="mono">3</td><td>Damage vs Supernatural +90 %</td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono">0.409</td></tr>
         <tr class="highlight"><td class="mono">4</td><td><strong>Damage vs Mortals +90 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-21</span></td><td class="mono"><strong>0.409</strong></td></tr>
         <tr class="highlight"><td class="mono">5</td><td><strong>Damage vs Animals +90 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-23</span></td><td class="mono"><strong>0.409</strong></td></tr>
+        <tr class="highlight"><td class="mono">6</td><td><strong>Vol de vie +50 %</strong></td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono"><span class="pill new">-25</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">7</td><td><strong>Coût des capacités de focus −50 %</strong></td><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td><td class="mono"><span class="pill new">-27</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">8</td><td><strong>Charges de focus par coup +100 %</strong></td><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td><td class="mono"><span class="pill new">-29</span></td><td class="mono"><strong>0.455</strong></td></tr>
+        <tr class="highlight"><td class="mono">9</td><td><strong>Coût d'endurance des attaques −50 %</strong></td><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-31</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">10</td><td><strong>Coût d'endurance de l'esquive −50 %</strong></td><td class="mono">GE_DodgeStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-33</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">11</td><td><strong>Coût d'endurance du blocage −50 %</strong></td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-35</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">12</td><td><strong>Endurance maximale +50 %</strong></td><td class="mono">GE_StaminaAmountMultiplier_C</td><td class="mono"><span class="pill new">-37</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">13</td><td><strong>Fenêtre de parade +50 %</strong></td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono"><span class="pill new">-39</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">14</td><td><strong>Endurance restaurée à la parade +100 %</strong></td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td class="mono"><span class="pill new">-41</span></td><td class="mono"><strong>0.455</strong></td></tr>
+        <tr class="highlight"><td class="mono">15</td><td><strong>Charges de focus à la parade +100 %</strong></td><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td><td class="mono"><span class="pill new">-43</span></td><td class="mono"><strong>0.455</strong></td></tr>
       </tbody>
     </table>
+    <div class="callout warn">
+      <p class="callout-title">📌 Échelle des valeurs</p>
+      <p>Règle observée sur cet asset : <code class="inline">Value = pourcentage ÷ 220</code> (0.227 = +50 %, 0.409 = +90 %, −0.364 = −80 %). Une valeur <strong>négative</strong> = une réduction. Les Variant des entrées 6 à 15 supposent que tu continues les imports selon le motif de la section 4 (2 lignes par effet, de −24 à −43) ; UAssetGUI recalcule les index réels selon ta table d'imports.</p>
+    </div>
     <div class="callout warn">
       <p class="callout-title">📌 Note technique</p>
       <p>Dans les fichiers internes du jeu, la catégorie des humains/mortels est nommée <strong><code>Untouched</code></strong>. N'utilise jamais de nom inventé comme <code>DamageVsMortals</code>.</p>
@@ -810,13 +824,13 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">2</span> Ajout des 4 imports dans l'Import Data</h3>
-      <p>Pour qu'Unreal Engine sache quelles classes charger, il faut déclarer chaque classe Blueprint (<code class="inline">BlueprintGeneratedClass</code>) <strong>ET</strong> son package parent (<code class="inline">Package</code>).</p>
+      <h3><span class="stepnum">2</span> Ajout des imports dans l'Import Data (motif : 2 lignes par effet)</h3>
+      <p>Pour qu'Unreal Engine sache quelles classes charger, il faut déclarer chaque classe Blueprint (<code class="inline">BlueprintGeneratedClass</code>) <strong>ET</strong> son package parent (<code class="inline">Package</code>). Le tableau ci-dessous montre l'<strong>état final complet</strong> du build à 16 effets : les 4 lignes des deux premiers effets (Mortels, Animaux), puis les 20 lignes des 10 effets suivants (vol de vie, charges de focus, endurance, parade).</p>
       <ol>
         <li>Ouvrir <code class="inline">ITM_Weapon_SwordDawnwalker5a.uasset</code> dans UAssetGUI.</li>
         <li>Dans le panneau de gauche, cliquer sur <strong>Import Data</strong>.</li>
         <li>Faire défiler jusqu'à la dernière ligne existante (index <code class="mono">-19</code>).</li>
-        <li>Sur la ligne vide tout en bas (marquée <code class="mono">*</code>), ajouter successivement les 4 entrées :</li>
+        <li>Sur la ligne vide tout en bas (marquée <code class="mono">*</code>), ajouter successivement toutes les entrées du tableau :</li>
       </ol>
       <table>
         <thead>
@@ -827,12 +841,33 @@
           <tr><td class="mono">-21</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-20</td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td></tr>
           <tr><td class="mono">-22</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstAnimalsMultiplier</td></tr>
           <tr><td class="mono">-23</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-22</td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td></tr>
+          <tr><td class="mono">-24</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ItemLifestealMultiplier</td></tr>
+          <tr><td class="mono">-25</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-24</td><td class="mono">GE_ItemLifestealMultiplier_C</td></tr>
+          <tr><td class="mono">-26</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_VampireFocusAbilityCostMultiplier</td></tr>
+          <tr><td class="mono">-27</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-26</td><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td></tr>
+          <tr><td class="mono">-28</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_FocusChargesOnHitRegenMultiplier</td></tr>
+          <tr><td class="mono">-29</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-28</td><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td></tr>
+          <tr><td class="mono">-30</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_AttackStaminaCostMultiplier</td></tr>
+          <tr><td class="mono">-31</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-30</td><td class="mono">GE_AttackStaminaCostMultiplier_C</td></tr>
+          <tr><td class="mono">-32</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DodgeStaminaCostMultiplier</td></tr>
+          <tr><td class="mono">-33</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-32</td><td class="mono">GE_DodgeStaminaCostMultiplier_C</td></tr>
+          <tr><td class="mono">-34</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_OmniblockStaminaCostMultiplier</td></tr>
+          <tr><td class="mono">-35</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-34</td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td></tr>
+          <tr><td class="mono">-36</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_StaminaAmountMultiplier</td></tr>
+          <tr><td class="mono">-37</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-36</td><td class="mono">GE_StaminaAmountMultiplier_C</td></tr>
+          <tr><td class="mono">-38</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryWindowMultiplier</td></tr>
+          <tr><td class="mono">-39</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-38</td><td class="mono">GE_ParryWindowMultiplier_C</td></tr>
+          <tr><td class="mono">-40</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryStaminaRestoreMultiplier</td></tr>
+          <tr><td class="mono">-41</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-40</td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td></tr>
+          <tr><td class="mono">-42</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_FocusChargesOnParryRegenMultiplier</td></tr>
+          <tr><td class="mono">-43</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-42</td><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td></tr>
         </tbody>
       </table>
       <p><strong>Explications techniques des champs :</strong></p>
       <ul>
         <li><strong>OuterIndex</strong> — Lie la classe à son dossier/package parent. La ligne <code class="mono">-21</code> a un <code class="inline">OuterIndex</code> de <code class="mono">-20</code> pour indiquer qu'elle appartient au package de la ligne <code class="mono">-20</code>.</li>
         <li><strong>Suffixe <code>_C</code></strong> — Désigne la classe Blueprint générée nécessaire à l'exécution GAS.</li>
+        <li><strong>Motif répétable</strong> — Pour tout effet supplémentaire (voir le catalogue de la section 7), même opération : 1 ligne Package + 1 ligne classe <code class="inline">_C</code>, puis une entrée <code class="inline">CustomEffectParameters</code> (répéter les étapes 4 et 5 pour chacun).</li>
       </ul>
       <div class="callout warn">
         <p class="callout-title">🚫 Ne jamais utiliser le préfixe <code>Default__…</code></p>
@@ -844,7 +879,7 @@
       <h3><span class="stepnum">3</span> Contrôle automatique du Name Map</h3>
       <p>Cliquer sur <strong>Name Map</strong> dans le menu de gauche :</p>
       <ul>
-        <li>Vérifier que les 4 nouvelles chaînes de texte figurent bien tout en bas de la table (ex. indices <code class="mono">76</code> à <code class="mono">79</code>).</li>
+        <li>Vérifier que toutes les nouvelles chaînes de texte figurent bien tout en bas de la table (ex. indices <code class="mono">76</code> à <code class="mono">79</code> pour les deux premiers effets).</li>
       </ul>
       <div class="callout tip">
         <p class="callout-title">💡 Bon à savoir</p>
@@ -988,46 +1023,30 @@
   <section class="section" id="s7-fr">
     <h2><span class="num">7</span> Annexe — Catalogue des effets GE_</h2>
     <div class="card">
-    <p>Catalogue des effets <code class="inline">GE_...</code> disponibles dans <code class="inline">/Game/_Dawnwalker/Stats/CustomItemModifiers/</code>, relevé dans FModel sur la version 1.2 du jeu. Pour ajouter l'un de ces effets à une arme, suis la <a href="#s4-fr">section 4</a> : deux imports par effet (le Package parent, puis la classe <code class="inline">..._C</code>), puis une entrée dans <code class="inline">CustomEffectParameters</code>.</p>
+    <p>Catalogue des effets <code class="inline">GE_...</code> disponibles dans <code class="inline">/Game/_Dawnwalker/Stats/CustomItemModifiers/</code>, relevé dans FModel sur la version 1.2 du jeu. Ce tableau <strong>continue le tableau de la section 2</strong> : les index 0 à 15 y sont déjà pris (6 effets d'origine + 10 effets demandés), la suite reprend à l'index 16. Pour chaque effet : 2 imports (Package + classe <code class="inline">_C</code>) selon le motif de la section 4, puis une entrée <code class="inline">CustomEffectParameters</code>. Les Variant supposent que les imports continuent après −43 ; les Value sont des exemples au format <code class="inline">Value = % ÷ 220</code>.</p>
     <table>
       <thead>
-        <tr><th>Effet (classe)</th><th>Catégorie</th><th>Effet probable</th></tr>
+        <tr><th>Index</th><th>Statistique visée (exemple)</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td>Endurance</td><td>Coût en endurance de chaque attaque</td></tr>
-        <tr><td class="mono">GE_BloodAmountPerSegmentMultiplier_C</td><td>Sang</td><td>Quantité de sang par segment de jauge</td></tr>
-        <tr><td class="mono">GE_BloodDrinkingRestorationMultiplier_C</td><td>Sang</td><td>Restauration obtenue en buvant le sang</td></tr>
-        <tr><td class="mono">GE_BloodPercentRegenPerSecond_C</td><td>Sang</td><td>Régénération de sang par seconde (%)</td></tr>
-        <tr><td class="mono">GE_ClawsCriticalHitChanceMultiplier_C</td><td>Griffes</td><td>Chances de coup critique des griffes</td></tr>
-        <tr><td class="mono">GE_ClawsCriticalHitDamageMultiplier_C</td><td>Griffes</td><td>Dégâts des coups critiques des griffes</td></tr>
-        <tr><td class="mono">GE_ClawsDamageMultiplier_C</td><td>Griffes</td><td>Dégâts des griffes</td></tr>
-        <tr><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td>Dégâts</td><td>Dégâts contre les animaux</td></tr>
-        <tr><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td>Dégâts</td><td>Dégâts contre les Surnaturels (Corrupted)</td></tr>
-        <tr><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td>Dégâts</td><td>Dégâts contre les humains (Untouched)</td></tr>
-        <tr><td class="mono">GE_DodgeStaminaCostMultiplier_C</td><td>Endurance</td><td>Coût en endurance de l'esquive</td></tr>
-        <tr><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td>Focus</td><td>Régénération active des charges de focus</td></tr>
-        <tr><td class="mono">GE_FocusChargesOnBlockRegenMultiplier_C</td><td>Focus</td><td>Charges de focus régénérées lors d'un blocage</td></tr>
-        <tr><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td><td>Focus</td><td>Charges de focus régénérées à chaque coup porté</td></tr>
-        <tr><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td><td>Focus / Parade</td><td>Charges de focus régénérées à la parade</td></tr>
-        <tr><td class="mono">GE_FocusChargesPassiveRegenMultiplier_C</td><td>Focus</td><td>Régénération passive des charges de focus</td></tr>
-        <tr><td class="mono">GE_HealthAmountMultiplier_C</td><td>Vie</td><td>Vie maximale</td></tr>
-        <tr><td class="mono">GE_HealthRegen_C</td><td>Vie</td><td>Régénération de vie</td></tr>
-        <tr><td class="mono">GE_ItemLifestealMultiplier_C</td><td>Vol de vie</td><td>Vol de vie de l'objet (soins par dégâts infligés)</td></tr>
-        <tr><td class="mono">GE_MagicCostMultiplier_C</td><td>Magie</td><td>Coût des sorts</td></tr>
-        <tr><td class="mono">GE_MagicDamageMultiplier_C</td><td>Magie</td><td>Dégâts magiques</td></tr>
-        <tr><td class="mono">GE_MagicResistanceMultiplier_C</td><td>Magie</td><td>Résistance magique</td></tr>
-        <tr><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td>Dégâts</td><td>Chances de coup critique en mêlée</td></tr>
-        <tr><td class="mono">GE_MeleeDamageMultiplier_C</td><td>Dégâts</td><td>Dégâts en mêlée</td></tr>
-        <tr><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td>Endurance</td><td>Coût en endurance du blocage</td></tr>
-        <tr><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td>Parade</td><td>Endurance restaurée après une parade</td></tr>
-        <tr><td class="mono">GE_ParryWindowMultiplier_C</td><td>Parade</td><td>Fenêtre de parade (temps pour réussir la parade)</td></tr>
-        <tr><td class="mono">GE_PhysicalDamageReductionPercentage_C</td><td>Défense</td><td>Réduction des dégâts physiques (%)</td></tr>
-        <tr><td class="mono">GE_SpellCooldownMultiplier_C</td><td>Magie</td><td>Temps de recharge des sorts</td></tr>
-        <tr><td class="mono">GE_StaminaAmountMultiplier_C</td><td>Endurance</td><td>Endurance maximale</td></tr>
-        <tr><td class="mono">GE_SwordCritDamageMultiplier_C</td><td>Dégâts</td><td>Dégâts des coups critiques à l'épée</td></tr>
-        <tr><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td>Dégâts</td><td>Temps de recharge des compétences d'épée</td></tr>
-        <tr><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td><td>Focus</td><td>Coût en charges des capacités de focus du vampire</td></tr>
-        <tr><td class="mono">GE_VampireSkillCooldownMultiplier_C</td><td>Vampire</td><td>Temps de recharge des compétences du vampire</td></tr>
+        <tr><td class="mono">16</td><td>Sang par segment +50 %</td><td class="mono">GE_BloodAmountPerSegmentMultiplier_C</td><td class="mono">-45</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">17</td><td>Restauration en buvant le sang +50 %</td><td class="mono">GE_BloodDrinkingRestorationMultiplier_C</td><td class="mono">-47</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">18</td><td>Régénération de sang par seconde +100 %</td><td class="mono">GE_BloodPercentRegenPerSecond_C</td><td class="mono">-49</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">19</td><td>Griffes : chances de critique +50 %</td><td class="mono">GE_ClawsCriticalHitChanceMultiplier_C</td><td class="mono">-51</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">20</td><td>Griffes : dégâts critiques +50 %</td><td class="mono">GE_ClawsCriticalHitDamageMultiplier_C</td><td class="mono">-53</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">21</td><td>Griffes : dégâts +50 %</td><td class="mono">GE_ClawsDamageMultiplier_C</td><td class="mono">-55</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">22</td><td>Régénération active des charges +100 %</td><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td class="mono">-57</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">23</td><td>Charges de focus au blocage +100 %</td><td class="mono">GE_FocusChargesOnBlockRegenMultiplier_C</td><td class="mono">-59</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">24</td><td>Régénération passive des charges +100 %</td><td class="mono">GE_FocusChargesPassiveRegenMultiplier_C</td><td class="mono">-61</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">25</td><td>Vie maximale +50 %</td><td class="mono">GE_HealthAmountMultiplier_C</td><td class="mono">-63</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">26</td><td>Régénération de vie +100 %</td><td class="mono">GE_HealthRegen_C</td><td class="mono">-65</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">27</td><td>Coût des sorts −50 %</td><td class="mono">GE_MagicCostMultiplier_C</td><td class="mono">-67</td><td class="mono">-0.227</td></tr>
+        <tr><td class="mono">28</td><td>Dégâts magiques +50 %</td><td class="mono">GE_MagicDamageMultiplier_C</td><td class="mono">-69</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">29</td><td>Résistance magique +50 %</td><td class="mono">GE_MagicResistanceMultiplier_C</td><td class="mono">-71</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">30</td><td>Dégâts en mêlée +50 %</td><td class="mono">GE_MeleeDamageMultiplier_C</td><td class="mono">-73</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">31</td><td>Réduction des dégâts physiques</td><td class="mono">GE_PhysicalDamageReductionPercentage_C</td><td class="mono">-75</td><td class="mono">à tester</td></tr>
+        <tr><td class="mono">32</td><td>Recharge des sorts −50 %</td><td class="mono">GE_SpellCooldownMultiplier_C</td><td class="mono">-77</td><td class="mono">-0.227</td></tr>
+        <tr><td class="mono">33</td><td>Recharge des compétences du vampire −50 %</td><td class="mono">GE_VampireSkillCooldownMultiplier_C</td><td class="mono">-79</td><td class="mono">-0.227</td></tr>
       </tbody>
     </table>
     <div class="callout warn">
@@ -1042,7 +1061,8 @@
     </div>
     <div class="callout warn">
       <p class="callout-title">⚠️ Précautions</p>
-      <p>Les descriptions sont déduites des noms d'assets : confirme-les en jeu avant de publier un mod. La liste correspond au jeu 1.2 et peut évoluer avec les mises à jour — vérifie dans FModel (recherche <code class="inline">GE_</code>) après chaque patch.</p>
+      <p>Les descriptions sont déduites des noms d'assets : confirme-les en jeu avant de publier un mod. L'échelle <code class="inline">Value = % ÷ 220</code> est déduite des valeurs observées (+50 % → 0.227, +90 % → 0.409, −80 % → −0.364) : teste en jeu pour les effets non vérifiés, notamment <code class="inline">GE_PhysicalDamageReductionPercentage_C</code> dont le nom suggère un pourcentage direct. La liste correspond au jeu 1.2 et peut évoluer avec les mises à jour — vérifie dans FModel (recherche <code class="inline">GE_</code>) après chaque patch.</p>
+      <p><strong>Dégâts élémentaires</strong> : aucun effet élémentaire (feu, poison, saignement…) n'existe dans <code class="inline">CustomItemModifiers</code> au jeu 1.2. Les dégâts élémentaires passent probablement par un autre système (DamageType) — piste : chercher <code class="inline">DT_</code> ou <code class="inline">Elemental</code> dans FModel.</p>
     </div>
     </div>
   </section>
@@ -1053,8 +1073,9 @@
          · v2.16 wrap des noms de classes · v2.17 lightbox schémas 🔍 + correctif Safari
          · v2.18-2.20 correctifs débordement tableaux desktop (ordre des règles CSS)
          · v2.21 nettoyage du pied de page (détails de version retirés)
-         · v2.22 section 7 : catalogue complet des 34 effets GE_ + recettes rapides (FR/EN) -->
-    <p>Guide de référence — Modding d'arme · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.22</p>
+         · v2.22 section 7 : catalogue complet des 34 effets GE_ + recettes rapides (FR/EN)
+         · v2.23 sections 2/4/7 : build étendu à 16 effets (10 demandés) + catalogue au format tableau continuation, échelle Value = % ÷ 220 (FR/EN) -->
+    <p>Guide de référence — Modding d'arme · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.23</p>
   </footer>
 </div>
 
@@ -1243,7 +1264,7 @@
   <section class="section" id="s2-en">
     <h2><span class="num">2</span> Statistics summary table</h2>
     <div class="card">
-    <p>Target final state of the <code class="inline">CustomEffectParameters</code> array after modification:</p>
+    <p>Target final state of the <code class="inline">CustomEffectParameters</code> array after modification — full build with <strong>16 entries</strong>: the original 6, then the 10 requested effects (lifesteal, focus charges, stamina, parry). Values are examples: adjust them to your liking:</p>
     <table>
       <thead>
         <tr><th>Index</th><th>Target stat</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
@@ -1255,8 +1276,22 @@
         <tr><td class="mono">3</td><td>Damage vs Supernatural +90 %</td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono">0.409</td></tr>
         <tr class="highlight"><td class="mono">4</td><td><strong>Damage vs Mortals +90 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-21</span></td><td class="mono"><strong>0.409</strong></td></tr>
         <tr class="highlight"><td class="mono">5</td><td><strong>Damage vs Animals +90 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-23</span></td><td class="mono"><strong>0.409</strong></td></tr>
+        <tr class="highlight"><td class="mono">6</td><td><strong>Lifesteal +50 %</strong></td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono"><span class="pill new">-25</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">7</td><td><strong>Focus ability cost −50 %</strong></td><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td><td class="mono"><span class="pill new">-27</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">8</td><td><strong>Focus charges per hit +100 %</strong></td><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td><td class="mono"><span class="pill new">-29</span></td><td class="mono"><strong>0.455</strong></td></tr>
+        <tr class="highlight"><td class="mono">9</td><td><strong>Attack stamina cost −50 %</strong></td><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-31</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">10</td><td><strong>Dodge stamina cost −50 %</strong></td><td class="mono">GE_DodgeStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-33</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">11</td><td><strong>Block stamina cost −50 %</strong></td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-35</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">12</td><td><strong>Maximum stamina +50 %</strong></td><td class="mono">GE_StaminaAmountMultiplier_C</td><td class="mono"><span class="pill new">-37</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">13</td><td><strong>Parry window +50 %</strong></td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono"><span class="pill new">-39</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">14</td><td><strong>Stamina restored on parry +100 %</strong></td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td class="mono"><span class="pill new">-41</span></td><td class="mono"><strong>0.455</strong></td></tr>
+        <tr class="highlight"><td class="mono">15</td><td><strong>Focus charges on parry +100 %</strong></td><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td><td class="mono"><span class="pill new">-43</span></td><td class="mono"><strong>0.455</strong></td></tr>
       </tbody>
     </table>
+    <div class="callout warn">
+      <p class="callout-title">📌 Value scale</p>
+      <p>Observed rule on this asset: <code class="inline">Value = percentage ÷ 220</code> (0.227 = +50 %, 0.409 = +90 %, −0.364 = −80 %). A <strong>negative</strong> value = a reduction. The Variants of entries 6 to 15 assume you continue the imports following the section 4 pattern (2 rows per effect, from −24 to −43); UAssetGUI recalculates the real indexes from your import table.</p>
+    </div>
     <div class="callout warn">
       <p class="callout-title">📌 Technical note</p>
       <p>In the game's internal files, the humans/mortals category is named <strong><code>Untouched</code></strong>. Never use an invented name such as <code>DamageVsMortals</code>.</p>
@@ -1310,13 +1345,13 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">2</span> Adding the 4 imports to the Import Data</h3>
-      <p>For Unreal Engine to know which classes to load, each Blueprint class (<code class="inline">BlueprintGeneratedClass</code>) <strong>AND</strong> its parent package (<code class="inline">Package</code>) must be declared.</p>
+      <h3><span class="stepnum">2</span> Adding the imports to the Import Data (pattern: 2 rows per effect)</h3>
+      <p>For Unreal Engine to know which classes to load, each Blueprint class (<code class="inline">BlueprintGeneratedClass</code>) <strong>AND</strong> its parent package (<code class="inline">Package</code>) must be declared. The table below shows the <strong>complete final state</strong> of the 16-effect build: the 4 rows of the first two effects (Mortals, Animals), then the 20 rows of the next 10 effects (lifesteal, focus charges, stamina, parry).</p>
       <ol>
         <li>Open <code class="inline">ITM_Weapon_SwordDawnwalker5a.uasset</code> in UAssetGUI.</li>
         <li>In the left panel, click <strong>Import Data</strong>.</li>
         <li>Scroll down to the last existing row (index <code class="mono">-19</code>).</li>
-        <li>On the empty row at the very bottom (marked <code class="mono">*</code>), add the 4 entries in sequence:</li>
+        <li>On the empty row at the very bottom (marked <code class="mono">*</code>), add all the entries from the table in sequence:</li>
       </ol>
       <table>
         <thead>
@@ -1327,6 +1362,26 @@
           <tr><td class="mono">-21</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-20</td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td></tr>
           <tr><td class="mono">-22</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstAnimalsMultiplier</td></tr>
           <tr><td class="mono">-23</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-22</td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td></tr>
+          <tr><td class="mono">-24</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ItemLifestealMultiplier</td></tr>
+          <tr><td class="mono">-25</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-24</td><td class="mono">GE_ItemLifestealMultiplier_C</td></tr>
+          <tr><td class="mono">-26</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_VampireFocusAbilityCostMultiplier</td></tr>
+          <tr><td class="mono">-27</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-26</td><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td></tr>
+          <tr><td class="mono">-28</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_FocusChargesOnHitRegenMultiplier</td></tr>
+          <tr><td class="mono">-29</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-28</td><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td></tr>
+          <tr><td class="mono">-30</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_AttackStaminaCostMultiplier</td></tr>
+          <tr><td class="mono">-31</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-30</td><td class="mono">GE_AttackStaminaCostMultiplier_C</td></tr>
+          <tr><td class="mono">-32</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DodgeStaminaCostMultiplier</td></tr>
+          <tr><td class="mono">-33</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-32</td><td class="mono">GE_DodgeStaminaCostMultiplier_C</td></tr>
+          <tr><td class="mono">-34</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_OmniblockStaminaCostMultiplier</td></tr>
+          <tr><td class="mono">-35</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-34</td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td></tr>
+          <tr><td class="mono">-36</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_StaminaAmountMultiplier</td></tr>
+          <tr><td class="mono">-37</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-36</td><td class="mono">GE_StaminaAmountMultiplier_C</td></tr>
+          <tr><td class="mono">-38</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryWindowMultiplier</td></tr>
+          <tr><td class="mono">-39</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-38</td><td class="mono">GE_ParryWindowMultiplier_C</td></tr>
+          <tr><td class="mono">-40</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryStaminaRestoreMultiplier</td></tr>
+          <tr><td class="mono">-41</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-40</td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td></tr>
+          <tr><td class="mono">-42</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_FocusChargesOnParryRegenMultiplier</td></tr>
+          <tr><td class="mono">-43</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-42</td><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td></tr>
         </tbody>
       </table>
       <p><strong>Technical explanation of the fields:</strong></p>
@@ -1344,7 +1399,7 @@
       <h3><span class="stepnum">3</span> Automatic Name Map check</h3>
       <p>Click <strong>Name Map</strong> in the left menu:</p>
       <ul>
-        <li>Verify that the 4 new text strings appear at the very bottom of the table (e.g. indexes <code class="mono">76</code> to <code class="mono">79</code>).</li>
+        <li>Verify that all the new text strings appear at the very bottom of the table (e.g. indexes <code class="mono">76</code> to <code class="mono">79</code> for the first two effects).</li>
       </ul>
       <div class="callout tip">
         <p class="callout-title">💡 Good to know</p>
@@ -1488,46 +1543,30 @@
   <section class="section" id="s7-en">
     <h2><span class="num">7</span> Appendix — GE_ effects catalogue</h2>
     <div class="card">
-    <p>Catalogue of the <code class="inline">GE_...</code> effects available in <code class="inline">/Game/_Dawnwalker/Stats/CustomItemModifiers/</code>, collected with FModel on game version 1.2. To add one of these effects to a weapon, follow <a href="#s4-en">section 4</a>: two imports per effect (the parent Package, then the <code class="inline">..._C</code> class), then one entry in <code class="inline">CustomEffectParameters</code>.</p>
+    <p>Catalogue of the <code class="inline">GE_...</code> effects available in <code class="inline">/Game/_Dawnwalker/Stats/CustomItemModifiers/</code>, collected with FModel on game version 1.2. This table <strong>continues the section 2 table</strong>: indexes 0 to 15 are already taken there (6 original effects + 10 requested effects), so the list resumes at index 16. For each effect: 2 imports (Package + <code class="inline">_C</code> class) following the section 4 pattern, then one <code class="inline">CustomEffectParameters</code> entry. Variants assume the imports continue after −43; Values are examples in the <code class="inline">Value = % ÷ 220</code> format.</p>
     <table>
       <thead>
-        <tr><th>Effect (class)</th><th>Category</th><th>Likely effect</th></tr>
+        <tr><th>Index</th><th>Target stat (example)</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td>Stamina</td><td>Stamina cost of each attack</td></tr>
-        <tr><td class="mono">GE_BloodAmountPerSegmentMultiplier_C</td><td>Blood</td><td>Blood amount per gauge segment</td></tr>
-        <tr><td class="mono">GE_BloodDrinkingRestorationMultiplier_C</td><td>Blood</td><td>Restoration from drinking blood</td></tr>
-        <tr><td class="mono">GE_BloodPercentRegenPerSecond_C</td><td>Blood</td><td>Blood regeneration per second (%)</td></tr>
-        <tr><td class="mono">GE_ClawsCriticalHitChanceMultiplier_C</td><td>Claws</td><td>Claws critical hit chance</td></tr>
-        <tr><td class="mono">GE_ClawsCriticalHitDamageMultiplier_C</td><td>Claws</td><td>Claws critical hit damage</td></tr>
-        <tr><td class="mono">GE_ClawsDamageMultiplier_C</td><td>Claws</td><td>Claws damage</td></tr>
-        <tr><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td>Damage</td><td>Damage against animals</td></tr>
-        <tr><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td>Damage</td><td>Damage against the Corrupted (Supernatural)</td></tr>
-        <tr><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td>Damage</td><td>Damage against humans (Untouched)</td></tr>
-        <tr><td class="mono">GE_DodgeStaminaCostMultiplier_C</td><td>Stamina</td><td>Stamina cost of dodging</td></tr>
-        <tr><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td>Focus</td><td>Active regeneration of focus charges</td></tr>
-        <tr><td class="mono">GE_FocusChargesOnBlockRegenMultiplier_C</td><td>Focus</td><td>Focus charges regenerated when blocking</td></tr>
-        <tr><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td><td>Focus</td><td>Focus charges regenerated on each hit</td></tr>
-        <tr><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td><td>Focus / Parry</td><td>Focus charges regenerated on parry</td></tr>
-        <tr><td class="mono">GE_FocusChargesPassiveRegenMultiplier_C</td><td>Focus</td><td>Passive regeneration of focus charges</td></tr>
-        <tr><td class="mono">GE_HealthAmountMultiplier_C</td><td>Health</td><td>Maximum health</td></tr>
-        <tr><td class="mono">GE_HealthRegen_C</td><td>Health</td><td>Health regeneration</td></tr>
-        <tr><td class="mono">GE_ItemLifestealMultiplier_C</td><td>Lifesteal</td><td>Item lifesteal (healing from damage dealt)</td></tr>
-        <tr><td class="mono">GE_MagicCostMultiplier_C</td><td>Magic</td><td>Spell cost</td></tr>
-        <tr><td class="mono">GE_MagicDamageMultiplier_C</td><td>Magic</td><td>Magic damage</td></tr>
-        <tr><td class="mono">GE_MagicResistanceMultiplier_C</td><td>Magic</td><td>Magic resistance</td></tr>
-        <tr><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td>Damage</td><td>Melee critical hit chance</td></tr>
-        <tr><td class="mono">GE_MeleeDamageMultiplier_C</td><td>Damage</td><td>Melee damage</td></tr>
-        <tr><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td>Stamina</td><td>Stamina cost of blocking</td></tr>
-        <tr><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td>Parry</td><td>Stamina restored after a parry</td></tr>
-        <tr><td class="mono">GE_ParryWindowMultiplier_C</td><td>Parry</td><td>Parry window (time to land a parry)</td></tr>
-        <tr><td class="mono">GE_PhysicalDamageReductionPercentage_C</td><td>Defence</td><td>Physical damage reduction (%)</td></tr>
-        <tr><td class="mono">GE_SpellCooldownMultiplier_C</td><td>Magic</td><td>Spell cooldown</td></tr>
-        <tr><td class="mono">GE_StaminaAmountMultiplier_C</td><td>Stamina</td><td>Maximum stamina</td></tr>
-        <tr><td class="mono">GE_SwordCritDamageMultiplier_C</td><td>Damage</td><td>Sword critical hit damage</td></tr>
-        <tr><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td>Damage</td><td>Sword skill cooldown</td></tr>
-        <tr><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td><td>Focus</td><td>Focus-charge cost of vampire focus abilities</td></tr>
-        <tr><td class="mono">GE_VampireSkillCooldownMultiplier_C</td><td>Vampire</td><td>Vampire skill cooldown</td></tr>
+        <tr><td class="mono">16</td><td>Blood per segment +50 %</td><td class="mono">GE_BloodAmountPerSegmentMultiplier_C</td><td class="mono">-45</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">17</td><td>Restoration from drinking blood +50 %</td><td class="mono">GE_BloodDrinkingRestorationMultiplier_C</td><td class="mono">-47</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">18</td><td>Blood regeneration per second +100 %</td><td class="mono">GE_BloodPercentRegenPerSecond_C</td><td class="mono">-49</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">19</td><td>Claws: critical hit chance +50 %</td><td class="mono">GE_ClawsCriticalHitChanceMultiplier_C</td><td class="mono">-51</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">20</td><td>Claws: critical hit damage +50 %</td><td class="mono">GE_ClawsCriticalHitDamageMultiplier_C</td><td class="mono">-53</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">21</td><td>Claws: damage +50 %</td><td class="mono">GE_ClawsDamageMultiplier_C</td><td class="mono">-55</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">22</td><td>Active focus charge regeneration +100 %</td><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td class="mono">-57</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">23</td><td>Focus charges when blocking +100 %</td><td class="mono">GE_FocusChargesOnBlockRegenMultiplier_C</td><td class="mono">-59</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">24</td><td>Passive focus charge regeneration +100 %</td><td class="mono">GE_FocusChargesPassiveRegenMultiplier_C</td><td class="mono">-61</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">25</td><td>Maximum health +50 %</td><td class="mono">GE_HealthAmountMultiplier_C</td><td class="mono">-63</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">26</td><td>Health regeneration +100 %</td><td class="mono">GE_HealthRegen_C</td><td class="mono">-65</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">27</td><td>Spell cost −50 %</td><td class="mono">GE_MagicCostMultiplier_C</td><td class="mono">-67</td><td class="mono">-0.227</td></tr>
+        <tr><td class="mono">28</td><td>Magic damage +50 %</td><td class="mono">GE_MagicDamageMultiplier_C</td><td class="mono">-69</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">29</td><td>Magic resistance +50 %</td><td class="mono">GE_MagicResistanceMultiplier_C</td><td class="mono">-71</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">30</td><td>Melee damage +50 %</td><td class="mono">GE_MeleeDamageMultiplier_C</td><td class="mono">-73</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">31</td><td>Physical damage reduction</td><td class="mono">GE_PhysicalDamageReductionPercentage_C</td><td class="mono">-75</td><td class="mono">to test</td></tr>
+        <tr><td class="mono">32</td><td>Spell cooldown −50 %</td><td class="mono">GE_SpellCooldownMultiplier_C</td><td class="mono">-77</td><td class="mono">-0.227</td></tr>
+        <tr><td class="mono">33</td><td>Vampire skill cooldown −50 %</td><td class="mono">GE_VampireSkillCooldownMultiplier_C</td><td class="mono">-79</td><td class="mono">-0.227</td></tr>
       </tbody>
     </table>
     <div class="callout warn">
@@ -1548,7 +1587,7 @@
   </section>
 
   <footer class="site">
-    <p>Reference guide — Weapon modding · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.22</p>
+    <p>Reference guide — Weapon modding · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.23</p>
   </footer>
 </div>
 
