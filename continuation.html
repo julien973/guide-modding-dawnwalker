@@ -438,6 +438,15 @@
     td.mono.copy-done{background:var(--accent-soft); box-shadow:inset 3px 0 0 0 var(--accent)}
     .fieldrow .v.copy-done{background:var(--accent-soft); border-radius:6px; box-shadow:inset 2px 0 0 0 var(--accent)}
 
+    /* v2.28 — Marques PAR LIGNE : les copy-done vivent sur la ligne en cours
+       (tr d'un tableau, bloc d'effet d'une fiche, bloc pre) ; changer de
+       ligne efface les marques précédentes. Bouton flottant « ↩ Annuler » :
+       défait la dernière action (pose, retrait, ou effacement de la ligne
+       précédente) ; n'apparaît que s'il y a quelque chose à annuler ;
+       masqué à l'impression (déjà couvert par .btn). */
+    #btn-undo{position:fixed; right:1.3rem; bottom:1.3rem; z-index:60; box-shadow:var(--shadow-sm)}
+    #btn-undo[hidden]{display:none}
+
     /* v2.27 — Cartes et étapes repliables : chaque bloc .card / .step porte
        un bouton « Déplier / Replier » et démarre REPLIÉ (page courte).
        Repliée, une carte ne montre que sa première ligne de résumé ; une
@@ -692,7 +701,7 @@
   </section>
 
   <footer class="site">
-    <p>Page complémentaire — Continuation du tableau · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.27 · <a href="index.html">← Retour au guide principal</a></p>
+    <p>Page complémentaire — Continuation du tableau · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.28 · <a href="index.html">← Retour au guide principal</a></p>
   </footer>
 </div>
 
@@ -810,7 +819,7 @@
   </section>
 
   <footer class="site">
-    <p>Companion page — Table continuation · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.27 · <a href="index.html">← Back to the main guide</a></p>
+    <p>Companion page — Table continuation · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.28 · <a href="index.html">← Back to the main guide</a></p>
   </footer>
 </div>
 
@@ -856,6 +865,83 @@
   try { savedTheme = localStorage.getItem('dawnwalker-guide-theme') || 'day'; } catch(e){}
   setTheme(savedTheme);
 
+  /* ---- v2.28 : repère de copie PAR LIGNE ----
+     Les marques copy-done vivent par « ligne » : la ligne (tr) d'un tableau,
+     le bloc d'effet d'une fiche (entre deux titres h3/h4), ou le bloc pre
+     lui-même. Cliquer une cellule d'une autre ligne efface les marques de la
+     ligne précédente ; re-cliquer une cellule marquée retire sa marque ; le
+     bouton flottant « ↩ Annuler » défait la dernière action (pose, retrait,
+     ou restauration de la ligne précédente effacée par erreur). */
+  var copyDoneEls = [];
+  var copyHistory = [];
+  var btnUndo = document.getElementById('btn-undo');
+  (function(){
+    var conts = document.querySelectorAll('.step, .card');
+    for (var cgS = 0; cgS < conts.length; cgS++){
+      var blk = 0;
+      var kids = conts[cgS].children;
+      for (var cgK = 0; cgK < kids.length; cgK++){
+        var ch = kids[cgK];
+        if (ch.tagName === 'H3' || ch.tagName === 'H4'){ blk++; continue; }
+        if (ch.classList.contains('fieldrow')){ ch.setAttribute('data-cg', 'c' + cgS + 'b' + blk); }
+      }
+    }
+  })();
+  function copyGroup(el){
+    if (el.tagName === 'TD') return el.closest('tr');
+    if (el.classList.contains('v')) return el.parentElement.getAttribute('data-cg') || el.parentElement;
+    return el;
+  }
+  function updateUndoBtn(){
+    if (!btnUndo) return;
+    if (copyHistory.length){ btnUndo.removeAttribute('hidden'); }
+    else { btnUndo.setAttribute('hidden', 'hidden'); }
+  }
+  function markCopyDone(el){
+    var g = copyGroup(el);
+    if (el.classList.contains('copy-done')){
+      el.classList.remove('copy-done');
+      var ki = copyDoneEls.indexOf(el);
+      if (ki !== -1) copyDoneEls.splice(ki, 1);
+      copyHistory.push({ type: 'unmark', el: el });
+    } else {
+      var cleared = [];
+      for (var ci = copyDoneEls.length - 1; ci >= 0; ci--){
+        var e2 = copyDoneEls[ci];
+        if (copyGroup(e2) !== g){
+          e2.classList.remove('copy-done');
+          cleared.push(e2);
+          copyDoneEls.splice(ci, 1);
+        }
+      }
+      if (cleared.length) copyHistory.push({ type: 'clear', els: cleared });
+      el.classList.add('copy-done');
+      copyDoneEls.push(el);
+      copyHistory.push({ type: 'mark', el: el });
+    }
+    if (copyHistory.length > 60) copyHistory.shift();
+    updateUndoBtn();
+  }
+  if (btnUndo){
+    btnUndo.addEventListener('click', function(){
+      var a = copyHistory.pop();
+      if (!a){ updateUndoBtn(); return; }
+      if (a.type === 'mark'){
+        a.el.classList.remove('copy-done');
+        var mi = copyDoneEls.indexOf(a.el);
+        if (mi !== -1) copyDoneEls.splice(mi, 1);
+      } else if (a.type === 'unmark'){
+        a.el.classList.add('copy-done');
+        copyDoneEls.push(a.el);
+      } else if (a.type === 'clear'){
+        for (var ri = 0; ri < a.els.length; ri++){
+          a.els[ri].classList.add('copy-done');
+          copyDoneEls.push(a.els[ri]);
+        }
+      }
+      updateUndoBtn();
+    });
+  }
   var pres = document.querySelectorAll('pre, td.mono, .fieldrow .v');
   for (var pi = 0; pi < pres.length; pi++){
     pres[pi].addEventListener('click', function(){
@@ -863,8 +949,8 @@
       if (navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(el.innerText).then(function(){
           el.classList.add('copied');
-          el.classList.add('copy-done');
           setTimeout(function(){ el.classList.remove('copied'); }, 1400);
+          markCopyDone(el);
         }).catch(function(){});
       }
     });
@@ -958,5 +1044,6 @@
   updateToc();
 </script>
 
+<button class="btn" id="btn-undo" data-fr="↩ Annuler la copie" data-en="↩ Undo copy" hidden>↩ Annuler la copie</button>
 </body>
 </html>
