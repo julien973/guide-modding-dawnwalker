@@ -430,6 +430,30 @@
     .fieldrow .v.copied{background:var(--accent-soft); border-radius:6px}
     .fieldrow .v.copied::after{content:" ✓"; color:var(--tip-ink); font-weight:800}
 
+    /* v2.27 — Repère persistant de copie : après le badge « ✓ Copié »
+       éphémère, l'élément copié garde une marque discrète (barre latérale
+       accent + fond teinté) : on voit d'un coup d'œil ce qui est déjà
+       copié et où l'on en est dans les tableaux de saisie. */
+    pre.copy-done{box-shadow:var(--shadow-sm), inset 4px 0 0 var(--accent)}
+    td.mono.copy-done{background:var(--accent-soft); box-shadow:inset 3px 0 0 0 var(--accent)}
+    .fieldrow .v.copy-done{background:var(--accent-soft); border-radius:6px; box-shadow:inset 2px 0 0 0 var(--accent)}
+
+    /* v2.27 — Cartes et étapes repliables : chaque bloc .card / .step porte
+       un bouton « Déplier / Replier » et démarre REPLIÉ (page courte).
+       Repliée, une carte ne montre que sa première ligne de résumé ; une
+       étape ne montre que son titre. L'état est mémorisé par le navigateur
+       et l'impression affiche toujours tout (voir beforeprint dans le JS). */
+    .card-toggle{
+      display:block; width:max-content; margin:0 0 .5rem auto;
+      border:1px solid var(--border-strong); background:var(--surface); color:var(--muted);
+      border-radius:999px; padding:.22rem .8rem; font-size:.72rem; font-weight:700;
+      cursor:pointer; font-family:inherit; line-height:1.35;
+    }
+    .card-toggle:hover{border-color:var(--accent); color:var(--accent-ink)}
+    .step .card-toggle{display:inline-block; margin:0 0 0 auto}
+    .card.collapsed > *:not(.card-toggle):not(:nth-child(2)){display:none}
+    .step.collapsed > *:not(h3){display:none}
+
     /* Sommaire vivant : la section en cours de lecture s'illumine */
     .toc a{transition:color .2s ease}
     .toc a.active{color:var(--accent); font-weight:700; border-color:var(--accent)}
@@ -506,6 +530,7 @@
     *{box-shadow:none !important; backdrop-filter:none !important}
     .topbar{position:static; border-bottom:2px solid #1c1917}
     .actions, .lang-switch, .btn{display:none !important}
+    .card-toggle{display:none !important}
     .hero, .card, .step, .callout, figure svg{break-inside:avoid}
     .section{break-inside:auto}
     h2, h3{break-after:avoid}
@@ -545,6 +570,7 @@
       <button id="btn-fr" class="active"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#ffffff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>FR</button>
       <button id="btn-en"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/><path d="M30,0 V30 M0,15 H60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3.5"/></svg>EN</button>
     </div>
+    <button class="btn" id="btn-fold" data-fr="Tout déplier" data-en="Expand all">Tout déplier</button>
     <button class="btn btn-primary" id="btn-print" data-fr="Imprimer · PDF" data-en="Print · PDF">Imprimer · PDF</button>
   </div>
   <div id="progress"></div>
@@ -666,7 +692,7 @@
   </section>
 
   <footer class="site">
-    <p>Page complémentaire — Continuation du tableau · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.25 · <a href="index.html">← Retour au guide principal</a></p>
+    <p>Page complémentaire — Continuation du tableau · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.27 · <a href="index.html">← Retour au guide principal</a></p>
   </footer>
 </div>
 
@@ -784,7 +810,7 @@
   </section>
 
   <footer class="site">
-    <p>Companion page — Table continuation · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.25 · <a href="index.html">← Back to the main guide</a></p>
+    <p>Companion page — Table continuation · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.27 · <a href="index.html">← Back to the main guide</a></p>
   </footer>
 </div>
 
@@ -837,11 +863,82 @@
       if (navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(el.innerText).then(function(){
           el.classList.add('copied');
+          el.classList.add('copy-done');
           setTimeout(function(){ el.classList.remove('copied'); }, 1400);
         }).catch(function(){});
       }
     });
   }
+
+  /* ---- v2.27 : cartes et étapes repliables ----
+     Chaque .card / .step reçoit un bouton « Déplier / Replier », replié par
+     défaut. L'état est mémorisé dans le navigateur (localStorage) ; le bouton
+     « Tout déplier » de la barre bascule l'ensemble ; l'impression (Ctrl+P ou
+     bouton) affiche toujours le guide complet via beforeprint/afterprint. */
+  var FOLD_KEY = 'dawnwalker-guide-fold';
+  var foldOpen = {};
+  try { foldOpen = JSON.parse(localStorage.getItem(FOLD_KEY) || '{}'); } catch(e){ foldOpen = {}; }
+  var foldBlocks = [].slice.call(document.querySelectorAll('.card, .step'));
+  var btnFold = document.getElementById('btn-fold');
+
+  function refreshFoldBtn(){
+    if (!btnFold) return;
+    var allOpen = foldBlocks.every(function(b){ return !b.classList.contains('collapsed'); });
+    btnFold.setAttribute('data-fr', allOpen ? 'Tout replier' : 'Tout déplier');
+    btnFold.setAttribute('data-en', allOpen ? 'Collapse all' : 'Expand all');
+    btnFold.textContent = document.body.classList.contains('lang-fr') ? btnFold.getAttribute('data-fr') : btnFold.getAttribute('data-en');
+  }
+  function applyFold(b, btn, id, open, save){
+    b.classList.toggle('collapsed', !open);
+    if (btn){
+      var fr = document.body.classList.contains('lang-fr');
+      btn.setAttribute('data-fr', open ? '▾ Replier' : '▸ Déplier');
+      btn.setAttribute('data-en', open ? '▾ Collapse' : '▸ Expand');
+      btn.textContent = fr ? btn.getAttribute('data-fr') : btn.getAttribute('data-en');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if (save){
+      foldOpen[id] = open;
+      try { localStorage.setItem(FOLD_KEY, JSON.stringify(foldOpen)); } catch(e){}
+      refreshFoldBtn();
+    }
+  }
+  for (var fbi = 0; fbi < foldBlocks.length; fbi++){
+    (function(b, id){
+      var btn = document.createElement('button');
+      btn.className = 'card-toggle'; btn.type = 'button';
+      if (b.classList.contains('step')){
+        var h = b.querySelector('h3');
+        if (h){ h.appendChild(btn); } else { b.insertBefore(btn, b.firstChild); }
+      } else {
+        b.insertBefore(btn, b.firstChild);
+      }
+      applyFold(b, btn, id, foldOpen[id] === true, false);
+      btn.addEventListener('click', function(){ applyFold(b, btn, id, b.classList.contains('collapsed'), true); });
+    })(foldBlocks[fbi], 'b' + fbi);
+  }
+  if (btnFold){
+    btnFold.addEventListener('click', function(){
+      var open = !foldBlocks.every(function(b){ return !b.classList.contains('collapsed'); });
+      for (var fj = 0; fj < foldBlocks.length; fj++){
+        applyFold(foldBlocks[fj], null, 'b' + fj, open, false);
+        foldOpen['b' + fj] = open;
+      }
+      try { localStorage.setItem(FOLD_KEY, JSON.stringify(foldOpen)); } catch(e){}
+      refreshFoldBtn();
+    });
+    refreshFoldBtn();
+  }
+  var foldPrintBackup = null;
+  window.addEventListener('beforeprint', function(){
+    foldPrintBackup = foldBlocks.map(function(b){ return !b.classList.contains('collapsed'); });
+    for (var pk = 0; pk < foldBlocks.length; pk++) foldBlocks[pk].classList.remove('collapsed');
+  });
+  window.addEventListener('afterprint', function(){
+    if (!foldPrintBackup) return;
+    for (var pr = 0; pr < foldBlocks.length; pr++) foldBlocks[pr].classList.toggle('collapsed', !foldPrintBackup[pr]);
+    foldPrintBackup = null;
+  });
 
   var tocLinks = document.querySelectorAll('.toc a');
   var secNodes = document.querySelectorAll('section.section[id]');
