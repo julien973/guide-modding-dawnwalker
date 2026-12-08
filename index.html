@@ -591,6 +591,7 @@
       <li><a href="#s4-fr">Procédure technique pas à pas</a></li>
       <li><a href="#s5-fr">Compilation avec retoc</a></li>
       <li><a href="#s6-fr">Installation & test en jeu</a></li>
+      <li><a href="#s7-fr">Annexe — Catalogue des effets GE_</a></li>
     </ol>
   </nav>
 
@@ -983,13 +984,77 @@
     </div>
   </section>
 
+  <!-- ============ SECTION 7 (FR) ============ -->
+  <section class="section" id="s7-fr">
+    <h2><span class="num">7</span> Annexe — Catalogue des effets GE_</h2>
+    <div class="card">
+    <p>Catalogue des effets <code class="inline">GE_...</code> disponibles dans <code class="inline">/Game/_Dawnwalker/Stats/CustomItemModifiers/</code>, relevé dans FModel sur la version 1.2 du jeu. Pour ajouter l'un de ces effets à une arme, suis la <a href="#s4-fr">section 4</a> : deux imports par effet (le Package parent, puis la classe <code class="inline">..._C</code>), puis une entrée dans <code class="inline">CustomEffectParameters</code>.</p>
+    <table>
+      <thead>
+        <tr><th>Effet (classe)</th><th>Catégorie</th><th>Effet probable</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td>Endurance</td><td>Coût en endurance de chaque attaque</td></tr>
+        <tr><td class="mono">GE_BloodAmountPerSegmentMultiplier_C</td><td>Sang</td><td>Quantité de sang par segment de jauge</td></tr>
+        <tr><td class="mono">GE_BloodDrinkingRestorationMultiplier_C</td><td>Sang</td><td>Restauration obtenue en buvant le sang</td></tr>
+        <tr><td class="mono">GE_BloodPercentRegenPerSecond_C</td><td>Sang</td><td>Régénération de sang par seconde (%)</td></tr>
+        <tr><td class="mono">GE_ClawsCriticalHitChanceMultiplier_C</td><td>Griffes</td><td>Chances de coup critique des griffes</td></tr>
+        <tr><td class="mono">GE_ClawsCriticalHitDamageMultiplier_C</td><td>Griffes</td><td>Dégâts des coups critiques des griffes</td></tr>
+        <tr><td class="mono">GE_ClawsDamageMultiplier_C</td><td>Griffes</td><td>Dégâts des griffes</td></tr>
+        <tr><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td>Dégâts</td><td>Dégâts contre les animaux</td></tr>
+        <tr><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td>Dégâts</td><td>Dégâts contre les Surnaturels (Corrupted)</td></tr>
+        <tr><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td>Dégâts</td><td>Dégâts contre les humains (Untouched)</td></tr>
+        <tr><td class="mono">GE_DodgeStaminaCostMultiplier_C</td><td>Endurance</td><td>Coût en endurance de l'esquive</td></tr>
+        <tr><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td>Focus</td><td>Régénération active des charges de focus</td></tr>
+        <tr><td class="mono">GE_FocusChargesOnBlockRegenMultiplier_C</td><td>Focus</td><td>Charges de focus régénérées lors d'un blocage</td></tr>
+        <tr><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td><td>Focus</td><td>Charges de focus régénérées à chaque coup porté</td></tr>
+        <tr><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td><td>Focus / Parade</td><td>Charges de focus régénérées à la parade</td></tr>
+        <tr><td class="mono">GE_FocusChargesPassiveRegenMultiplier_C</td><td>Focus</td><td>Régénération passive des charges de focus</td></tr>
+        <tr><td class="mono">GE_HealthAmountMultiplier_C</td><td>Vie</td><td>Vie maximale</td></tr>
+        <tr><td class="mono">GE_HealthRegen_C</td><td>Vie</td><td>Régénération de vie</td></tr>
+        <tr><td class="mono">GE_ItemLifestealMultiplier_C</td><td>Vol de vie</td><td>Vol de vie de l'objet (soins par dégâts infligés)</td></tr>
+        <tr><td class="mono">GE_MagicCostMultiplier_C</td><td>Magie</td><td>Coût des sorts</td></tr>
+        <tr><td class="mono">GE_MagicDamageMultiplier_C</td><td>Magie</td><td>Dégâts magiques</td></tr>
+        <tr><td class="mono">GE_MagicResistanceMultiplier_C</td><td>Magie</td><td>Résistance magique</td></tr>
+        <tr><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td>Dégâts</td><td>Chances de coup critique en mêlée</td></tr>
+        <tr><td class="mono">GE_MeleeDamageMultiplier_C</td><td>Dégâts</td><td>Dégâts en mêlée</td></tr>
+        <tr><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td>Endurance</td><td>Coût en endurance du blocage</td></tr>
+        <tr><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td>Parade</td><td>Endurance restaurée après une parade</td></tr>
+        <tr><td class="mono">GE_ParryWindowMultiplier_C</td><td>Parade</td><td>Fenêtre de parade (temps pour réussir la parade)</td></tr>
+        <tr><td class="mono">GE_PhysicalDamageReductionPercentage_C</td><td>Défense</td><td>Réduction des dégâts physiques (%)</td></tr>
+        <tr><td class="mono">GE_SpellCooldownMultiplier_C</td><td>Magie</td><td>Temps de recharge des sorts</td></tr>
+        <tr><td class="mono">GE_StaminaAmountMultiplier_C</td><td>Endurance</td><td>Endurance maximale</td></tr>
+        <tr><td class="mono">GE_SwordCritDamageMultiplier_C</td><td>Dégâts</td><td>Dégâts des coups critiques à l'épée</td></tr>
+        <tr><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td>Dégâts</td><td>Temps de recharge des compétences d'épée</td></tr>
+        <tr><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td><td>Focus</td><td>Coût en charges des capacités de focus du vampire</td></tr>
+        <tr><td class="mono">GE_VampireSkillCooldownMultiplier_C</td><td>Vampire</td><td>Temps de recharge des compétences du vampire</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">
+      <p class="callout-title">📌 Recettes rapides</p>
+      <ul>
+        <li><strong>Vol de vie</strong> → <code class="inline">GE_ItemLifestealMultiplier_C</code></li>
+        <li><strong>Réduire le besoin de charges de focus</strong> → <code class="inline">GE_VampireFocusAbilityCostMultiplier_C</code> (coût) + <code class="inline">GE_FocusChargesOnHitRegenMultiplier_C</code> / <code class="inline">GE_FocusChargesOnParryRegenMultiplier_C</code> (récupération)</li>
+        <li><strong>Endurance</strong> → <code class="inline">GE_AttackStaminaCostMultiplier_C</code>, <code class="inline">GE_DodgeStaminaCostMultiplier_C</code>, <code class="inline">GE_OmniblockStaminaCostMultiplier_C</code>, <code class="inline">GE_StaminaAmountMultiplier_C</code></li>
+        <li><strong>Aide à la parade</strong> → <code class="inline">GE_ParryWindowMultiplier_C</code>, <code class="inline">GE_ParryStaminaRestoreMultiplier_C</code>, <code class="inline">GE_FocusChargesOnParryRegenMultiplier_C</code></li>
+        <li><strong>Riposte</strong> → aucun effet dédié dans le jeu 1.2 : la riposte se déclenche via la parade (<code class="inline">GE_ParryWindowMultiplier_C</code> la facilite), ses dégâts passent vraisemblablement par <code class="inline">GE_MeleeDamageMultiplier_C</code> — à vérifier en jeu.</li>
+      </ul>
+    </div>
+    <div class="callout warn">
+      <p class="callout-title">⚠️ Précautions</p>
+      <p>Les descriptions sont déduites des noms d'assets : confirme-les en jeu avant de publier un mod. La liste correspond au jeu 1.2 et peut évoluer avec les mises à jour — vérifie dans FModel (recherche <code class="inline">GE_</code>) après chaque patch.</p>
+    </div>
+    </div>
+  </section>
+
   <footer class="site">
     <!-- Journal des versions (interne, invisible) :
          v2.13 design riche · v2.14 drapeaux FR/EN · v2.15 tableaux swipe mobile
          · v2.16 wrap des noms de classes · v2.17 lightbox schémas 🔍 + correctif Safari
          · v2.18-2.20 correctifs débordement tableaux desktop (ordre des règles CSS)
-         · v2.21 nettoyage du pied de page (détails de version retirés) -->
-    <p>Guide de référence — Modding d'arme · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.21</p>
+         · v2.21 nettoyage du pied de page (détails de version retirés)
+         · v2.22 section 7 : catalogue complet des 34 effets GE_ + recettes rapides (FR/EN) -->
+    <p>Guide de référence — Modding d'arme · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.22</p>
   </footer>
 </div>
 
@@ -1031,6 +1096,7 @@
       <li><a href="#s4-en">Step-by-step technical procedure</a></li>
       <li><a href="#s5-en">Compiling with retoc</a></li>
       <li><a href="#s6-en">Installation &amp; in-game testing</a></li>
+      <li><a href="#s7-en">Appendix — GE_ effects catalogue</a></li>
     </ol>
   </nav>
 
@@ -1418,8 +1484,71 @@
     </div>
   </section>
 
+  <!-- ============ SECTION 7 (EN) ============ -->
+  <section class="section" id="s7-en">
+    <h2><span class="num">7</span> Appendix — GE_ effects catalogue</h2>
+    <div class="card">
+    <p>Catalogue of the <code class="inline">GE_...</code> effects available in <code class="inline">/Game/_Dawnwalker/Stats/CustomItemModifiers/</code>, collected with FModel on game version 1.2. To add one of these effects to a weapon, follow <a href="#s4-en">section 4</a>: two imports per effect (the parent Package, then the <code class="inline">..._C</code> class), then one entry in <code class="inline">CustomEffectParameters</code>.</p>
+    <table>
+      <thead>
+        <tr><th>Effect (class)</th><th>Category</th><th>Likely effect</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td>Stamina</td><td>Stamina cost of each attack</td></tr>
+        <tr><td class="mono">GE_BloodAmountPerSegmentMultiplier_C</td><td>Blood</td><td>Blood amount per gauge segment</td></tr>
+        <tr><td class="mono">GE_BloodDrinkingRestorationMultiplier_C</td><td>Blood</td><td>Restoration from drinking blood</td></tr>
+        <tr><td class="mono">GE_BloodPercentRegenPerSecond_C</td><td>Blood</td><td>Blood regeneration per second (%)</td></tr>
+        <tr><td class="mono">GE_ClawsCriticalHitChanceMultiplier_C</td><td>Claws</td><td>Claws critical hit chance</td></tr>
+        <tr><td class="mono">GE_ClawsCriticalHitDamageMultiplier_C</td><td>Claws</td><td>Claws critical hit damage</td></tr>
+        <tr><td class="mono">GE_ClawsDamageMultiplier_C</td><td>Claws</td><td>Claws damage</td></tr>
+        <tr><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td>Damage</td><td>Damage against animals</td></tr>
+        <tr><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td>Damage</td><td>Damage against the Corrupted (Supernatural)</td></tr>
+        <tr><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td>Damage</td><td>Damage against humans (Untouched)</td></tr>
+        <tr><td class="mono">GE_DodgeStaminaCostMultiplier_C</td><td>Stamina</td><td>Stamina cost of dodging</td></tr>
+        <tr><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td>Focus</td><td>Active regeneration of focus charges</td></tr>
+        <tr><td class="mono">GE_FocusChargesOnBlockRegenMultiplier_C</td><td>Focus</td><td>Focus charges regenerated when blocking</td></tr>
+        <tr><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td><td>Focus</td><td>Focus charges regenerated on each hit</td></tr>
+        <tr><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td><td>Focus / Parry</td><td>Focus charges regenerated on parry</td></tr>
+        <tr><td class="mono">GE_FocusChargesPassiveRegenMultiplier_C</td><td>Focus</td><td>Passive regeneration of focus charges</td></tr>
+        <tr><td class="mono">GE_HealthAmountMultiplier_C</td><td>Health</td><td>Maximum health</td></tr>
+        <tr><td class="mono">GE_HealthRegen_C</td><td>Health</td><td>Health regeneration</td></tr>
+        <tr><td class="mono">GE_ItemLifestealMultiplier_C</td><td>Lifesteal</td><td>Item lifesteal (healing from damage dealt)</td></tr>
+        <tr><td class="mono">GE_MagicCostMultiplier_C</td><td>Magic</td><td>Spell cost</td></tr>
+        <tr><td class="mono">GE_MagicDamageMultiplier_C</td><td>Magic</td><td>Magic damage</td></tr>
+        <tr><td class="mono">GE_MagicResistanceMultiplier_C</td><td>Magic</td><td>Magic resistance</td></tr>
+        <tr><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td>Damage</td><td>Melee critical hit chance</td></tr>
+        <tr><td class="mono">GE_MeleeDamageMultiplier_C</td><td>Damage</td><td>Melee damage</td></tr>
+        <tr><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td>Stamina</td><td>Stamina cost of blocking</td></tr>
+        <tr><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td>Parry</td><td>Stamina restored after a parry</td></tr>
+        <tr><td class="mono">GE_ParryWindowMultiplier_C</td><td>Parry</td><td>Parry window (time to land a parry)</td></tr>
+        <tr><td class="mono">GE_PhysicalDamageReductionPercentage_C</td><td>Defence</td><td>Physical damage reduction (%)</td></tr>
+        <tr><td class="mono">GE_SpellCooldownMultiplier_C</td><td>Magic</td><td>Spell cooldown</td></tr>
+        <tr><td class="mono">GE_StaminaAmountMultiplier_C</td><td>Stamina</td><td>Maximum stamina</td></tr>
+        <tr><td class="mono">GE_SwordCritDamageMultiplier_C</td><td>Damage</td><td>Sword critical hit damage</td></tr>
+        <tr><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td>Damage</td><td>Sword skill cooldown</td></tr>
+        <tr><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td><td>Focus</td><td>Focus-charge cost of vampire focus abilities</td></tr>
+        <tr><td class="mono">GE_VampireSkillCooldownMultiplier_C</td><td>Vampire</td><td>Vampire skill cooldown</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">
+      <p class="callout-title">📌 Quick recipes</p>
+      <ul>
+        <li><strong>Lifesteal</strong> → <code class="inline">GE_ItemLifestealMultiplier_C</code></li>
+        <li><strong>Lower focus-charge needs</strong> → <code class="inline">GE_VampireFocusAbilityCostMultiplier_C</code> (cost) + <code class="inline">GE_FocusChargesOnHitRegenMultiplier_C</code> / <code class="inline">GE_FocusChargesOnParryRegenMultiplier_C</code> (recovery)</li>
+        <li><strong>Stamina</strong> → <code class="inline">GE_AttackStaminaCostMultiplier_C</code>, <code class="inline">GE_DodgeStaminaCostMultiplier_C</code>, <code class="inline">GE_OmniblockStaminaCostMultiplier_C</code>, <code class="inline">GE_StaminaAmountMultiplier_C</code></li>
+        <li><strong>Parry help</strong> → <code class="inline">GE_ParryWindowMultiplier_C</code>, <code class="inline">GE_ParryStaminaRestoreMultiplier_C</code>, <code class="inline">GE_FocusChargesOnParryRegenMultiplier_C</code></li>
+        <li><strong>Riposte</strong> → no dedicated effect in game 1.2: riposte triggers off parries (<code class="inline">GE_ParryWindowMultiplier_C</code> makes them easier), and its damage likely scales with <code class="inline">GE_MeleeDamageMultiplier_C</code> — verify in game.</li>
+      </ul>
+    </div>
+    <div class="callout warn">
+      <p class="callout-title">⚠️ Caveats</p>
+      <p>Descriptions are inferred from the asset names: confirm them in game before publishing a mod. This list matches game version 1.2 and may change with updates — check FModel (search <code class="inline">GE_</code>) after every patch.</p>
+    </div>
+    </div>
+  </section>
+
   <footer class="site">
-    <p>Reference guide — Weapon modding · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.21</p>
+    <p>Reference guide — Weapon modding · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.22</p>
   </footer>
 </div>
 
