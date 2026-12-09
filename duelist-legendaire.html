@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>La Perfect Duelist · légendaire · Guide Modding Arme UE 5.5 · The Blood of Dawnwalker</title>
+<title>La Perfect Duelist · légendaire allégée · Guide Modding Arme UE 5.5 · The Blood of Dawnwalker</title>
 <style>
   :root{
     --radius:16px; --radius-sm:12px;
@@ -591,8 +591,8 @@
 
 <section class="hero">
     <p class="kicker">Page dédiée · Modding d'arme sous Unreal Engine 5.5</p>
-    <h1>La Perfect Duelist : la légendaire orientée duel</h1>
-    <p class="lead">Le profil « Perfect Duelist » appliqué à la légendaire <code class="mono">ITM_Weapon_SwordDawnwalker5a</code> : un build léger de <strong>10 effets</strong> axé sur les duels, les coups critiques et le blocage parfait. Même méthode que le <a href="index.html">guide principal</a>, mais avec <strong>ses propres numéros</strong> : imports, OuterIndex, Variant et entrées <code class="inline">CustomEffectParameters</code>.</p>
+    <h1>La Perfect Duelist : la légendaire allégée orientée duel</h1>
+    <p class="lead">Le profil « Perfect Duelist » appliqué à <strong>ta légendaire du build complet</strong> (celle du <a href="index.html">guide principal</a>, déjà passée en Short) : on l'allège à <strong>11 entrées</strong> (10 effets de duel + le vol de vie), on ajuste 8 valeurs, on supprime 9 entrées. <strong>Zéro import à ajouter</strong> : toutes les classes nécessaires existent déjà dans ton fichier (imports jusqu'à -51).</p>
     <div class="badges">
       <span class="badge">Unreal Engine 5.5</span>
       <span class="badge">Conteneur IoStore / Zen</span>
@@ -604,11 +604,12 @@
   <div class="card">
     <h2 style="font-size:1.05rem">⏱ En 30 secondes</h2>
     <ul class="checklist">
-      <li>Sauvegarder <code class="mono">ITM_Weapon_SwordDawnwalker5a.uasset</code> + son <code class="mono">.uexp</code> (copie vanilla fraîchement extraite).</li>
-      <li>Ajouter les 12 lignes d'imports du <a href="#m3-fr">tableau corrigé</a> (lignes -20 à -31), puis fermer/rouvrir.</li>
-      <li>Remplacer la Value des 4 entrées d'origine (index 0 à 3).</li>
-      <li>Créer les structures 4 à 9 dans <code class="inline">CustomEffectParameters</code>, puis remplir les 6 blocs (Effect + Value).</li>
-      <li>Contrôle : l'arbre affiche <code class="mono">CustomEffectParameters (10)</code>, chaque nœud 4-9 à <code class="mono">(2)</code> enfants.</li>
+      <li>Copier la légendaire du build complet (<code class="mono">dossier_mod_legacy</code>) vers un nouveau dossier de travail, avec sauvegarde.</li>
+      <li>Vérifier le type : <code class="mono">EItemWeaponSubtype</code> sous <code class="mono">Value2</code> = <code class="mono">Short</code> (déjà fait dans ta base).</li>
+      <li>Régler les dégâts de base sur <strong>68-98</strong> (propriété exacte : voir section 4).</li>
+      <li>Supprimer les <strong>9 entrées non Duelist</strong> (tout sauf le vol de vie), de l'index 19 à 7 en descendant.</li>
+      <li>Ajuster les <strong>8 valeurs Duelist</strong> (la table renumérote 0-10 après suppression).</li>
+      <li>Contrôle : l'arbre affiche <code class="mono">CustomEffectParameters (11)</code>, chaque nœud 0-10 à <code class="mono">(2)</code> enfants.</li>
       <li>Compiler avec <code class="inline">retoc to-zen</code>, suffixe <code class="mono">_P</code>, copier les 3 fichiers dans <code class="mono">~mods</code>, tester.</li>
     </ul>
   </div>
@@ -616,263 +617,194 @@
   <nav class="toc">
     <h2>Sommaire</h2>
     <ol>
-      <li><a href="#m1-fr">Vue d'ensemble : le profil Perfect Duelist</a></li>
-      <li><a href="#m2-fr">Tableau récapitulatif des statistiques (10 entrées)</a></li>
-      <li><a href="#m3-fr">Les imports : le tableau à saisir (12 lignes)</a></li>
+      <li><a href="#m1-fr">Vue d'ensemble : le profil et la base</a></li>
+      <li><a href="#m2-fr">Tableau récapitulatif des statistiques (11 entrées)</a></li>
+      <li><a href="#m3-fr">Les imports : tout existe déjà, rien à ajouter</a></li>
       <li><a href="#m4-fr">Procédure technique pas à pas</a></li>
       <li><a href="#m5-fr">Compilation avec retoc (format Zen)</a></li>
       <li><a href="#m6-fr">Installation &amp; procédure de test</a></li>
     </ol>
   </nav>
 
-  <!-- ============ SECTION 1 (FR) ============ -->
   <section class="section" id="m1-fr">
-    <h2><span class="num">1</span> Vue d'ensemble : le profil Perfect Duelist</h2>
+    <h2><span class="num">1</span> Vue d'ensemble : le profil et la base</h2>
     <div class="card">
-    <p>La Perfect Duelist est la « Version 2 » du mod : un profil de combat volontairement plus léger que le build complet du guide principal (20 effets). Sur la légendaire <code class="mono">ITM_Weapon_SwordDawnwalker5a</code> (type <strong>Short</strong> (attaque rapide), dégâts 68-98), elle conserve les 4 entrées d'origine en boostant leurs valeurs, et ajoute 6 effets orientés duel : dégâts contre les mortels et les animaux, fenêtre de blocage parfait, coût d'endurance du blocage, endurance restaurée au blocage parfait, coût d'endurance des attaques. Les critiques font le gros du travail : <strong>+50 % de chances, +40 % de dégâts</strong>.</p>
+    <p>La Perfect Duelist est la « Version 2 » du mod : un profil de duel léger, construit <strong>sur ta légendaire du build complet</strong>, pas sur un asset vanilla. Le point de départ : <code class="mono">ITM_Weapon_SwordDawnwalker5a.uasset</code> tel que tu l'as modifié avec le guide principal (51 imports, 20 entrées, type déjà passé de Great à Short via <code class="mono">EItemWeaponSubtype</code> sous <code class="mono">Value2</code>). Le profil conserve les 10 effets de duel <strong>plus le vol de vie</strong>, supprime les 9 autres (focus, esquive, endurance, magie), et rend les critiques redoutables : <strong>+50 % de chances, +40 % de dégâts</strong>.</p>
     <h3 style="font-size:1rem">Rappels essentiels (identiques au guide principal)</h3>
     <ul>
       <li>Un <code class="inline">FPackageIndex</code> négatif pointe vers l'Import Data : <strong>index réel = −Variant − 1</strong>.</li>
-      <li>Les imports vont toujours <strong>par paires</strong> : le Package parent (chemin complet), puis la classe <code class="inline">BlueprintGeneratedClass ..._C</code> dont l'OuterIndex pointe vers la ligne de SON package.</li>
+      <li>Les imports vont toujours <strong>par paires</strong> : le Package parent, puis la classe <code class="inline">BlueprintGeneratedClass ..._C</code> dont l'OuterIndex pointe vers la ligne de SON package.</li>
       <li>Jamais <code class="inline">Default__</code> (CDO) : toujours la classe <code class="inline">..._C</code>.</li>
     </ul>
-    <h3 style="font-size:1rem">L'état d'origine de l'arme (avant toute modification)</h3>
-    <p>Sa table <code class="inline">CustomEffectParameters</code> contient 4 entrées (index 0 à 3) :</p>
+    <h3 style="font-size:1rem">L'état de départ : ta légendaire du build complet (20 entrées)</h3>
+    <p>Avant allègement, la table <code class="inline">CustomEffectParameters</code> de ton fichier contient les 20 entrées du guide principal :</p>
     <table>
       <thead>
-        <tr><th>Index</th><th>Effet d'origine</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
+        <tr><th>Index</th><th>Statistique</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">0</td><td>Recharge des compétences d'épée</td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-4</td><td class="mono" style="color:var(--muted)">à relever</td></tr>
-        <tr><td class="mono">1</td><td>Chances de critique en mêlée</td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-2</td><td class="mono" style="color:var(--muted)">à relever</td></tr>
-        <tr><td class="mono">2</td><td>Dégâts des critiques d'épée</td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-3</td><td class="mono" style="color:var(--muted)">à relever</td></tr>
-        <tr><td class="mono">3</td><td>Dégâts contre les surnaturels (Corrupted)</td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono" style="color:var(--muted)">à relever</td></tr>
+        <tr><td class="mono">0</td><td>Recharge des compétences d'épée</td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-4</td><td class="mono">-0.364</td></tr>
+        <tr><td class="mono">1</td><td>Chances de critique en mêlée</td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-2</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">2</td><td>Dégâts des critiques d'épée</td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-3</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">3</td><td>Dégâts contre les surnaturels (Corrupted)</td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono">0.409</td></tr>
+        <tr><td class="mono">4</td><td>Dégâts contre les mortels (Untouched)</td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono">-21</td><td class="mono">0.409</td></tr>
+        <tr><td class="mono">5</td><td>Dégâts contre les animaux</td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono">-23</td><td class="mono">0.409</td></tr>
+        <tr><td class="mono">6</td><td>Vol de vie</td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono">-25</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">7</td><td>Coût des capacités de focus</td><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td><td class="mono">-27</td><td class="mono">-0.227</td></tr>
+        <tr><td class="mono">8</td><td>Charges de focus par coup</td><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td><td class="mono">-29</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">9</td><td>Coût d'endurance des attaques</td><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td class="mono">-31</td><td class="mono">-0.227</td></tr>
+        <tr><td class="mono">10</td><td>Coût d'endurance de l'esquive</td><td class="mono">GE_DodgeStaminaCostMultiplier_C</td><td class="mono">-33</td><td class="mono">-0.227</td></tr>
+        <tr><td class="mono">11</td><td>Coût d'endurance du blocage</td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td class="mono">-35</td><td class="mono">-0.227</td></tr>
+        <tr><td class="mono">12</td><td>Endurance maximale</td><td class="mono">GE_StaminaAmountMultiplier_C</td><td class="mono">-37</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">13</td><td>Fenêtre de parade</td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono">-39</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">14</td><td>Endurance restaurée à la parade</td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td class="mono">-41</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">15</td><td>Charges de focus à la parade</td><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td><td class="mono">-43</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">16</td><td>Coût des sorts</td><td class="mono">GE_MagicCostMultiplier_C</td><td class="mono">-45</td><td class="mono">-0.227</td></tr>
+        <tr><td class="mono">17</td><td>Dégâts magiques</td><td class="mono">GE_MagicDamageMultiplier_C</td><td class="mono">-47</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">18</td><td>Résistance magique</td><td class="mono">GE_MagicResistanceMultiplier_C</td><td class="mono">-49</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">19</td><td>Recharge des sorts</td><td class="mono">GE_SpellCooldownMultiplier_C</td><td class="mono">-51</td><td class="mono">-0.227</td></tr>
       </tbody>
     </table>
-    <p style="font-size:.85rem;color:var(--muted)">Les valeurs d'origine de la légendaire ne sont pas documentées ici : les relever dans UAssetGUI avant de les remplacer, pour pouvoir revenir en arrière. Échelle observée : <code class="mono">Value = % ÷ 220</code>.</p>
+    <p style="font-size:.85rem;color:var(--muted)">Valeurs du tableau final du guide principal : si tu en as ajusté certaines à ta guise dans ton build, remplace mentalement par tes valeurs réelles, ce sont elles qui servent de point de départ. Les index de cette table sont ceux <strong>avant</strong> suppression : c'est sur eux que travaille l'étape de suppression de la section 4.</p>
     <div class="callout warn">
       <p class="callout-title">⚠ Règle d'or</p>
-      <p>Les numéros d'un asset ne se copient <strong>jamais</strong> d'un fichier à l'autre : un <code class="inline">OuterIndex</code> ou un <code class="inline">Variant</code> n'a de sens que dans le fichier qui le contient. Avant tout build sur une nouvelle arme : relever sa dernière ligne d'import et sa table <code class="inline">CustomEffectParameters</code> d'origine.</p>
+      <p>Les numéros d'un asset ne se copient <strong>jamais</strong> d'un fichier à l'autre : un <code class="inline">OuterIndex</code> ou un <code class="inline">Variant</code> n'a de sens que dans le fichier qui le contient. Cette page suppose ton fichier du build complet ; sur tout autre copie de la légendaire, relever d'abord sa dernière ligne d'import et sa table <code class="inline">CustomEffectParameters</code>.</p>
     </div>
     </div>
   </section>
 
-  <!-- ============ SECTION 2 (FR) ============ -->
   <section class="section" id="m2-fr">
-    <h2><span class="num">2</span> Tableau récapitulatif des statistiques (10 entrées)</h2>
+    <h2><span class="num">2</span> Tableau récapitulatif des statistiques (11 entrées)</h2>
     <div class="card">
-    <p>Le build <strong>conserve les 4 effets d'origine en boostant leurs valeurs</strong> (index 0 à 3) et <strong>ajoute les 6 effets du profil Duelist</strong> (index 4 à 9). L'arbre final doit indiquer <code class="mono">CustomEffectParameters (10)</code> :</p>
+    <p>Après suppression des 9 entrées non Duelist, la table renumérote automatiquement <strong>0 à 10</strong>. Sept entrées gardent leur Effect et leur Variant d'origine (rien à re-saisir), huit Values changent. L'arbre final doit indiquer <code class="mono">CustomEffectParameters (11)</code> :</p>
     <table>
       <thead>
         <tr><th>Index</th><th>Statistique visée</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">0</td><td>Recharge des compétences d'épée ≈ −80 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-4</td><td class="mono"><strong>-0.364</strong></td></tr>
-        <tr><td class="mono">1</td><td>Chances de critique en mêlée ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-2</td><td class="mono"><strong>0.227</strong></td></tr>
-        <tr><td class="mono">2</td><td>Dégâts des critiques d'épée ≈ +40 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-3</td><td class="mono"><strong>0.182</strong></td></tr>
-        <tr><td class="mono">3</td><td>Dégâts contre les surnaturels (Corrupted) ≈ +40 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono"><strong>0.182</strong></td></tr>
-        <tr class="highlight"><td class="mono">4</td><td><strong>Dégâts contre les mortels (Untouched) +40 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-21</span></td><td class="mono"><strong>0.182</strong></td></tr>
-        <tr class="highlight"><td class="mono">5</td><td><strong>Dégâts contre les animaux +40 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-23</span></td><td class="mono"><strong>0.182</strong></td></tr>
-        <tr class="highlight"><td class="mono">6</td><td><strong>Fenêtre de blocage parfait +99 %</strong></td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono"><span class="pill new">-25</span></td><td class="mono"><strong>0.45</strong></td></tr>
-        <tr class="highlight"><td class="mono">7</td><td><strong>Coût d'endurance du blocage −80 %</strong></td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-27</span></td><td class="mono"><strong>-0.364</strong></td></tr>
-        <tr class="highlight"><td class="mono">8</td><td><strong>Endurance restaurée au blocage parfait +90 %</strong></td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td class="mono"><span class="pill new">-29</span></td><td class="mono"><strong>0.409</strong></td></tr>
-        <tr class="highlight"><td class="mono">9</td><td><strong>Coût d'endurance des attaques −80 %</strong></td><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-31</span></td><td class="mono"><strong>-0.364</strong></td></tr>
+        <tr><td class="mono">0</td><td>Recharge des compétences d'épée <span style="color:var(--muted);font-size:.8rem">(inchangée)</span></td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-4</td><td class="mono">-0.364</td></tr>
+        <tr><td class="mono">1</td><td>Chances de critique en mêlée <span style="color:var(--muted);font-size:.8rem">(inchangée)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-2</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">2</td><td>Dégâts des critiques d'épée <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-3</td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr><td class="mono">3</td><td>Dégâts contre les surnaturels (Corrupted) <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr><td class="mono">4</td><td>Dégâts contre les mortels (Untouched) <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono">-21</td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr><td class="mono">5</td><td>Dégâts contre les animaux <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono">-23</td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr><td class="mono">6</td><td>Vol de vie <span style="color:var(--muted);font-size:.8rem">(inchangée)</span></td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono">-25</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">7</td><td>Coût d'endurance des attaques <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td class="mono">-31</td><td class="mono"><strong>-0.364</strong></td></tr>
+        <tr><td class="mono">8</td><td>Coût d'endurance du blocage <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td class="mono">-35</td><td class="mono"><strong>-0.364</strong></td></tr>
+        <tr><td class="mono">9</td><td>Fenêtre de blocage parfait <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono">-39</td><td class="mono"><strong>0.45</strong></td></tr>
+        <tr><td class="mono">10</td><td>Endurance restaurée au blocage parfait <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td class="mono">-41</td><td class="mono"><strong>0.409</strong></td></tr>
       </tbody>
     </table>
-    <p style="font-size:.85rem;color:var(--muted)">Le profil Duelist ne touche ni au vol de vie, ni à la magie, ni aux charges de focus : pour ces effets, voir le build complet du <a href="index.html">guide principal</a>. La fenêtre de blocage parfait +99 % (<code class="mono">0.45</code>) frôle la valeur maximale observée (<code class="mono">0.455</code> ≈ +100 %).</p>
+    <p style="font-size:.85rem;color:var(--muted)">Le vol de vie (index 6) reste à sa valeur du build complet (<code class="mono">0.227</code> ≈ +50 %) : le profil Duelist le conserve tel quel. La fenêtre de blocage parfait +99 % (<code class="mono">0.45</code>) frôle la valeur maximale observée (<code class="mono">0.455</code> ≈ +100 %). Échelle observée : <code class="mono">Value = % ÷ 220</code>.</p>
     </div>
   </section>
 
-  <!-- ============ SECTION 3 (FR) ============ -->
   <section class="section" id="m3-fr">
-    <h2><span class="num">3</span> Les imports : le tableau à saisir (12 lignes)</h2>
+    <h2><span class="num">3</span> Les imports : tout existe déjà, rien à ajouter</h2>
     <div class="card">
-    <p>Motif identique au guide principal : <strong>2 lignes par effet</strong> (le Package parent, puis la classe <code class="inline">..._C</code>), saisies sur la ligne <code class="mono">*</code> en bas de l'Import Data. La légendaire vanilla compte 19 imports : les 6 paires commencent donc à la ligne -20 :</p>
+    <p>Les 11 effets du profil pointent tous vers des classes <strong>déjà présentes</strong> dans ton fichier : les 4 natives (lignes -1 à -4 d'origine) et les 7 ajoutées par le build complet (lignes -21 à -41). <strong>Aucune ligne à saisir dans l'Import Data.</strong> Table de référence, pour vérifier chaque Variant :</p>
     <table>
       <thead>
-        <tr><th>Ligne auto</th><th>ClassPackage</th><th>ClassName</th><th>OuterIndex</th><th>ObjectName</th></tr>
+        <tr><th>Effet</th><th>Variant</th><th>Ligne classe visée (ObjectName)</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">-20</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstUntouchedMultiplier</td></tr>
-        <tr><td class="mono">-21</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-20</td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td></tr>
-        <tr><td class="mono">-22</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstAnimalsMultiplier</td></tr>
-        <tr><td class="mono">-23</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-22</td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td></tr>
-        <tr><td class="mono">-24</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryWindowMultiplier</td></tr>
-        <tr><td class="mono">-25</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-24</td><td class="mono">GE_ParryWindowMultiplier_C</td></tr>
-        <tr><td class="mono">-26</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_OmniblockStaminaCostMultiplier</td></tr>
-        <tr><td class="mono">-27</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-26</td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td></tr>
-        <tr><td class="mono">-28</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryStaminaRestoreMultiplier</td></tr>
-        <tr><td class="mono">-29</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-28</td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td></tr>
-        <tr><td class="mono">-30</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_AttackStaminaCostMultiplier</td></tr>
-        <tr><td class="mono">-31</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-30</td><td class="mono">GE_AttackStaminaCostMultiplier_C</td></tr>
+        <tr><td>Recharge des compétences d'épée</td><td class="mono">-4</td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td></tr>
+        <tr><td>Chances de critique en mêlée</td><td class="mono">-2</td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td></tr>
+        <tr><td>Dégâts des critiques d'épée</td><td class="mono">-3</td><td class="mono">GE_SwordCritDamageMultiplier_C</td></tr>
+        <tr><td>Dégâts contre les surnaturels (Corrupted)</td><td class="mono">-1</td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td></tr>
+        <tr><td>Dégâts contre les mortels (Untouched)</td><td class="mono">-21</td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td></tr>
+        <tr><td>Dégâts contre les animaux</td><td class="mono">-23</td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td></tr>
+        <tr><td>Vol de vie</td><td class="mono">-25</td><td class="mono">GE_ItemLifestealMultiplier_C</td></tr>
+        <tr><td>Coût d'endurance des attaques</td><td class="mono">-31</td><td class="mono">GE_AttackStaminaCostMultiplier_C</td></tr>
+        <tr><td>Coût d'endurance du blocage</td><td class="mono">-35</td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td></tr>
+        <tr><td>Fenêtre de blocage parfait</td><td class="mono">-39</td><td class="mono">GE_ParryWindowMultiplier_C</td></tr>
+        <tr><td>Endurance restaurée au blocage parfait</td><td class="mono">-41</td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td></tr>
       </tbody>
     </table>
-    <div class="callout warn">
-      <p class="callout-title">⚠ Partir d'une copie vanilla fraîche</p>
-      <p>Le dossier de travail du build principal (<code class="mono">dossier_mod_legacy</code>) contient la légendaire <strong>déjà modifiée</strong> (20 entrées) : ses numéros ne correspondent plus à ce guide. Extraire une nouvelle copie vanilla de l'asset avant de commencer. Ce guide suppose l'asset vanilla, avec ses 19 imports d'origine et sa table à 4 entrées.</p>
-    </div>
+    <div class="callout info">
+        <p class="callout-title">✔ Et les imports des effets supprimés ?</p>
+        <p>Les lignes des 9 effets supprimés (VampireFocus, FocusOnHit, esquive, endurance, focus à la parade, magie, recharge des sorts) <strong>restent dans l'Import Data</strong> : c'est sans conséquence. Un import inutilisé n'active rien, seules les entrées <code class="inline">CustomEffectParameters</code> créent des effets en jeu. Inutile de les supprimer.</p>
+      </div>
     </div>
   </section>
 
-  <!-- ============ SECTION 4 (FR) ============ -->
   <section class="section" id="m4-fr">
     <h2><span class="num">4</span> Procédure technique pas à pas</h2>
 
     <div class="step">
-      <h3><span class="stepnum">1</span> Sauvegarde de sécurité</h3>
-      <p>Avant toute modification, copier <code class="mono">ITM_Weapon_SwordDawnwalker5a.uasset</code> et son <code class="mono">.uexp</code> dans un dossier de sauvegarde. C'est l'étape qui ne change jamais, quelle que soit l'arme.</p>
+      <h3><span class="stepnum">1</span> Copie de sécurité et nouveau dossier de travail</h3>
+      <p>Copier <code class="mono">ITM_Weapon_SwordDawnwalker5a.uasset</code> et son <code class="mono">.uexp</code> depuis <code class="mono">dossier_mod_legacy</code> vers le nouveau dossier <code class="mono">dossier_mod_duelist_5a</code> (en reproduisant l'arborescence <code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\</code>). Le dossier du build complet reste intact : c'est ta sauvegarde de référence.</p>
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">2</span> Ajout des imports dans l'Import Data (motif : 2 lignes par effet)</h3>
-      <ol>
-        <li>Ouvrir <code class="inline">ITM_Weapon_SwordDawnwalker5a.uasset</code> dans UAssetGUI (moteur 5.5, mapping Dawnwalker).</li>
-        <li>Cliquer sur <strong>Import Data</strong> dans l'arborescence de gauche.</li>
-        <li>Sur la ligne <code class="mono">*</code> en bas, saisir une à une les 12 lignes du <a href="#m3-fr">tableau de la section 3</a> : chaque ligne prend automatiquement le numéro suivant (-20 à -31).</li>
-      </ol>
-      <p><strong>Contrôle</strong> : fermer le fichier (sans sauvegarder si demandé) puis le rouvrir. Les 12 nouvelles lignes doivent être là, numérotées -20 à -31, avec l'OuterIndex exactement comme dans le tableau.</p>
+      <h3><span class="stepnum">2</span> Type de l'arme : Short (déjà fait dans ta base)</h3>
+      <p>Ouvrir le fichier dans UAssetGUI (moteur 5.5, mapping Dawnwalker) et vérifier la propriété <code class="mono">EItemWeaponSubtype</code> sous <code class="mono">Value2</code> : elle doit valoir <code class="mono">Short</code>. C'est ce changement (Great vers Short) qui rend l'épée très rapide, sans toucher sa taille ni son apparence. Ta légendaire du build complet est déjà en Short : cette étape est une simple vérification.</p>
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">3</span> Contrôle automatique du Name Map</h3>
-      <p>Cliquer sur <strong>Name Map</strong> dans le menu de gauche : toutes les nouvelles chaînes de texte doivent figurer tout en bas de la table. UAssetGUI gère cette table automatiquement, ce contrôle ne sert qu'à confirmer qu'aucune écriture n'a été corrompue.</p>
-    </div>
-
-    <div class="step">
-      <h3><span class="stepnum">4</span> Création des structures parentes dans CustomEffectParameters</h3>
-      <ol>
-        <li>Clic sur <code class="inline">CustomEffectParameters (4)</code>.</li>
-        <li>Sur la ligne <code class="mono">*</code> de la grille de droite, créer l'index 4 :</li>
-      </ol>
-      <div class="fieldrow"><span class="k">Name</span><span class="v">4</span></div>
-      <div class="fieldrow"><span class="k">Type</span><span class="v">StructProperty</span></div>
-      <div class="fieldrow"><span class="k">Variant</span><span class="v">CustomEffectParameter</span></div>
-      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée.</p>
-      <p>Répéter la même opération pour créer les index 5 à 9 : sur chaque nouvelle ligne <code class="mono">*</code>, saisir le numéro d'index comme Name, puis :</p>
-      <table>
-        <thead>
-          <tr><th>Index créé</th><th>Name</th><th>Type</th><th>Variant</th></tr>
-        </thead>
-        <tbody>
-        <tr><td class="mono">5</td><td class="mono">5</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
-        <tr><td class="mono">6</td><td class="mono">6</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
-        <tr><td class="mono">7</td><td class="mono">7</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
-        <tr><td class="mono">8</td><td class="mono">8</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
-        <tr><td class="mono">9</td><td class="mono">9</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
-        </tbody>
-      </table>
-      <div class="callout info">
-        <p class="callout-title">✔ Résultat attendu</p>
-        <p>L'arbre à gauche doit indiquer au final <code>CustomEffectParameters (10)</code> : les 6 structures créées (index 4 à 9) sont vides, chacune notée <code>(0)</code>.</p>
+      <h3><span class="stepnum">3</span> Dégâts de base : 68-98</h3>
+      <p>Régler les dégâts de base sur <strong>68-98</strong> : délibérément sous la Version 1, au-dessus du vanilla, les critiques font le gros du travail.</p>
+      <div class="callout warn">
+        <p class="callout-title">⚠ Étape à compléter</p>
+        <p>La propriété exacte modifiée pour les dégâts sera documentée ici dès réception des captures UAssetGUI (elle se situe dans la même zone que le type, sous <code class="mono">Value2</code>). Ne pas inventer de valeur : régler uniquement la plage de dégâts indiquée par tes captures.</p>
       </div>
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">5</span> Remplissage des champs enfants</h3>
-      <p>Deux phases : d'abord <strong>booster la Value des 4 entrées d'origine</strong> (leur Effect est déjà rempli), puis remplir les 6 nouvelles entrées.</p>
-      <h3 style="font-size:1rem">Phase 1 · Booster les 4 entrées d'origine (index 0 à 3)</h3>
-      <p>Pour chaque index, sélectionner le nœud <code class="mono">N (2)</code> dans l'arbre, cliquer la propriété <code class="mono">Value</code> et remplacer sa valeur :</p>
+      <h3><span class="stepnum">4</span> Suppression des 9 entrées non Duelist</h3>
+      <p>Dans l'arbre de gauche, sélectionner <code class="inline">CustomEffectParameters (20)</code>. Supprimer <strong>une à une</strong> les 9 entrées suivantes, <strong>toujours de la plus haute vers la plus basse</strong> (les index restants ne bougent pas tant qu'on supprime au-dessus d'eux) :</p>
       <table>
         <thead>
-          <tr><th>Index</th><th>Statistique</th><th>Nouvelle Value</th></tr>
+          <tr><th>Ordre</th><th>Index à supprimer</th><th>Effet</th></tr>
         </thead>
         <tbody>
-          <tr><td class="mono">0</td><td>Recharge des compétences d'épée</td><td class="mono" data-copy="-0.364"><strong>-0.364</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ −80 %)</span></td></tr>
-          <tr><td class="mono">1</td><td>Chances de critique en mêlée</td><td class="mono" data-copy="0.227"><strong>0.227</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +50 %)</span></td></tr>
-          <tr><td class="mono">2</td><td>Dégâts des critiques d'épée</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
-          <tr><td class="mono">3</td><td>Dégâts contre les surnaturels (Corrupted)</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
+        <tr><td class="mono">1</td><td class="mono">19</td><td>Recharge des sorts</td></tr>
+        <tr><td class="mono">2</td><td class="mono">18</td><td>Résistance magique</td></tr>
+        <tr><td class="mono">3</td><td class="mono">17</td><td>Dégâts magiques</td></tr>
+        <tr><td class="mono">4</td><td class="mono">16</td><td>Coût des sorts</td></tr>
+        <tr><td class="mono">5</td><td class="mono">15</td><td>Charges de focus à la parade</td></tr>
+        <tr><td class="mono">6</td><td class="mono">12</td><td>Endurance maximale</td></tr>
+        <tr><td class="mono">7</td><td class="mono">10</td><td>Coût d'endurance de l'esquive</td></tr>
+        <tr><td class="mono">8</td><td class="mono">8</td><td>Charges de focus par coup</td></tr>
+        <tr><td class="mono">9</td><td class="mono">7</td><td>Coût des capacités de focus</td></tr>
         </tbody>
       </table>
-      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée après chaque remplacement. Relever d'abord la valeur d'origine affichée (non documentée ici) si tu veux pouvoir la restaurer.</p>
-      <h3 style="font-size:1rem">Phase 2 · Les 6 nouvelles entrées (index 4 à 9)</h3>
-      <p>Pour <strong>chaque</strong> index créé, sélectionner le nœud <code class="mono">N (0)</code> puis remplir les deux propriétés enfants (Effect puis Value) :</p>
-      <h3 style="font-size:1rem">A. Remplir l'index 4 (Untouched)</h3>
-      <p>Sélectionner <code class="mono">4 (0)</code> dans l'arbre de gauche, puis remplir les deux propriétés :</p>
-      <table>
-        <thead>
-          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-21"><strong>-21</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe Untouched de l'Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_DamageAgainstUntouchedMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.182</strong></td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">4 (2)</code>.</p>
+      <p>Pour chaque suppression : cliquer le nœud <code class="mono">N (2)</code> dans l'arbre, puis le supprimer (clic droit sur l'élément dans l'arbre, ou la commande de suppression de ta version d'UAssetGUI). Après les 9 suppressions, l'arbre doit indiquer <code class="mono">CustomEffectParameters (11)</code> et la table renumérotée 0-10 correspondre au tableau de la section 2.</p>
+      <div class="callout warn">
+        <p class="callout-title">⚠ Le vol de vie reste</p>
+        <p>L'entrée 6 (vol de vie) ne se supprime pas : le profil Duelist la conserve. Si ta version d'UAssetGUI ne propose pas de suppression d'élément de tableau, le signaler : on documentera l'alternative.</p>
+      </div>
+    </div>
 
-      <h3 style="font-size:1rem">B. Remplir l'index 5 (Animals)</h3>
-      <p>Sélectionner <code class="mono">5 (0)</code> dans l'arbre de gauche, puis remplir les deux propriétés :</p>
+    <div class="step">
+      <h3><span class="stepnum">5</span> Les 8 valeurs Duelist</h3>
+      <p>La renumérotation étant faite, sélectionner chaque nœud <code class="mono">N (2)</code>, cliquer la propriété <code class="mono">Value</code> et remplacer :</p>
       <table>
         <thead>
-          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+          <tr><th>Index</th><th>Statistique</th><th>Value du build complet</th><th>Nouvelle Value</th></tr>
         </thead>
         <tbody>
-          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-23"><strong>-23</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe Animals de l'Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_DamageAgainstAnimalsMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.182</strong></td></tr>
+          <tr><td class="mono">2</td><td>Dégâts des critiques d'épée</td><td class="mono">0.227</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
+          <tr><td class="mono">3</td><td>Dégâts contre les surnaturels</td><td class="mono">0.409</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
+          <tr><td class="mono">4</td><td>Dégâts contre les mortels (Untouched)</td><td class="mono">0.409</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
+          <tr><td class="mono">5</td><td>Dégâts contre les animaux</td><td class="mono">0.409</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
+          <tr><td class="mono">7</td><td>Coût d'endurance des attaques</td><td class="mono">-0.227</td><td class="mono" data-copy="-0.364"><strong>-0.364</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ −80 %)</span></td></tr>
+          <tr><td class="mono">8</td><td>Coût d'endurance du blocage</td><td class="mono">-0.227</td><td class="mono" data-copy="-0.364"><strong>-0.364</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ −80 %)</span></td></tr>
+          <tr><td class="mono">9</td><td>Fenêtre de blocage parfait</td><td class="mono">0.227</td><td class="mono" data-copy="0.45"><strong>0.45</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +99 %)</span></td></tr>
+          <tr><td class="mono">10</td><td>Endurance restaurée au blocage parfait</td><td class="mono">0.455</td><td class="mono" data-copy="0.409"><strong>0.409</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +90 %)</span></td></tr>
         </tbody>
       </table>
-      <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">5 (2)</code>.</p>
-
-      <h3 style="font-size:1rem">C. Remplir l'index 6 (blocage parfait)</h3>
-      <p>Sélectionner <code class="mono">6 (0)</code> dans l'arbre de gauche, puis remplir les deux propriétés :</p>
-      <table>
-        <thead>
-          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-25"><strong>-25</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe blocage parfait de l'Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_ParryWindowMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.45</strong></td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">6 (2)</code>.</p>
-
-      <h3 style="font-size:1rem">D. Remplir l'index 7 (coût du blocage)</h3>
-      <p>Sélectionner <code class="mono">7 (0)</code> dans l'arbre de gauche, puis remplir les deux propriétés :</p>
-      <table>
-        <thead>
-          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-27"><strong>-27</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe coût du blocage de l'Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_OmniblockStaminaCostMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>-0.364</strong></td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">7 (2)</code>.</p>
-
-      <h3 style="font-size:1rem">E. Remplir l'index 8 (endurance au blocage)</h3>
-      <p>Sélectionner <code class="mono">8 (0)</code> dans l'arbre de gauche, puis remplir les deux propriétés :</p>
-      <table>
-        <thead>
-          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-29"><strong>-29</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe endurance au blocage de l'Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_ParryStaminaRestoreMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.409</strong></td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">8 (2)</code>.</p>
-
-      <h3 style="font-size:1rem">F. Remplir l'index 9 (attaques)</h3>
-      <p>Sélectionner <code class="mono">9 (0)</code> dans l'arbre de gauche, puis remplir les deux propriétés :</p>
-      <table>
-        <thead>
-          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-31"><strong>-31</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe attaques de l'Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_AttackStaminaCostMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>-0.364</strong></td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">9 (2)</code>.</p>
-
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée après chaque remplacement. Les index 0, 1 et 6 (recharge, critiques en mêlée, vol de vie) ne se touchent pas : leurs valeurs actuelles sont déjà celles du profil.</p>
     </div>
 
     <div class="step">
       <h3><span class="stepnum">6</span> Sauvegarde et vérification d'intégrité</h3>
       <p>Sauvegarder (<code class="inline">Ctrl+S</code>), fermer puis rouvrir le fichier. Vérifier :</p>
       <ul class="checklist">
-        <li><code class="inline">CustomEffectParameters (10)</code> est bien conservé.</li>
-        <li>Tous les nœuds de 4 à 9 indiquent bien <code class="mono">(2)</code> enfants.</li>
-        <li>Les noms de classes (ex. <code class="mono">GE_DamageAgainstUntouchedMultiplier_C</code>, <code class="mono">GE_ParryWindowMultiplier_C</code>, <code class="mono">GE_AttackStaminaCostMultiplier_C</code>) s'affichent clairement à côté de leur <code class="inline">ObjectProperty</code>.</li>
+        <li><code class="inline">CustomEffectParameters (11)</code> est bien conservé.</li>
+        <li>Tous les nœuds de 0 à 10 indiquent bien <code class="mono">(2)</code> enfants.</li>
+        <li>Les noms de classes (ex. <code class="mono">GE_DamageAgainstUntouchedMultiplier_C</code>, <code class="mono">GE_ParryWindowMultiplier_C</code>, <code class="mono">GE_ItemLifestealMultiplier_C</code>) s'affichent toujours clairement à côté de leur <code class="inline">ObjectProperty</code> : la suppression ne doit jamais casser un Variant.</li>
+        <li>Le type <code class="mono">EItemWeaponSubtype</code> sous <code class="mono">Value2</code> vaut toujours <code class="mono">Short</code>.</li>
       </ul>
       <div class="callout tip">
         <p class="callout-title">💡 Pourquoi fermer puis rouvrir ?</p>
@@ -881,11 +813,10 @@
     </div>
   </section>
 
-  <!-- ============ SECTION 5 (FR) ============ -->
   <section class="section" id="m5-fr">
     <h2><span class="num">5</span> Compilation avec retoc (format Zen)</h2>
     <div class="card">
-    <p>Le dossier de travail doit reproduire l'arborescence interne du jeu avec <strong>uniquement</strong> l'arme modifiée : <code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\ITM_Weapon_SwordDawnwalker5a.uasset</code> + son <code class="mono">.uexp</code>. Ne pas mélanger les armes : un mod propre ne contient que l'asset visé. Ouvrir <code class="inline">cmd.exe</code> dans le dossier de <code class="inline">retoc.exe</code> et exécuter, sur <strong>une seule ligne continue</strong> :</p>
+    <p>Le dossier de travail doit reproduire l'arborescence interne du jeu avec <strong>uniquement</strong> la légendaire Duelist : <code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\ITM_Weapon_SwordDawnwalker5a.uasset</code> + son <code class="mono">.uexp</code>. Ne pas mélanger avec la mythique : un mod propre ne contient que l'asset visé. Ouvrir <code class="inline">cmd.exe</code> dans le dossier de <code class="inline">retoc.exe</code> et exécuter, sur <strong>une seule ligne continue</strong> :</p>
     <pre><code class="cmd">.\retoc.exe to-zen --version UE5_5 "D:\Downloads\dossier_mod_duelist_5a" "Sword_Of_SaintM_Duelist_OP_P.utoc"</code></pre>
     <div class="callout warn">
       <p class="callout-title">⚠️ Remarque</p>
@@ -902,7 +833,6 @@
     </div>
   </section>
 
-  <!-- ============ SECTION 6 (FR) ============ -->
   <section class="section" id="m6-fr">
     <h2><span class="num">6</span> Installation &amp; procédure de test</h2>
     <div class="card">
@@ -911,22 +841,24 @@
     </ol>
     <pre><code>...\The Blood of Dawnwalker\Dawnwalker\Content\Paks\~mods\</code></pre>
     <ol start="2">
-      <li><strong>Important</strong> : le mod du build principal (<code class="mono">Sword_Of_SaintM_OP_P</code>) et celui-ci ciblent <strong>la même arme</strong> : ne jamais laisser deux versions du mod légendaire installées ensemble, elles se remplacent. Décider laquelle garder.</li>
+      <li><strong>Important</strong> : le mod du build complet (<code class="mono">Sword_Of_SaintM_OP_P</code>) et celui-ci ciblent <strong>la même arme</strong> : ne jamais laisser deux versions du mod légendaire installées ensemble, elles se remplacent. Décider laquelle garder.</li>
       <li>Lancer le jeu et tester dans l'ordre :</li>
     </ol>
     <ul class="checklist">
       <li>Absence de crash au chargement du menu / de la sauvegarde.</li>
-      <li>Ouverture de l'inventaire et équipement de l'arme <em>(si une référence binaire était fausse, le jeu crasherait au moment d'équiper)</em>.</li>
+      <li>Ouverture de l'inventaire et équipement de la légendaire <em>(si une référence binaire était fausse, le jeu crasherait au moment d'équiper)</em>.</li>
+      <li>Cadence de l'épée : très rapide (type Short), taille et apparence inchangées.</li>
       <li>Coups critiques fréquents en mêlée (+50 % de chances), dégâts des critiques d'épée amplifiés (+40 %).</li>
       <li>Bloquer une attaque juste avant l'impact : la fenêtre de blocage parfait (+99 %) est nettement plus permissive.</li>
       <li>Après un blocage parfait : endurance restaurée (+90 %), coût du blocage réduit (−80 %).</li>
       <li>Enchaîner les attaques : la barre d'endurance baisse peu (coût des attaques −80 %), recharge des compétences d'épée −80 %.</li>
+      <li>Vol de vie toujours actif sur les coups portés (+50 %).</li>
     </ul>
     </div>
   </section>
 
   <footer>
-    <p>Page dédiée · Perfect Duelist · Légendaire · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v1.0</p>
+    <p>Page dédiée · Perfect Duelist · Légendaire allégée · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v1.1</p>
   </footer>
 </div>
 
@@ -936,8 +868,8 @@
 
 <section class="hero">
     <p class="kicker">Dedicated page · UE 5.5 weapon modding</p>
-    <h1>The Perfect Duelist: the duel-oriented legendary</h1>
-    <p class="lead">The "Perfect Duelist" profile applied to the legendary <code class="mono">ITM_Weapon_SwordDawnwalker5a</code>: a lightweight <strong>10-effect</strong> build focused on duels, critical hits and perfect blocks. Same method as the <a href="index.html">main guide</a>, but with <strong>its own numbers</strong>: imports, OuterIndex, Variant and <code class="inline">CustomEffectParameters</code> entries.</p>
+    <h1>The Perfect Duelist: the lightweight duel-oriented legendary</h1>
+    <p class="lead">The "Perfect Duelist" profile applied to <strong>your full-build legendary</strong> (the <a href="index.html">main guide</a>'s one, already switched to Short): trimmed down to <strong>11 entries</strong> (10 duel effects + lifesteal), 8 values adjusted, 9 entries deleted. <strong>Zero imports to add</strong>: every needed class already sits in your file (imports down to -51).</p>
     <div class="badges">
       <span class="badge">Unreal Engine 5.5</span>
       <span class="badge">IoStore / Zen container</span>
@@ -949,11 +881,12 @@
   <div class="card">
     <h2 style="font-size:1.05rem">⏱ In 30 seconds</h2>
     <ul class="checklist">
-      <li>Back up <code class="mono">ITM_Weapon_SwordDawnwalker5a.uasset</code> + its <code class="mono">.uexp</code> (a freshly extracted vanilla copy).</li>
-      <li>Add the 12 import rows from the <a href="#m3-en">corrected table</a> (rows -20 to -31), then close/reopen.</li>
-      <li>Replace the Value of the 4 original entries (index 0 to 3).</li>
-      <li>Create structures 4 to 9 in <code class="inline">CustomEffectParameters</code>, then fill the 6 blocks (Effect + Value).</li>
-      <li>Check: the tree shows <code class="mono">CustomEffectParameters (10)</code>, each node 4-9 with <code class="mono">(2)</code> children.</li>
+      <li>Copy the full-build legendary (<code class="mono">dossier_mod_legacy</code>) to a new work folder, with a backup.</li>
+      <li>Check the type: <code class="mono">EItemWeaponSubtype</code> under <code class="mono">Value2</code> = <code class="mono">Short</code> (already done in your base).</li>
+      <li>Set base damage to <strong>68-98</strong> (exact property: see section 4).</li>
+      <li>Delete the <strong>9 non-Duelist entries</strong> (everything except lifesteal), from index 19 down to 7.</li>
+      <li>Adjust the <strong>8 Duelist values</strong> (the table renumbers 0-10 after deletion).</li>
+      <li>Check: the tree shows <code class="mono">CustomEffectParameters (11)</code>, each node 0-10 with <code class="mono">(2)</code> children.</li>
       <li>Compile with <code class="inline">retoc to-zen</code>, <code class="mono">_P</code> suffix, copy the 3 files into <code class="mono">~mods</code>, test.</li>
     </ul>
   </div>
@@ -961,263 +894,194 @@
   <nav class="toc">
     <h2>Contents</h2>
     <ol>
-      <li><a href="#m1-en">Overview: the Perfect Duelist profile</a></li>
-      <li><a href="#m2-en">Statistics summary table (10 entries)</a></li>
-      <li><a href="#m3-en">The imports: the table to type (12 rows)</a></li>
+      <li><a href="#m1-en">Overview: the profile and the base</a></li>
+      <li><a href="#m2-en">Statistics summary table (11 entries)</a></li>
+      <li><a href="#m3-en">The imports: everything already exists, nothing to add</a></li>
       <li><a href="#m4-en">Step-by-step technical procedure</a></li>
       <li><a href="#m5-en">Compilation with retoc (Zen format)</a></li>
       <li><a href="#m6-en">Installation &amp; test procedure</a></li>
     </ol>
   </nav>
 
-  <!-- ============ SECTION 1 (EN) ============ -->
   <section class="section" id="m1-en">
-    <h2><span class="num">1</span> Overview: the Perfect Duelist profile</h2>
+    <h2><span class="num">1</span> Overview: the profile and the base</h2>
     <div class="card">
-    <p>The Perfect Duelist is the mod's "Version 2": a combat profile deliberately lighter than the main guide's full build (20 effects). On the legendary <code class="mono">ITM_Weapon_SwordDawnwalker5a</code> (<strong>Short</strong> type (fast attack), damage 68-98), it keeps the 4 original entries with boosted values and adds 6 duel-oriented effects: damage vs mortals and animals, perfect block window, block stamina cost, stamina restored on perfect block, attack stamina cost. Criticals do the heavy lifting: <strong>+50 % chance, +40 % damage</strong>.</p>
+    <p>The Perfect Duelist is the mod's "Version 2": a lightweight duel profile built <strong>on your full-build legendary</strong>, not on a vanilla asset. The starting point: <code class="mono">ITM_Weapon_SwordDawnwalker5a.uasset</code> as modified with the main guide (51 imports, 20 entries, type already switched from Great to Short via <code class="mono">EItemWeaponSubtype</code> under <code class="mono">Value2</code>). The profile keeps the 10 duel effects <strong>plus lifesteal</strong>, drops the other 9 (focus, dodge, stamina, magic), and makes criticals deadly: <strong>+50 % chance, +40 % damage</strong>.</p>
     <h3 style="font-size:1rem">Essential reminders (same as the main guide)</h3>
     <ul>
       <li>A negative <code class="inline">FPackageIndex</code> points into the Import Data: <strong>real index = −Variant − 1</strong>.</li>
-      <li>Imports always come <strong>in pairs</strong>: the parent Package (full path), then the <code class="inline">BlueprintGeneratedClass ..._C</code> class whose OuterIndex points to ITS package's row.</li>
+      <li>Imports always come <strong>in pairs</strong>: the parent Package, then the <code class="inline">BlueprintGeneratedClass ..._C</code> class whose OuterIndex points to ITS package's row.</li>
       <li>Never <code class="inline">Default__</code> (CDO): always the <code class="inline">..._C</code> class.</li>
     </ul>
-    <h3 style="font-size:1rem">The weapon's original state (before any modification)</h3>
-    <p>Its <code class="inline">CustomEffectParameters</code> table holds 4 entries (index 0 to 3):</p>
+    <h3 style="font-size:1rem">The starting state: your full-build legendary (20 entries)</h3>
+    <p>Before trimming, your file's <code class="inline">CustomEffectParameters</code> table holds the main guide's 20 entries:</p>
     <table>
       <thead>
-        <tr><th>Index</th><th>Original effect</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
+        <tr><th>Index</th><th>Statistic</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">0</td><td>Sword skill cooldown</td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-4</td><td class="mono" style="color:var(--muted)">to read</td></tr>
-        <tr><td class="mono">1</td><td>Melee critical hit chance</td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-2</td><td class="mono" style="color:var(--muted)">to read</td></tr>
-        <tr><td class="mono">2</td><td>Sword critical hit damage</td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-3</td><td class="mono" style="color:var(--muted)">to read</td></tr>
-        <tr><td class="mono">3</td><td>Damage vs supernatural (Corrupted)</td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono" style="color:var(--muted)">to read</td></tr>
+        <tr><td class="mono">0</td><td>Sword skill cooldown</td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-4</td><td class="mono">-0.364</td></tr>
+        <tr><td class="mono">1</td><td>Melee critical hit chance</td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-2</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">2</td><td>Sword critical hit damage</td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-3</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">3</td><td>Damage vs supernatural (Corrupted)</td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono">0.409</td></tr>
+        <tr><td class="mono">4</td><td>Damage vs mortals (Untouched)</td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono">-21</td><td class="mono">0.409</td></tr>
+        <tr><td class="mono">5</td><td>Damage vs animals</td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono">-23</td><td class="mono">0.409</td></tr>
+        <tr><td class="mono">6</td><td>Lifesteal</td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono">-25</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">7</td><td>Focus ability cost</td><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td><td class="mono">-27</td><td class="mono">-0.227</td></tr>
+        <tr><td class="mono">8</td><td>Focus charges on hit</td><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td><td class="mono">-29</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">9</td><td>Attack stamina cost</td><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td class="mono">-31</td><td class="mono">-0.227</td></tr>
+        <tr><td class="mono">10</td><td>Dodge stamina cost</td><td class="mono">GE_DodgeStaminaCostMultiplier_C</td><td class="mono">-33</td><td class="mono">-0.227</td></tr>
+        <tr><td class="mono">11</td><td>Block stamina cost</td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td class="mono">-35</td><td class="mono">-0.227</td></tr>
+        <tr><td class="mono">12</td><td>Max stamina</td><td class="mono">GE_StaminaAmountMultiplier_C</td><td class="mono">-37</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">13</td><td>Parry window</td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono">-39</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">14</td><td>Stamina restored on parry</td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td class="mono">-41</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">15</td><td>Focus charges on parry</td><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td><td class="mono">-43</td><td class="mono">0.455</td></tr>
+        <tr><td class="mono">16</td><td>Magic cost</td><td class="mono">GE_MagicCostMultiplier_C</td><td class="mono">-45</td><td class="mono">-0.227</td></tr>
+        <tr><td class="mono">17</td><td>Magic damage</td><td class="mono">GE_MagicDamageMultiplier_C</td><td class="mono">-47</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">18</td><td>Magic resistance</td><td class="mono">GE_MagicResistanceMultiplier_C</td><td class="mono">-49</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">19</td><td>Spell cooldown</td><td class="mono">GE_SpellCooldownMultiplier_C</td><td class="mono">-51</td><td class="mono">-0.227</td></tr>
       </tbody>
     </table>
-    <p style="font-size:.85rem;color:var(--muted)">The legendary's original values are not documented here: read them in UAssetGUI before replacing them, so you can roll back. Observed scale: <code class="mono">Value = % ÷ 220</code>.</p>
+    <p style="font-size:.85rem;color:var(--muted)">Values from the main guide's final table: if you adjusted some to your taste in your build, mentally replace them with your real values, those are the starting point. The indexes in this table are the ones <strong>before</strong> deletion: the deletion step in section 4 works on them.</p>
     <div class="callout warn">
       <p class="callout-title">⚠ Golden rule</p>
-      <p>An asset's numbers are <strong>never</strong> copied from one file to another: an <code class="inline">OuterIndex</code> or a <code class="inline">Variant</code> only makes sense inside the file that holds it. Before any build on a new weapon: note its last import row and its original <code class="inline">CustomEffectParameters</code> table.</p>
+      <p>An asset's numbers are <strong>never</strong> copied from one file to another: an <code class="inline">OuterIndex</code> or a <code class="inline">Variant</code> only makes sense inside the file that holds it. This page assumes your full-build file; on any other copy of the legendary, first note its last import row and its <code class="inline">CustomEffectParameters</code> table.</p>
     </div>
     </div>
   </section>
 
-  <!-- ============ SECTION 2 (EN) ============ -->
   <section class="section" id="m2-en">
-    <h2><span class="num">2</span> Statistics summary table (10 entries)</h2>
+    <h2><span class="num">2</span> Statistics summary table (11 entries)</h2>
     <div class="card">
-    <p>The build <strong>keeps the 4 original effects with boosted values</strong> (index 0 to 3) and <strong>adds the Duelist profile's 6 effects</strong> (index 4 to 9). The final tree must show <code class="mono">CustomEffectParameters (10)</code>:</p>
+    <p>After deleting the 9 non-Duelist entries, the table automatically renumbers <strong>0 to 10</strong>. Seven entries keep their original Effect and Variant (nothing to re-type), eight Values change. The final tree must show <code class="mono">CustomEffectParameters (11)</code>:</p>
     <table>
       <thead>
         <tr><th>Index</th><th>Target statistic</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">0</td><td>Sword skill cooldown ≈ −80 % <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-4</td><td class="mono"><strong>-0.364</strong></td></tr>
-        <tr><td class="mono">1</td><td>Melee critical hit chance ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-2</td><td class="mono"><strong>0.227</strong></td></tr>
-        <tr><td class="mono">2</td><td>Sword critical hit damage ≈ +40 % <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-3</td><td class="mono"><strong>0.182</strong></td></tr>
-        <tr><td class="mono">3</td><td>Damage vs supernatural (Corrupted) ≈ +40 % <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono"><strong>0.182</strong></td></tr>
-        <tr class="highlight"><td class="mono">4</td><td><strong>Damage vs mortals (Untouched) +40 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-21</span></td><td class="mono"><strong>0.182</strong></td></tr>
-        <tr class="highlight"><td class="mono">5</td><td><strong>Damage vs animals +40 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-23</span></td><td class="mono"><strong>0.182</strong></td></tr>
-        <tr class="highlight"><td class="mono">6</td><td><strong>Perfect block window +99 %</strong></td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono"><span class="pill new">-25</span></td><td class="mono"><strong>0.45</strong></td></tr>
-        <tr class="highlight"><td class="mono">7</td><td><strong>Block stamina cost −80 %</strong></td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-27</span></td><td class="mono"><strong>-0.364</strong></td></tr>
-        <tr class="highlight"><td class="mono">8</td><td><strong>Stamina restored on perfect block +90 %</strong></td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td class="mono"><span class="pill new">-29</span></td><td class="mono"><strong>0.409</strong></td></tr>
-        <tr class="highlight"><td class="mono">9</td><td><strong>Attack stamina cost −80 %</strong></td><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-31</span></td><td class="mono"><strong>-0.364</strong></td></tr>
+        <tr><td class="mono">0</td><td>Sword skill cooldown <span style="color:var(--muted);font-size:.8rem">(unchanged)</span></td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-4</td><td class="mono">-0.364</td></tr>
+        <tr><td class="mono">1</td><td>Melee critical hit chance <span style="color:var(--muted);font-size:.8rem">(unchanged)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-2</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">2</td><td>Sword critical hit damage <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-3</td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr><td class="mono">3</td><td>Damage vs supernatural (Corrupted) <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr><td class="mono">4</td><td>Damage vs mortals (Untouched) <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono">-21</td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr><td class="mono">5</td><td>Damage vs animals <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono">-23</td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr><td class="mono">6</td><td>Lifesteal <span style="color:var(--muted);font-size:.8rem">(unchanged)</span></td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono">-25</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">7</td><td>Attack stamina cost <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td class="mono">-31</td><td class="mono"><strong>-0.364</strong></td></tr>
+        <tr><td class="mono">8</td><td>Block stamina cost <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td class="mono">-35</td><td class="mono"><strong>-0.364</strong></td></tr>
+        <tr><td class="mono">9</td><td>Perfect block window <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono">-39</td><td class="mono"><strong>0.45</strong></td></tr>
+        <tr><td class="mono">10</td><td>Stamina restored on perfect block <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td class="mono">-41</td><td class="mono"><strong>0.409</strong></td></tr>
       </tbody>
     </table>
-    <p style="font-size:.85rem;color:var(--muted)">The Duelist profile does not touch lifesteal, magic or focus charges: for those effects, see the <a href="index.html">main guide</a>'s full build. The +99 % perfect block window (<code class="mono">0.45</code>) comes close to the highest observed value (<code class="mono">0.455</code> ≈ +100 %).</p>
+    <p style="font-size:.85rem;color:var(--muted)">Lifesteal (index 6) stays at its full-build value (<code class="mono">0.227</code> ≈ +50 %): the Duelist profile keeps it as is. The +99 % perfect block window (<code class="mono">0.45</code>) comes close to the highest observed value (<code class="mono">0.455</code> ≈ +100 %). Observed scale: <code class="mono">Value = % ÷ 220</code>.</p>
     </div>
   </section>
 
-  <!-- ============ SECTION 3 (EN) ============ -->
   <section class="section" id="m3-en">
-    <h2><span class="num">3</span> The imports: the table to type (12 rows)</h2>
+    <h2><span class="num">3</span> The imports: everything already exists, nothing to add</h2>
     <div class="card">
-    <p>Same pattern as the main guide: <strong>2 rows per effect</strong> (the parent Package, then the <code class="inline">..._C</code> class), typed on the <code class="mono">*</code> row at the bottom of the Import Data. The vanilla legendary has 19 imports: the 6 pairs therefore start at row -20:</p>
+    <p>The profile's 11 effects all point to classes <strong>already present</strong> in your file: the 4 native ones (original rows -1 to -4) and the 7 added by the full build (rows -21 to -41). <strong>No row to type in the Import Data.</strong> Reference table, to check each Variant:</p>
     <table>
       <thead>
-        <tr><th>Auto row</th><th>ClassPackage</th><th>ClassName</th><th>OuterIndex</th><th>ObjectName</th></tr>
+        <tr><th>Effect</th><th>Variant</th><th>Targeted class row (ObjectName)</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">-20</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstUntouchedMultiplier</td></tr>
-        <tr><td class="mono">-21</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-20</td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td></tr>
-        <tr><td class="mono">-22</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstAnimalsMultiplier</td></tr>
-        <tr><td class="mono">-23</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-22</td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td></tr>
-        <tr><td class="mono">-24</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryWindowMultiplier</td></tr>
-        <tr><td class="mono">-25</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-24</td><td class="mono">GE_ParryWindowMultiplier_C</td></tr>
-        <tr><td class="mono">-26</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_OmniblockStaminaCostMultiplier</td></tr>
-        <tr><td class="mono">-27</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-26</td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td></tr>
-        <tr><td class="mono">-28</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryStaminaRestoreMultiplier</td></tr>
-        <tr><td class="mono">-29</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-28</td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td></tr>
-        <tr><td class="mono">-30</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_AttackStaminaCostMultiplier</td></tr>
-        <tr><td class="mono">-31</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-30</td><td class="mono">GE_AttackStaminaCostMultiplier_C</td></tr>
+        <tr><td>Sword skill cooldown</td><td class="mono">-4</td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td></tr>
+        <tr><td>Melee critical hit chance</td><td class="mono">-2</td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td></tr>
+        <tr><td>Sword critical hit damage</td><td class="mono">-3</td><td class="mono">GE_SwordCritDamageMultiplier_C</td></tr>
+        <tr><td>Damage vs supernatural (Corrupted)</td><td class="mono">-1</td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td></tr>
+        <tr><td>Damage vs mortals (Untouched)</td><td class="mono">-21</td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td></tr>
+        <tr><td>Damage vs animals</td><td class="mono">-23</td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td></tr>
+        <tr><td>Lifesteal</td><td class="mono">-25</td><td class="mono">GE_ItemLifestealMultiplier_C</td></tr>
+        <tr><td>Attack stamina cost</td><td class="mono">-31</td><td class="mono">GE_AttackStaminaCostMultiplier_C</td></tr>
+        <tr><td>Block stamina cost</td><td class="mono">-35</td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td></tr>
+        <tr><td>Perfect block window</td><td class="mono">-39</td><td class="mono">GE_ParryWindowMultiplier_C</td></tr>
+        <tr><td>Stamina restored on perfect block</td><td class="mono">-41</td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td></tr>
       </tbody>
     </table>
-    <div class="callout warn">
-      <p class="callout-title">⚠ Start from a fresh vanilla copy</p>
-      <p>The main build's work folder (<code class="mono">dossier_mod_legacy</code>) holds the <strong>already-modified</strong> legendary (20 entries): its numbers no longer match this guide. Extract a fresh vanilla copy of the asset before starting. This guide assumes the vanilla asset, with its 19 original imports and its 4-entry table.</p>
-    </div>
+    <div class="callout info">
+        <p class="callout-title">✔ What about the deleted effects' imports?</p>
+        <p>The rows of the 9 deleted effects (VampireFocus, FocusOnHit, dodge, stamina, focus on parry, magic, spell cooldown) <strong>stay in the Import Data</strong>: that is harmless. An unused import activates nothing, only <code class="inline">CustomEffectParameters</code> entries create in-game effects. No need to remove them.</p>
+      </div>
     </div>
   </section>
 
-  <!-- ============ SECTION 4 (EN) ============ -->
   <section class="section" id="m4-en">
     <h2><span class="num">4</span> Step-by-step technical procedure</h2>
 
     <div class="step">
-      <h3><span class="stepnum">1</span> Safety backup</h3>
-      <p>Before any modification, copy <code class="mono">ITM_Weapon_SwordDawnwalker5a.uasset</code> and its <code class="mono">.uexp</code> to a backup folder. This step never changes, whatever the weapon.</p>
+      <h3><span class="stepnum">1</span> Safety copy and new work folder</h3>
+      <p>Copy <code class="mono">ITM_Weapon_SwordDawnwalker5a.uasset</code> and its <code class="mono">.uexp</code> from <code class="mono">dossier_mod_legacy</code> to the new folder <code class="mono">dossier_mod_duelist_5a</code> (reproducing the <code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\</code> tree). The full build's folder stays untouched: it is your reference backup.</p>
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">2</span> Adding the imports to the Import Data (pattern: 2 rows per effect)</h3>
-      <ol>
-        <li>Open <code class="inline">ITM_Weapon_SwordDawnwalker5a.uasset</code> in UAssetGUI (engine 5.5, Dawnwalker mapping).</li>
-        <li>Click <strong>Import Data</strong> in the left-hand tree.</li>
-        <li>On the <code class="mono">*</code> row at the bottom, type one by one the 12 rows of the <a href="#m3-en">section 3 table</a>: each row automatically takes the next number (-20 to -31).</li>
-      </ol>
-      <p><strong>Control</strong>: close the file (without saving if asked) then reopen it. The 12 new rows must be there, numbered -20 to -31, with the OuterIndex exactly as in the table.</p>
+      <h3><span class="stepnum">2</span> Weapon type: Short (already done in your base)</h3>
+      <p>Open the file in UAssetGUI (engine 5.5, Dawnwalker mapping) and check the <code class="mono">EItemWeaponSubtype</code> property under <code class="mono">Value2</code>: it must read <code class="mono">Short</code>. That change (Great to Short) is what makes the sword very fast, without touching its size or appearance. Your full-build legendary is already Short: this step is a plain verification.</p>
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">3</span> Automatic Name Map check</h3>
-      <p>Click <strong>Name Map</strong> in the left-hand menu: every new text string must appear at the bottom of the table. UAssetGUI manages this table automatically, this check only confirms that no write got corrupted.</p>
-    </div>
-
-    <div class="step">
-      <h3><span class="stepnum">4</span> Creating the parent structures in CustomEffectParameters</h3>
-      <ol>
-        <li>Click <code class="inline">CustomEffectParameters (4)</code>.</li>
-        <li>On the <code class="mono">*</code> row of the right-hand grid, create index 4:</li>
-      </ol>
-      <div class="fieldrow"><span class="k">Name</span><span class="v">4</span></div>
-      <div class="fieldrow"><span class="k">Type</span><span class="v">StructProperty</span></div>
-      <div class="fieldrow"><span class="k">Variant</span><span class="v">CustomEffectParameter</span></div>
-      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter.</p>
-      <p>Repeat the same operation to create indexes 5 to 9: on each new <code class="mono">*</code> row, type the index number as Name, then:</p>
-      <table>
-        <thead>
-          <tr><th>Created index</th><th>Name</th><th>Type</th><th>Variant</th></tr>
-        </thead>
-        <tbody>
-        <tr><td class="mono">5</td><td class="mono">5</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
-        <tr><td class="mono">6</td><td class="mono">6</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
-        <tr><td class="mono">7</td><td class="mono">7</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
-        <tr><td class="mono">8</td><td class="mono">8</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
-        <tr><td class="mono">9</td><td class="mono">9</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
-        </tbody>
-      </table>
-      <div class="callout info">
-        <p class="callout-title">✔ Expected result</p>
-        <p>The tree on the left must finally show <code>CustomEffectParameters (10)</code>: the 6 created structures (index 4 to 9) are empty, each marked <code>(0)</code>.</p>
+      <h3><span class="stepnum">3</span> Base damage: 68-98</h3>
+      <p>Set base damage to <strong>68-98</strong>: deliberately below Version 1, above vanilla, criticals do the heavy lifting.</p>
+      <div class="callout warn">
+        <p class="callout-title">⚠ Step to be completed</p>
+        <p>The exact property modified for damage will be documented here as soon as the UAssetGUI screenshots arrive (it sits in the same area as the type, under <code class="mono">Value2</code>). Do not invent a value: only set the damage range shown in your screenshots.</p>
       </div>
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">5</span> Filling in the child fields</h3>
-      <p>Two phases: first <strong>boost the Value of the 4 original entries</strong> (their Effect is already filled), then fill the 6 new entries.</p>
-      <h3 style="font-size:1rem">Phase 1 · Boost the 4 original entries (index 0 to 3)</h3>
-      <p>For each index, select the <code class="mono">N (2)</code> node in the tree, click the <code class="mono">Value</code> property and replace its value:</p>
+      <h3><span class="stepnum">4</span> Deleting the 9 non-Duelist entries</h3>
+      <p>In the left-hand tree, select <code class="inline">CustomEffectParameters (20)</code>. Delete <strong>one by one</strong> the following 9 entries, <strong>always from the highest index down</strong> (the remaining indexes do not move as long as you delete above them):</p>
       <table>
         <thead>
-          <tr><th>Index</th><th>Statistic</th><th>New Value</th></tr>
+          <tr><th>Order</th><th>Index to delete</th><th>Effect</th></tr>
         </thead>
         <tbody>
-          <tr><td class="mono">0</td><td>Sword skill cooldown</td><td class="mono" data-copy="-0.364"><strong>-0.364</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ −80 %)</span></td></tr>
-          <tr><td class="mono">1</td><td>Melee critical hit chance</td><td class="mono" data-copy="0.227"><strong>0.227</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +50 %)</span></td></tr>
-          <tr><td class="mono">2</td><td>Sword critical hit damage</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
-          <tr><td class="mono">3</td><td>Damage vs supernatural (Corrupted)</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
+        <tr><td class="mono">1</td><td class="mono">19</td><td>Spell cooldown</td></tr>
+        <tr><td class="mono">2</td><td class="mono">18</td><td>Magic resistance</td></tr>
+        <tr><td class="mono">3</td><td class="mono">17</td><td>Magic damage</td></tr>
+        <tr><td class="mono">4</td><td class="mono">16</td><td>Magic cost</td></tr>
+        <tr><td class="mono">5</td><td class="mono">15</td><td>Focus charges on parry</td></tr>
+        <tr><td class="mono">6</td><td class="mono">12</td><td>Max stamina</td></tr>
+        <tr><td class="mono">7</td><td class="mono">10</td><td>Dodge stamina cost</td></tr>
+        <tr><td class="mono">8</td><td class="mono">8</td><td>Focus charges on hit</td></tr>
+        <tr><td class="mono">9</td><td class="mono">7</td><td>Focus ability cost</td></tr>
         </tbody>
       </table>
-      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter after each replacement. Read the displayed original value first (not documented here) if you want to be able to restore it.</p>
-      <h3 style="font-size:1rem">Phase 2 · The 6 new entries (index 4 to 9)</h3>
-      <p>For <strong>each</strong> created index, select the <code class="mono">N (0)</code> node then fill the two child properties (Effect then Value):</p>
-      <h3 style="font-size:1rem">A. Fill in index 4 (Untouched)</h3>
-      <p>Select <code class="mono">4 (0)</code> in the left-hand tree, then fill in both properties:</p>
-      <table>
-        <thead>
-          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-21"><strong>-21</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the Untouched class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_DamageAgainstUntouchedMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.182</strong></td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">4 (2)</code>.</p>
+      <p>For each deletion: click the <code class="mono">N (2)</code> node in the tree, then delete it (right-click on the element in the tree, or your UAssetGUI version's delete command). After the 9 deletions, the tree must show <code class="mono">CustomEffectParameters (11)</code> and the renumbered 0-10 table must match section 2's table.</p>
+      <div class="callout warn">
+        <p class="callout-title">⚠ Lifesteal stays</p>
+        <p>Entry 6 (lifesteal) is not deleted: the Duelist profile keeps it. If your UAssetGUI version offers no array-element deletion, report it: the alternative will be documented.</p>
+      </div>
+    </div>
 
-      <h3 style="font-size:1rem">B. Fill in index 5 (Animals)</h3>
-      <p>Select <code class="mono">5 (0)</code> in the left-hand tree, then fill in both properties:</p>
+    <div class="step">
+      <h3><span class="stepnum">5</span> The 8 Duelist values</h3>
+      <p>With the renumbering done, select each <code class="mono">N (2)</code> node, click the <code class="mono">Value</code> property and replace:</p>
       <table>
         <thead>
-          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+          <tr><th>Index</th><th>Statistic</th><th>Full-build Value</th><th>New Value</th></tr>
         </thead>
         <tbody>
-          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-23"><strong>-23</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the Animals class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_DamageAgainstAnimalsMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.182</strong></td></tr>
+          <tr><td class="mono">2</td><td>Sword critical hit damage</td><td class="mono">0.227</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
+          <tr><td class="mono">3</td><td>Damage vs supernatural</td><td class="mono">0.409</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
+          <tr><td class="mono">4</td><td>Damage vs mortals (Untouched)</td><td class="mono">0.409</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
+          <tr><td class="mono">5</td><td>Damage vs animals</td><td class="mono">0.409</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
+          <tr><td class="mono">7</td><td>Attack stamina cost</td><td class="mono">-0.227</td><td class="mono" data-copy="-0.364"><strong>-0.364</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ −80 %)</span></td></tr>
+          <tr><td class="mono">8</td><td>Block stamina cost</td><td class="mono">-0.227</td><td class="mono" data-copy="-0.364"><strong>-0.364</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ −80 %)</span></td></tr>
+          <tr><td class="mono">9</td><td>Perfect block window</td><td class="mono">0.227</td><td class="mono" data-copy="0.45"><strong>0.45</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +99 %)</span></td></tr>
+          <tr><td class="mono">10</td><td>Stamina restored on perfect block</td><td class="mono">0.455</td><td class="mono" data-copy="0.409"><strong>0.409</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +90 %)</span></td></tr>
         </tbody>
       </table>
-      <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">5 (2)</code>.</p>
-
-      <h3 style="font-size:1rem">C. Fill in index 6 (perfect block)</h3>
-      <p>Select <code class="mono">6 (0)</code> in the left-hand tree, then fill in both properties:</p>
-      <table>
-        <thead>
-          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-25"><strong>-25</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the perfect block class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_ParryWindowMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.45</strong></td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">6 (2)</code>.</p>
-
-      <h3 style="font-size:1rem">D. Fill in index 7 (block cost)</h3>
-      <p>Select <code class="mono">7 (0)</code> in the left-hand tree, then fill in both properties:</p>
-      <table>
-        <thead>
-          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-27"><strong>-27</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the block cost class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_OmniblockStaminaCostMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>-0.364</strong></td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">7 (2)</code>.</p>
-
-      <h3 style="font-size:1rem">E. Fill in index 8 (perfect block stamina)</h3>
-      <p>Select <code class="mono">8 (0)</code> in the left-hand tree, then fill in both properties:</p>
-      <table>
-        <thead>
-          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-29"><strong>-29</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the perfect block stamina class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_ParryStaminaRestoreMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.409</strong></td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">8 (2)</code>.</p>
-
-      <h3 style="font-size:1rem">F. Fill in index 9 (attacks)</h3>
-      <p>Select <code class="mono">9 (0)</code> in the left-hand tree, then fill in both properties:</p>
-      <table>
-        <thead>
-          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-31"><strong>-31</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the attacks class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_AttackStaminaCostMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>-0.364</strong></td></tr>
-        </tbody>
-      </table>
-      <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">9 (2)</code>.</p>
-
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter after each replacement. Indexes 0, 1 and 6 (cooldown, melee crits, lifesteal) are untouched: their current values already match the profile.</p>
     </div>
 
     <div class="step">
       <h3><span class="stepnum">6</span> Save and integrity check</h3>
       <p>Save (<code class="inline">Ctrl+S</code>), close then reopen the file. Check:</p>
       <ul class="checklist">
-        <li><code class="inline">CustomEffectParameters (10)</code> is preserved.</li>
-        <li>Every node from 4 to 9 shows <code class="mono">(2)</code> children.</li>
-        <li>Class names (e.g. <code class="mono">GE_DamageAgainstUntouchedMultiplier_C</code>, <code class="mono">GE_ParryWindowMultiplier_C</code>, <code class="mono">GE_AttackStaminaCostMultiplier_C</code>) display clearly next to their <code class="inline">ObjectProperty</code>.</li>
+        <li><code class="inline">CustomEffectParameters (11)</code> is preserved.</li>
+        <li>Every node from 0 to 10 shows <code class="mono">(2)</code> children.</li>
+        <li>Class names (e.g. <code class="mono">GE_DamageAgainstUntouchedMultiplier_C</code>, <code class="mono">GE_ParryWindowMultiplier_C</code>, <code class="mono">GE_ItemLifestealMultiplier_C</code>) still display clearly next to their <code class="inline">ObjectProperty</code>: a deletion must never break a Variant.</li>
+        <li>The <code class="mono">EItemWeaponSubtype</code> type under <code class="mono">Value2</code> still reads <code class="mono">Short</code>.</li>
       </ul>
       <div class="callout tip">
         <p class="callout-title">💡 Why close then reopen?</p>
@@ -1226,11 +1090,10 @@
     </div>
   </section>
 
-  <!-- ============ SECTION 5 (EN) ============ -->
   <section class="section" id="m5-en">
     <h2><span class="num">5</span> Compilation with retoc (Zen format)</h2>
     <div class="card">
-    <p>The work folder must reproduce the game's internal tree with <strong>only</strong> the modified weapon: <code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\ITM_Weapon_SwordDawnwalker5a.uasset</code> + its <code class="mono">.uexp</code>. Do not mix weapons: a clean mod contains only the targeted asset. Open <code class="inline">cmd.exe</code> in <code class="inline">retoc.exe</code>'s folder and run, on <strong>one single continuous line</strong>:</p>
+    <p>The work folder must reproduce the game's internal tree with <strong>only</strong> the Duelist legendary: <code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\ITM_Weapon_SwordDawnwalker5a.uasset</code> + its <code class="mono">.uexp</code>. Do not mix with the mythic: a clean mod contains only the targeted asset. Open <code class="inline">cmd.exe</code> in <code class="inline">retoc.exe</code>'s folder and run, on <strong>one single continuous line</strong>:</p>
     <pre><code class="cmd">.\retoc.exe to-zen --version UE5_5 "D:\Downloads\dossier_mod_duelist_5a" "Sword_Of_SaintM_Duelist_OP_P.utoc"</code></pre>
     <div class="callout warn">
       <p class="callout-title">⚠️ Note</p>
@@ -1247,7 +1110,6 @@
     </div>
   </section>
 
-  <!-- ============ SECTION 6 (EN) ============ -->
   <section class="section" id="m6-en">
     <h2><span class="num">6</span> Installation &amp; test procedure</h2>
     <div class="card">
@@ -1256,22 +1118,24 @@
     </ol>
     <pre><code>...\The Blood of Dawnwalker\Dawnwalker\Content\Paks\~mods\</code></pre>
     <ol start="2">
-      <li><strong>Important</strong>: the main build's mod (<code class="mono">Sword_Of_SaintM_OP_P</code>) and this one target <strong>the same weapon</strong>: never leave two versions of the legendary mod installed together, they replace each other. Decide which one to keep.</li>
+      <li><strong>Important</strong>: the full build's mod (<code class="mono">Sword_Of_SaintM_OP_P</code>) and this one target <strong>the same weapon</strong>: never leave two versions of the legendary mod installed together, they replace each other. Decide which one to keep.</li>
       <li>Launch the game and test in order:</li>
     </ol>
     <ul class="checklist">
       <li>No crash when loading the menu / the save.</li>
-      <li>Open the inventory and equip the weapon <em>(if a binary reference was wrong, the game would crash when equipping)</em>.</li>
+      <li>Open the inventory and equip the legendary <em>(if a binary reference was wrong, the game would crash when equipping)</em>.</li>
+      <li>Sword cadence: very fast (Short type), size and appearance unchanged.</li>
       <li>Frequent melee criticals (+50 % chance), amplified sword crit damage (+40 %).</li>
       <li>Block an attack just before impact: the perfect block window (+99 %) is clearly more forgiving.</li>
       <li>After a perfect block: stamina restored (+90 %), reduced block cost (−80 %).</li>
       <li>Chain attacks: the stamina bar barely drops (attack cost −80 %), sword skill cooldown −80 %.</li>
+      <li>Lifesteal still active on landed hits (+50 %).</li>
     </ul>
     </div>
   </section>
 
   <footer>
-    <p>Dedicated page · Perfect Duelist · Legendary · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v1.0</p>
+    <p>Dedicated page · Perfect Duelist · Lightweight Legendary · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v1.1</p>
   </footer>
 </div>
 
