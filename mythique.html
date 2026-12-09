@@ -609,7 +609,7 @@
       <li>Vérifier les dégâts natifs : <code class="mono">Weapon_Damage_Min</code>/<code class="mono">Max</code> = 84-120, rien à modifier.</li>
 <li>Passer le type d'arme de <strong>Great</strong> à <strong>Short</strong> (<code class="mono">EItemWeaponSubtype</code> sous <code class="mono">Value2</code>) : cadence très rapide, taille et apparence inchangées.</li>
       <li>Ajouter les 34 lignes d'imports du <a href="#m3-fr">tableau corrigé</a> (lignes -23 à -56), puis fermer/rouvrir.</li>
-      <li>Booster la Value des 5 entrées d'origine (index 0 à 4) : +100 %, +50 %, +50 %, +50 %, −80 %.</li>
+      <li>Booster la Value des 5 entrées d'origine (index 0 à 4) : +84 %, +84 %, +53 %, +79 %, −80 %.</li>
       <li>Créer les structures 5 à 21 dans <code class="inline">CustomEffectParameters</code>, puis remplir les 17 blocs (Effect + Value).</li>
       <li>Contrôler : l'arbre affiche <code class="mono">CustomEffectParameters (22)</code>, chaque nœud 5-21 à <code class="mono">(2)</code> enfants.</li>
       <li>Compiler avec <code class="inline">retoc to-zen</code>, suffixe <code class="mono">_P</code>, copier les 3 fichiers dans <code class="mono">~mods</code>, tester.</li>
@@ -670,31 +670,32 @@
     <h2><span class="num">2</span> Tableau récapitulatif des statistiques (22 entrées)</h2>
     <div class="card">
     <p>Le build <strong>conserve les 5 effets d'origine en boostant leurs valeurs</strong> (index 0 à 4, comme sur la légendaire) et <strong>ajoute les 16 effets du guide principal plus le focus au blocage</strong> (index 5 à 21). L'arbre final doit indiquer <code class="mono">CustomEffectParameters (22)</code> :</p>
+<p style="font-size:.85rem;color:var(--muted)">→ Logique des valeurs (l'Éveil) : les 5 bénédictions natives s'éveillent ×4 leur valeur dormante (21→84, 21→84, 13→53, 20→79, signature −80 %) ; les grâces ajoutées par le saint coulent à ×3 la lueur fondatrice (+63 %) ; les rendus sont doublés (+100 %) ; les fardeaux divisés par deux (−50 %). La bénédiction fondatrice éveillée pèse 84, comme le plancher de dégâts natifs de la lame.</p>
     <table>
       <thead>
         <tr><th>Index</th><th>Statistique visée</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">0</td><td>Dégâts contre les surnaturels (Corrupted) ≈ +100 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono"><strong>0.455</strong></td></tr>
-        <tr><td class="mono">1</td><td>Régénération active des charges de focus ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td class="mono">-2</td><td class="mono"><strong>0.227</strong></td></tr>
-        <tr><td class="mono">2</td><td>Chances de critique en mêlée ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-3</td><td class="mono"><strong>0.227</strong></td></tr>
-        <tr><td class="mono">3</td><td>Dégâts des critiques d’épée ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-4</td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr><td class="mono">0</td><td>Dégâts contre les surnaturels (Corrupted) ≈ +84 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono"><strong>0.384</strong></td></tr>
+        <tr><td class="mono">1</td><td>Régénération active des charges de focus ≈ +84 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td class="mono">-2</td><td class="mono"><strong>0.384</strong></td></tr>
+        <tr><td class="mono">2</td><td>Chances de critique en mêlée ≈ +53 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-3</td><td class="mono"><strong>0.24</strong></td></tr>
+        <tr><td class="mono">3</td><td>Dégâts des critiques d’épée ≈ +79 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-4</td><td class="mono"><strong>0.36</strong></td></tr>
         <tr><td class="mono">4</td><td>Recharge des compétences d’épée ≈ −80 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-5</td><td class="mono"><strong>-0.364</strong></td></tr>
-        <tr class="highlight"><td class="mono">5</td><td><strong>Damage vs Mortels +90 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-24</span></td><td class="mono"><strong>0.409</strong></td></tr>
-        <tr class="highlight"><td class="mono">6</td><td><strong>Damage vs Animals +90 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-26</span></td><td class="mono"><strong>0.409</strong></td></tr>
-        <tr class="highlight"><td class="mono">7</td><td><strong>Vol de vie +50 %</strong></td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono"><span class="pill new">-28</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">5</td><td><strong>Damage vs Mortels +63 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-24</span></td><td class="mono"><strong>0.288</strong></td></tr>
+        <tr class="highlight"><td class="mono">6</td><td><strong>Damage vs Animals +63 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-26</span></td><td class="mono"><strong>0.288</strong></td></tr>
+        <tr class="highlight"><td class="mono">7</td><td><strong>Vol de vie +63 %</strong></td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono"><span class="pill new">-28</span></td><td class="mono"><strong>0.288</strong></td></tr>
         <tr class="highlight"><td class="mono">8</td><td><strong>Coût des capacités de focus −50 %</strong></td><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td><td class="mono"><span class="pill new">-30</span></td><td class="mono"><strong>-0.227</strong></td></tr>
         <tr class="highlight"><td class="mono">9</td><td><strong>Charges de focus par coup +100 %</strong></td><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td><td class="mono"><span class="pill new">-32</span></td><td class="mono"><strong>0.455</strong></td></tr>
         <tr class="highlight"><td class="mono">10</td><td><strong>Coût d'endurance des attaques −50 %</strong></td><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-34</span></td><td class="mono"><strong>-0.227</strong></td></tr>
         <tr class="highlight"><td class="mono">11</td><td><strong>Coût d'endurance de l'esquive −50 %</strong></td><td class="mono">GE_DodgeStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-36</span></td><td class="mono"><strong>-0.227</strong></td></tr>
         <tr class="highlight"><td class="mono">12</td><td><strong>Coût d'endurance du blocage −50 %</strong></td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-38</span></td><td class="mono"><strong>-0.227</strong></td></tr>
-        <tr class="highlight"><td class="mono">13</td><td><strong>Endurance maximale +50 %</strong></td><td class="mono">GE_StaminaAmountMultiplier_C</td><td class="mono"><span class="pill new">-40</span></td><td class="mono"><strong>0.227</strong></td></tr>
-        <tr class="highlight"><td class="mono">14</td><td><strong>Fenêtre de parade +50 %</strong></td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono"><span class="pill new">-42</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">13</td><td><strong>Endurance maximale +63 %</strong></td><td class="mono">GE_StaminaAmountMultiplier_C</td><td class="mono"><span class="pill new">-40</span></td><td class="mono"><strong>0.288</strong></td></tr>
+        <tr class="highlight"><td class="mono">14</td><td><strong>Fenêtre de parade +63 %</strong></td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono"><span class="pill new">-42</span></td><td class="mono"><strong>0.288</strong></td></tr>
         <tr class="highlight"><td class="mono">15</td><td><strong>Endurance restaurée à la parade +100 %</strong></td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td class="mono"><span class="pill new">-44</span></td><td class="mono"><strong>0.455</strong></td></tr>
         <tr class="highlight"><td class="mono">16</td><td><strong>Charges de focus à la parade +100 %</strong></td><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td><td class="mono"><span class="pill new">-46</span></td><td class="mono"><strong>0.455</strong></td></tr>
         <tr class="highlight"><td class="mono">17</td><td><strong>Coût des sorts −50 %</strong></td><td class="mono">GE_MagicCostMultiplier_C</td><td class="mono"><span class="pill new">-48</span></td><td class="mono"><strong>-0.227</strong></td></tr>
-        <tr class="highlight"><td class="mono">18</td><td><strong>Dégâts magiques +50 %</strong></td><td class="mono">GE_MagicDamageMultiplier_C</td><td class="mono"><span class="pill new">-50</span></td><td class="mono"><strong>0.227</strong></td></tr>
-        <tr class="highlight"><td class="mono">19</td><td><strong>Résistance magique +50 %</strong></td><td class="mono">GE_MagicResistanceMultiplier_C</td><td class="mono"><span class="pill new">-52</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">18</td><td><strong>Dégâts magiques +63 %</strong></td><td class="mono">GE_MagicDamageMultiplier_C</td><td class="mono"><span class="pill new">-50</span></td><td class="mono"><strong>0.288</strong></td></tr>
+        <tr class="highlight"><td class="mono">19</td><td><strong>Résistance magique +63 %</strong></td><td class="mono">GE_MagicResistanceMultiplier_C</td><td class="mono"><span class="pill new">-52</span></td><td class="mono"><strong>0.288</strong></td></tr>
         <tr class="highlight"><td class="mono">20</td><td><strong>Recharge des sorts −50 %</strong></td><td class="mono">GE_SpellCooldownMultiplier_C</td><td class="mono"><span class="pill new">-54</span></td><td class="mono"><strong>-0.227</strong></td></tr>
         <tr class="highlight"><td class="mono">21</td><td><strong>Charges de focus au blocage +100 %</strong></td><td class="mono">GE_FocusChargesOnBlockRegenMultiplier_C</td><td class="mono"><span class="pill new">-56</span></td><td class="mono"><strong>0.455</strong></td></tr>
       </tbody>
@@ -855,10 +856,10 @@
           <tr><th>Index</th><th>Statistique</th><th>Value d'origine</th><th>Nouvelle Value</th></tr>
         </thead>
         <tbody>
-          <tr><td class="mono">0</td><td>Dégâts contre les surnaturels (Corrupted)</td><td class="mono">0.096</td><td class="mono" data-copy="0.455"><strong>0.455</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +100 %)</span></td></tr>
-          <tr><td class="mono">1</td><td>Régénération active des charges de focus</td><td class="mono">0.096</td><td class="mono" data-copy="0.227"><strong>0.227</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +50 %)</span></td></tr>
-          <tr><td class="mono">2</td><td>Chances de critique en mêlée</td><td class="mono">0.06</td><td class="mono" data-copy="0.227"><strong>0.227</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +50 %)</span></td></tr>
-          <tr><td class="mono">3</td><td>Dégâts des critiques d’épée</td><td class="mono">0.09</td><td class="mono" data-copy="0.227"><strong>0.227</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +50 %)</span></td></tr>
+          <tr><td class="mono">0</td><td>Dégâts contre les surnaturels (Corrupted)</td><td class="mono">0.096</td><td class="mono" data-copy="0.384"><strong>0.384</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +84 %)</span></td></tr>
+          <tr><td class="mono">1</td><td>Régénération active des charges de focus</td><td class="mono">0.096</td><td class="mono" data-copy="0.384"><strong>0.384</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +84 %)</span></td></tr>
+          <tr><td class="mono">2</td><td>Chances de critique en mêlée</td><td class="mono">0.06</td><td class="mono" data-copy="0.24"><strong>0.24</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +53 %)</span></td></tr>
+          <tr><td class="mono">3</td><td>Dégâts des critiques d’épée</td><td class="mono">0.09</td><td class="mono" data-copy="0.36"><strong>0.36</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +79 %)</span></td></tr>
           <tr><td class="mono">4</td><td>Recharge des compétences d’épée</td><td class="mono">-0.06</td><td class="mono" data-copy="-0.364"><strong>-0.364</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ −80 %)</span></td></tr>
         </tbody>
       </table>
@@ -873,7 +874,7 @@
         </thead>
         <tbody>
           <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-24"><strong>-24</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe Untouched de l’Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_DamageAgainstUntouchedMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.409</strong></td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.288</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">5 (2)</code>.</p>
@@ -886,7 +887,7 @@
         </thead>
         <tbody>
           <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-26"><strong>-26</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe Animals de l’Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_DamageAgainstAnimalsMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.409</strong></td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.288</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">6 (2)</code>.</p>
@@ -899,7 +900,7 @@
         </thead>
         <tbody>
           <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-28"><strong>-28</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe Vol de vie de l’Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_ItemLifestealMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.227</strong></td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.288</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">7 (2)</code>.</p>
@@ -977,7 +978,7 @@
         </thead>
         <tbody>
           <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-40"><strong>-40</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe Endurance max de l’Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_StaminaAmountMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.227</strong></td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.288</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">13 (2)</code>.</p>
@@ -990,7 +991,7 @@
         </thead>
         <tbody>
           <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-42"><strong>-42</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe Fenêtre parade de l’Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_ParryWindowMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.227</strong></td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.288</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">14 (2)</code>.</p>
@@ -1042,7 +1043,7 @@
         </thead>
         <tbody>
           <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-50"><strong>-50</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe Dégâts magie de l’Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_MagicDamageMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.227</strong></td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.288</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">18 (2)</code>.</p>
@@ -1055,7 +1056,7 @@
         </thead>
         <tbody>
           <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-52"><strong>-52</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe Résistance magie de l’Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_MagicResistanceMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.227</strong></td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.288</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">19 (2)</code>.</p>
@@ -1139,7 +1140,7 @@
     <ul class="checklist">
       <li>Absence de crash au chargement du menu / de la sauvegarde.</li>
       <li>Ouverture de l'inventaire et équipement de la 5aB <em>(si une référence binaire était fausse, le jeu crasherait au moment d'équiper)</em>.</li>
-      <li>Vérification des dégâts : frapper un humain (+90 % applicables) puis un animal (+90 % applicables).</li>
+      <li>Vérification des dégâts : frapper un humain (+63 % applicables) puis un animal (+63 % applicables).</li>
       <li>Bloquer une attaque : les charges de focus augmentent (focus au blocage +100 %).</li>
       <li>Vérifier où la 5aB s'équipe : c'est la version mythique, son accessibilité exacte (NG+ ou non) reste à confirmer en jeu.</li>
     </ul>
@@ -1147,7 +1148,7 @@
   </section>
 
   <footer>
-    <p>Page dédiée · Version mythique 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.40</p>
+    <p>Page dédiée · Version mythique 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.41</p>
   </footer>
 </div>
 
@@ -1174,7 +1175,7 @@
       <li>Check the native damage: <code class="mono">Weapon_Damage_Min</code>/<code class="mono">Max</code> = 84-120, nothing to change.</li>
 <li>Switch the weapon type from <strong>Great</strong> to <strong>Short</strong> (<code class="mono">EItemWeaponSubtype</code> under <code class="mono">Value2</code>): very fast cadence, size and appearance unchanged.</li>
       <li>Add the 34 import rows from the <a href="#m3-en">corrected table</a> (rows -23 to -56), then close/reopen.</li>
-      <li>Boost the Value of the 5 native entries (index 0 to 4): +100 %, +50 %, +50 %, +50 %, −80 %.</li>
+      <li>Boost the Value of the 5 native entries (index 0 to 4): +84 %, +84 %, +53 %, +79 %, −80 %.</li>
       <li>Create structures 5 to 21 in <code class="inline">CustomEffectParameters</code>, then fill the 17 blocks (Effect + Value).</li>
       <li>Check: the tree shows <code class="mono">CustomEffectParameters (22)</code>, each node 5-21 with <code class="mono">(2)</code> children.</li>
       <li>Compile with <code class="inline">retoc to-zen</code>, <code class="mono">_P</code> suffix, copy the 3 files into <code class="mono">~mods</code>, test.</li>
@@ -1235,31 +1236,32 @@
     <h2><span class="num">2</span> Statistics summary table (22 entries)</h2>
     <div class="card">
     <p>The build <strong>keeps the 5 native effects while boosting their values</strong> (index 0 to 4, same as on the legendary sword) and <strong>adds the main guide's 16 effects plus block focus regen</strong> (index 5 to 21). The final tree must show <code class="mono">CustomEffectParameters (22)</code>:</p>
+<p style="font-size:.85rem;color:var(--muted)">→ Value logic (the Awakening): the 5 native blessings awaken ×4 their dormant value (21→84, 21→84, 13→53, 20→79, signature −80 %); the saint's added graces flow at ×3 the founding glow (+63 %); returns are doubled (+100 %); burdens are halved (−50 %). The fully awakened founding blessing weighs 84, the same number as the blade's native damage floor.</p>
     <table>
       <thead>
         <tr><th>Index</th><th>Target stat</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">0</td><td>Damage vs Corrupted (supernatural) ≈ +100 % <span style="color:var(--muted);font-size:.8rem">(boosted)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono"><strong>0.455</strong></td></tr>
-        <tr><td class="mono">1</td><td>Active focus charge regen ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(boosted)</span></td><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td class="mono">-2</td><td class="mono"><strong>0.227</strong></td></tr>
-        <tr><td class="mono">2</td><td>Melee critical hit chance ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(boosted)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-3</td><td class="mono"><strong>0.227</strong></td></tr>
-        <tr><td class="mono">3</td><td>Sword critical damage ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(boosted)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-4</td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr><td class="mono">0</td><td>Damage vs Corrupted (supernatural) ≈ +84 % <span style="color:var(--muted);font-size:.8rem">(boosted)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono"><strong>0.384</strong></td></tr>
+        <tr><td class="mono">1</td><td>Active focus charge regen ≈ +84 % <span style="color:var(--muted);font-size:.8rem">(boosted)</span></td><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td class="mono">-2</td><td class="mono"><strong>0.384</strong></td></tr>
+        <tr><td class="mono">2</td><td>Melee critical hit chance ≈ +53 % <span style="color:var(--muted);font-size:.8rem">(boosted)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-3</td><td class="mono"><strong>0.24</strong></td></tr>
+        <tr><td class="mono">3</td><td>Sword critical damage ≈ +79 % <span style="color:var(--muted);font-size:.8rem">(boosted)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-4</td><td class="mono"><strong>0.36</strong></td></tr>
         <tr><td class="mono">4</td><td>Sword skill cooldown ≈ −80 % <span style="color:var(--muted);font-size:.8rem">(boosted)</span></td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-5</td><td class="mono"><strong>-0.364</strong></td></tr>
-        <tr class="highlight"><td class="mono">5</td><td><strong>Damage vs Mortals +90 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-24</span></td><td class="mono"><strong>0.409</strong></td></tr>
-        <tr class="highlight"><td class="mono">6</td><td><strong>Damage vs Animals +90 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-26</span></td><td class="mono"><strong>0.409</strong></td></tr>
-        <tr class="highlight"><td class="mono">7</td><td><strong>Lifesteal +50 %</strong></td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono"><span class="pill new">-28</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">5</td><td><strong>Damage vs Mortals +63 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-24</span></td><td class="mono"><strong>0.288</strong></td></tr>
+        <tr class="highlight"><td class="mono">6</td><td><strong>Damage vs Animals +63 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-26</span></td><td class="mono"><strong>0.288</strong></td></tr>
+        <tr class="highlight"><td class="mono">7</td><td><strong>Lifesteal +63 %</strong></td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono"><span class="pill new">-28</span></td><td class="mono"><strong>0.288</strong></td></tr>
         <tr class="highlight"><td class="mono">8</td><td><strong>Focus ability cost −50 %</strong></td><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td><td class="mono"><span class="pill new">-30</span></td><td class="mono"><strong>-0.227</strong></td></tr>
         <tr class="highlight"><td class="mono">9</td><td><strong>Focus charges per hit +100 %</strong></td><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td><td class="mono"><span class="pill new">-32</span></td><td class="mono"><strong>0.455</strong></td></tr>
         <tr class="highlight"><td class="mono">10</td><td><strong>Attack stamina cost −50 %</strong></td><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-34</span></td><td class="mono"><strong>-0.227</strong></td></tr>
         <tr class="highlight"><td class="mono">11</td><td><strong>Dodge stamina cost −50 %</strong></td><td class="mono">GE_DodgeStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-36</span></td><td class="mono"><strong>-0.227</strong></td></tr>
         <tr class="highlight"><td class="mono">12</td><td><strong>Block stamina cost −50 %</strong></td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-38</span></td><td class="mono"><strong>-0.227</strong></td></tr>
-        <tr class="highlight"><td class="mono">13</td><td><strong>Maximum stamina +50 %</strong></td><td class="mono">GE_StaminaAmountMultiplier_C</td><td class="mono"><span class="pill new">-40</span></td><td class="mono"><strong>0.227</strong></td></tr>
-        <tr class="highlight"><td class="mono">14</td><td><strong>Parry window +50 %</strong></td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono"><span class="pill new">-42</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">13</td><td><strong>Maximum stamina +63 %</strong></td><td class="mono">GE_StaminaAmountMultiplier_C</td><td class="mono"><span class="pill new">-40</span></td><td class="mono"><strong>0.288</strong></td></tr>
+        <tr class="highlight"><td class="mono">14</td><td><strong>Parry window +63 %</strong></td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono"><span class="pill new">-42</span></td><td class="mono"><strong>0.288</strong></td></tr>
         <tr class="highlight"><td class="mono">15</td><td><strong>Stamina restored on parry +100 %</strong></td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td class="mono"><span class="pill new">-44</span></td><td class="mono"><strong>0.455</strong></td></tr>
         <tr class="highlight"><td class="mono">16</td><td><strong>Focus charges on parry +100 %</strong></td><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td><td class="mono"><span class="pill new">-46</span></td><td class="mono"><strong>0.455</strong></td></tr>
         <tr class="highlight"><td class="mono">17</td><td><strong>Spell cost −50 %</strong></td><td class="mono">GE_MagicCostMultiplier_C</td><td class="mono"><span class="pill new">-48</span></td><td class="mono"><strong>-0.227</strong></td></tr>
-        <tr class="highlight"><td class="mono">18</td><td><strong>Magic damage +50 %</strong></td><td class="mono">GE_MagicDamageMultiplier_C</td><td class="mono"><span class="pill new">-50</span></td><td class="mono"><strong>0.227</strong></td></tr>
-        <tr class="highlight"><td class="mono">19</td><td><strong>Magic resistance +50 %</strong></td><td class="mono">GE_MagicResistanceMultiplier_C</td><td class="mono"><span class="pill new">-52</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">18</td><td><strong>Magic damage +63 %</strong></td><td class="mono">GE_MagicDamageMultiplier_C</td><td class="mono"><span class="pill new">-50</span></td><td class="mono"><strong>0.288</strong></td></tr>
+        <tr class="highlight"><td class="mono">19</td><td><strong>Magic resistance +63 %</strong></td><td class="mono">GE_MagicResistanceMultiplier_C</td><td class="mono"><span class="pill new">-52</span></td><td class="mono"><strong>0.288</strong></td></tr>
         <tr class="highlight"><td class="mono">20</td><td><strong>Spell cooldown −50 %</strong></td><td class="mono">GE_SpellCooldownMultiplier_C</td><td class="mono"><span class="pill new">-54</span></td><td class="mono"><strong>-0.227</strong></td></tr>
         <tr class="highlight"><td class="mono">21</td><td><strong>Focus charges on block +100 %</strong></td><td class="mono">GE_FocusChargesOnBlockRegenMultiplier_C</td><td class="mono"><span class="pill new">-56</span></td><td class="mono"><strong>0.455</strong></td></tr>
       </tbody>
@@ -1420,10 +1422,10 @@
           <tr><th>Index</th><th>Stat</th><th>Native Value</th><th>New Value</th></tr>
         </thead>
         <tbody>
-          <tr><td class="mono">0</td><td>Damage vs Corrupted (supernatural)</td><td class="mono">0.096</td><td class="mono" data-copy="0.455"><strong>0.455</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +100 %)</span></td></tr>
-          <tr><td class="mono">1</td><td>Active focus charge regen</td><td class="mono">0.096</td><td class="mono" data-copy="0.227"><strong>0.227</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +50 %)</span></td></tr>
-          <tr><td class="mono">2</td><td>Melee critical hit chance</td><td class="mono">0.06</td><td class="mono" data-copy="0.227"><strong>0.227</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +50 %)</span></td></tr>
-          <tr><td class="mono">3</td><td>Sword critical damage</td><td class="mono">0.09</td><td class="mono" data-copy="0.227"><strong>0.227</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +50 %)</span></td></tr>
+          <tr><td class="mono">0</td><td>Damage vs Corrupted (supernatural)</td><td class="mono">0.096</td><td class="mono" data-copy="0.384"><strong>0.384</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +84 %)</span></td></tr>
+          <tr><td class="mono">1</td><td>Active focus charge regen</td><td class="mono">0.096</td><td class="mono" data-copy="0.384"><strong>0.384</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +84 %)</span></td></tr>
+          <tr><td class="mono">2</td><td>Melee critical hit chance</td><td class="mono">0.06</td><td class="mono" data-copy="0.24"><strong>0.24</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +53 %)</span></td></tr>
+          <tr><td class="mono">3</td><td>Sword critical damage</td><td class="mono">0.09</td><td class="mono" data-copy="0.36"><strong>0.36</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +79 %)</span></td></tr>
           <tr><td class="mono">4</td><td>Sword skill cooldown</td><td class="mono">-0.06</td><td class="mono" data-copy="-0.364"><strong>-0.364</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ −80 %)</span></td></tr>
         </tbody>
       </table>
@@ -1438,7 +1440,7 @@
         </thead>
         <tbody>
           <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-24"><strong>-24</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the Untouched class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_DamageAgainstUntouchedMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.409</strong></td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.288</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">5 (2)</code>.</p>
@@ -1451,7 +1453,7 @@
         </thead>
         <tbody>
           <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-26"><strong>-26</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the Animals class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_DamageAgainstAnimalsMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.409</strong></td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.288</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">6 (2)</code>.</p>
@@ -1464,7 +1466,7 @@
         </thead>
         <tbody>
           <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-28"><strong>-28</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the Lifesteal class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_ItemLifestealMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.227</strong></td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.288</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">7 (2)</code>.</p>
@@ -1542,7 +1544,7 @@
         </thead>
         <tbody>
           <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-40"><strong>-40</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the Max stamina class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_StaminaAmountMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.227</strong></td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.288</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">13 (2)</code>.</p>
@@ -1555,7 +1557,7 @@
         </thead>
         <tbody>
           <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-42"><strong>-42</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the Parry window class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_ParryWindowMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.227</strong></td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.288</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">14 (2)</code>.</p>
@@ -1607,7 +1609,7 @@
         </thead>
         <tbody>
           <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-50"><strong>-50</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the Magic damage class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_MagicDamageMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.227</strong></td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.288</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">18 (2)</code>.</p>
@@ -1620,7 +1622,7 @@
         </thead>
         <tbody>
           <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-52"><strong>-52</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the Magic resistance class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_MagicResistanceMultiplier_C)</td></tr>
-          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.227</strong></td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.288</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">19 (2)</code>.</p>
@@ -1704,7 +1706,7 @@
     <ul class="checklist">
       <li>No crash when loading the menu / the save.</li>
       <li>Open the inventory and equip the 5aB <em>(if a binary reference was wrong, the game would crash when equipping)</em>.</li>
-      <li>Check damage: hit a human (+90 % applies) then an animal (+90 % applies).</li>
+      <li>Check damage: hit a human (+63 % applies) then an animal (+63 % applies).</li>
       <li>Block an attack: focus charges increase (block focus regen +100 %).</li>
       <li>Check where the 5aB can be equipped: it is the mythic version, its exact availability (NG+ or not) still has to be confirmed in game.</li>
     </ul>
@@ -1712,7 +1714,7 @@
   </section>
 
   <footer>
-    <p>Dedicated page · Mythic 5aB version · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.40</p>
+    <p>Dedicated page · Mythic 5aB version · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.41</p>
   </footer>
 </div>
 
