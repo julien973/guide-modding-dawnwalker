@@ -604,7 +604,7 @@
   <div class="card">
     <h2 style="font-size:1.05rem">⏱ En 30 secondes</h2>
     <ul class="checklist">
-      <li>Sauvegarder <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> + son <code class="mono">.uexp</code> (ton dossier du build complet).</li>
+      <li>Copier le build mythique (<code class="mono">dossier_mod_Mythique</code>) vers le nouveau dossier de travail <code class="mono">dossier_mod_duelist_5aB</code> (robocopy, étape 1).</li>
       <li>Vérifier le type : <code class="mono">EItemWeaponSubtype</code> sous <code class="mono">Value2</code> = <code class="mono">Short</code> (Great vers Short).</li>
       <li>Remplacer la Value des 4 natives visées (index 0, 2, 3, 4) et vérifier l'index 1 à <code class="mono">0.096</code> (valeur d'origine, à restaurer depuis le build complet).</li>
       <li>Ramener la table aux 12 entrées du profil : supprimer les entrées hors profil (départ build complet) ou créer les structures 5 à 11 (départ copie sans entrées créées), puis régler les valeurs.</li>
@@ -656,7 +656,7 @@
     <p style="font-size:.85rem;color:var(--muted)">Dans l'origine, le seul effet de dégâts vise les surnaturels (<code class="mono">Corrupted</code>). Les imports <code class="mono">Untouched</code> et <code class="mono">Animals</code> ont été ajoutés par tes saisies d'imports du build complet : le profil les utilise, sans créer de doublon. Échelle observée : <code class="mono">Value = % ÷ 220</code>.</p>
     <div class="callout warn">
       <p class="callout-title">⚠ Règle d'or</p>
-      <p>Les numéros d'un asset ne se copient <strong>jamais</strong> d'un fichier à l'autre : un <code class="inline">OuterIndex</code> ou un <code class="inline">Variant</code> n'a de sens que dans le fichier qui le contient. Cette page suppose ton dossier du build complet ; sur tout autre copie de la 5aB, relever d'abord sa dernière ligne d'import et sa table <code class="inline">CustomEffectParameters</code> d'origine.</p>
+      <p>Les numéros d'un asset ne se copient <strong>jamais</strong> d'un fichier à l'autre : un <code class="inline">OuterIndex</code> ou un <code class="inline">Variant</code> n'a de sens que dans le fichier qui le contient. Cette page suppose ton dossier du build mythique (<code class="mono">dossier_mod_Mythique</code>) copié vers <code class="mono">dossier_mod_duelist_5aB</code> à l'étape 1 ; sur toute autre copie de la 5aB, relever d'abord sa dernière ligne d'import et sa table <code class="inline">CustomEffectParameters</code> d'origine.</p>
     </div>
     </div>
   </section>
@@ -717,8 +717,15 @@
     <h2><span class="num">4</span> Procédure technique pas à pas</h2>
 
     <div class="step">
-      <h3><span class="stepnum">1</span> Sauvegarde de sécurité</h3>
-      <p>Avant toute modification, copier <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> et son <code class="mono">.uexp</code> dans un dossier de sauvegarde. C'est l'étape qui ne change jamais, quelle que soit l'arme.</p>
+      <h3><span class="stepnum">1</span> Copie de sécurité et nouveau dossier de travail</h3>
+      <p>Le build Duelist se construit dans un dossier de travail séparé : <code class="mono">dossier_mod_duelist_5aB</code>. On le crée en copiant ton dossier du build mythique (<code class="mono">dossier_mod_Mythique</code>). Le pourquoi de cette copie : la source reste intacte, c'est elle ta sauvegarde de référence ; la destination n'est pas une sauvegarde morte, c'est le dossier dans lequel tu vas modifier la table. Ouvrir une invite de commandes et exécuter :</p>
+      <pre><code class="cmd">robocopy "D:\Downloads\dossier_mod_Mythique" "D:\Downloads\dossier_mod_duelist_5aB" /E</code></pre>
+      <div class="callout tip">
+        <p class="callout-title">💡 Sauvegarde pure en plus (optionnel)</p>
+        <p>Pour une copie de sécurité indépendante du dossier de travail, viser un deuxième destinataire :</p>
+        <pre><code class="cmd">robocopy "D:\Downloads\dossier_mod_Mythique" "D:\Downloads\dossier_mod_duelist_5aB-Backup" /E</code></pre>
+        <p>Le paramètre <code>/E</code> copie toute l'arborescence, y compris les sous-dossiers vides.</p>
+      </div>
     </div>
 
     <div class="step">
@@ -930,7 +937,7 @@
   </section>
 
   <footer>
-    <p>Page dédiée · Perfect Duelist · Mythique 5aB allégée · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v1.2</p>
+    <p>Page dédiée · Perfect Duelist · Mythique 5aB allégée · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v1.3</p>
   </footer>
 </div>
 
@@ -953,7 +960,7 @@
   <div class="card">
     <h2 style="font-size:1.05rem">⏱ In 30 seconds</h2>
     <ul class="checklist">
-      <li>Back up <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> + its <code class="mono">.uexp</code> (your full build's folder).</li>
+      <li>Copy the mythic build (<code class="mono">dossier_mod_Mythique</code>) to the new working folder <code class="mono">dossier_mod_duelist_5aB</code> (robocopy, step 1).</li>
       <li>Check the type: <code class="mono">EItemWeaponSubtype</code> under <code class="mono">Value2</code> = <code class="mono">Short</code> (Great to Short).</li>
       <li>Replace the Value of the 4 targeted native entries (index 0, 2, 3, 4) and check index 1 at <code class="mono">0.096</code> (original value, to restore from the full build).</li>
       <li>Bring the table down to the profile's 12 entries: delete the out-of-profile entries (full-build start) or create structures 5 to 11 (blank-copy start), then set the values.</li>
@@ -1005,7 +1012,7 @@
     <p style="font-size:.85rem;color:var(--muted)">In the original state, the only damage effect targets the supernatural (<code class="mono">Corrupted</code>). The <code class="mono">Untouched</code> and <code class="mono">Animals</code> imports were added by your full-build import typing: the profile uses them, without creating any duplicate. Observed scale: <code class="mono">Value = % ÷ 220</code>.</p>
     <div class="callout warn">
       <p class="callout-title">⚠ Golden rule</p>
-      <p>An asset's numbers are <strong>never</strong> copied from one file to another: an <code class="inline">OuterIndex</code> or a <code class="inline">Variant</code> only makes sense inside the file that holds it. This page assumes your full build's folder; on any other copy of the 5aB, first note its last import row and its original <code class="inline">CustomEffectParameters</code> table.</p>
+      <p>An asset's numbers are <strong>never</strong> copied from one file to another: an <code class="inline">OuterIndex</code> or a <code class="inline">Variant</code> only makes sense inside the file that holds it. This page assumes your mythic build folder (<code class="mono">dossier_mod_Mythique</code>) copied to <code class="mono">dossier_mod_duelist_5aB</code> in step 1; on any other copy of the 5aB, first note its last import row and its original <code class="inline">CustomEffectParameters</code> table.</p>
     </div>
     </div>
   </section>
@@ -1066,8 +1073,15 @@
     <h2><span class="num">4</span> Step-by-step technical procedure</h2>
 
     <div class="step">
-      <h3><span class="stepnum">1</span> Safety backup</h3>
-      <p>Before any modification, copy <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> and its <code class="mono">.uexp</code> to a backup folder. This step never changes, whatever the weapon.</p>
+      <h3><span class="stepnum">1</span> Safety copy and new working folder</h3>
+      <p>The Duelist build is made in a separate working folder: <code class="mono">dossier_mod_duelist_5aB</code>. Create it by copying your mythic build folder (<code class="mono">dossier_mod_Mythique</code>). Why this copy: the source stays untouched, it is your reference backup; the destination is not a dead backup, it is the folder in which you will modify the table. Open a command prompt and run:</p>
+      <pre><code class="cmd">robocopy "D:\Downloads\dossier_mod_Mythique" "D:\Downloads\dossier_mod_duelist_5aB" /E</code></pre>
+      <div class="callout tip">
+        <p class="callout-title">💡 Additional pure backup (optional)</p>
+        <p>For a safety copy independent from the working folder, target a second destination:</p>
+        <pre><code class="cmd">robocopy "D:\Downloads\dossier_mod_Mythique" "D:\Downloads\dossier_mod_duelist_5aB-Backup" /E</code></pre>
+        <p>The <code>/E</code> parameter copies the whole tree, including empty subfolders.</p>
+      </div>
     </div>
 
     <div class="step">
@@ -1279,7 +1293,7 @@
   </section>
 
   <footer>
-    <p>Dedicated page · Perfect Duelist · Lightweight Mythic 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v1.2</p>
+    <p>Dedicated page · Perfect Duelist · Lightweight Mythic 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v1.3</p>
   </footer>
 </div>
 
