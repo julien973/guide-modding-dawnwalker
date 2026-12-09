@@ -606,6 +606,7 @@
     <h2 style="font-size:1.05rem">⏱ En 30 secondes</h2>
     <ul class="checklist">
       <li>Sauvegarder <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> + son <code class="mono">.uexp</code>.</li>
+      <li>Vérifier les dégâts natifs : <code class="mono">Weapon_Damage_Min</code>/<code class="mono">Max</code> = 84-120, rien à modifier.</li>
       <li>Ajouter les 34 lignes d'imports du <a href="#m3-fr">tableau corrigé</a> (lignes -23 à -56), puis fermer/rouvrir.</li>
       <li>Booster la Value des 5 entrées d'origine (index 0 à 4) : +50 %, +50 %, +38 %, +38 %, −80 %.</li>
       <li>Créer les structures 5 à 21 dans <code class="inline">CustomEffectParameters</code>, puis remplir les 17 blocs (Effect + Value).</li>
@@ -764,7 +765,24 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">2</span> Ajout des imports dans l'Import Data (motif : 2 lignes par effet)</h3>
+      <h3><span class="stepnum">2</span> Dégâts de base : natifs 84-120 (à conserver)</h3>
+      <p>Quatre propriétés pilotent les dégâts de l'arme : <code class="mono">Weapon_Damage_Min</code>, <code class="mono">Weapon_Damage_Max</code>, <code class="mono">Weapon_Damage_Min_NGP</code> et <code class="mono">Weapon_Damage_Max_NGP</code>, toutes en <code class="inline">FloatProperty</code>. Les deux propriétés <code class="mono">_NGP</code> s'appliquent en New Game Plus. Ce build ne modifie <strong>pas</strong> les dégâts : la 5aB conserve ses valeurs natives, <strong>84-120</strong>. Ouvre la propriété <code class="mono">Value</code> de l'arme et vérifie :</p>
+      <table>
+        <thead>
+          <tr><th>Propriété</th><th>Type</th><th>Valeur native</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Weapon_Damage_Min</td><td class="mono">FloatProperty</td><td class="mono" data-copy="84"><strong>84</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Max</td><td class="mono">FloatProperty</td><td class="mono" data-copy="120"><strong>120</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Min_NGP</td><td class="mono">FloatProperty</td><td class="mono">à relever sur ton fichier</td></tr>
+          <tr><td class="mono">Weapon_Damage_Max_NGP</td><td class="mono">FloatProperty</td><td class="mono">à relever sur ton fichier</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Pourquoi vérifier sans rien modifier : ces valeurs servent de point de retour si un jour tu changes les dégâts, et leur présence confirme que tu es sur le bon asset (la 5aB, pas la légendaire). Relève aussi tes valeurs <code class="mono">_NGP</code> natives : elles ne sont pas documentées ici, ne les invente jamais à partir de celles de la légendaire (100-130), chaque arme a les siennes. Ne rien saisir à cette étape, referme la propriété.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">3</span> Ajout des imports dans l'Import Data (motif : 2 lignes par effet)</h3>
       <ol>
         <li>Ouvrir <code class="inline">ITM_Weapon_SwordDawnwalker5aB.uasset</code> dans UAssetGUI (moteur 5.5, mapping Dawnwalker).</li>
         <li>Cliquer sur <strong>Import Data</strong> dans l'arborescence de gauche.</li>
@@ -774,12 +792,12 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">3</span> Contrôle automatique du Name Map</h3>
+      <h3><span class="stepnum">4</span> Contrôle automatique du Name Map</h3>
       <p>Cliquer sur <strong>Name Map</strong> dans le menu de gauche : toutes les nouvelles chaînes de texte doivent figurer tout en bas de la table. UAssetGUI gère cette table automatiquement, ce contrôle ne sert qu'à confirmer qu'aucune écriture n'a été corrompue.</p>
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">4</span> Création des structures parentes dans CustomEffectParameters</h3>
+      <h3><span class="stepnum">5</span> Création des structures parentes dans CustomEffectParameters</h3>
       <ol>
         <li>Clic sur <code class="inline">CustomEffectParameters (5)</code>.</li>
         <li>Sur la ligne <code class="mono">*</code> de la grille de droite, créer l'index 5 :</li>
@@ -819,7 +837,7 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">5</span> Remplissage des champs enfants</h3>
+      <h3><span class="stepnum">6</span> Remplissage des champs enfants</h3>
       <p>Deux phases : d'abord <strong>booster la Value des 5 entrées d'origine</strong> (leur Effect est déjà rempli), puis remplir les 17 nouvelles entrées.</p>
       <h3 style="font-size:1rem">Phase 1 · Booster les 5 entrées d'origine (index 0 à 4)</h3>
       <p>Pour chaque index, sélectionner le nœud <code class="mono">N (2)</code> dans l'arbre, cliquer la propriété <code class="mono">Value</code> et remplacer sa valeur :</p>
@@ -1062,7 +1080,7 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">6</span> Sauvegarde et vérification d'intégrité</h3>
+      <h3><span class="stepnum">7</span> Sauvegarde et vérification d'intégrité</h3>
       <p>Sauvegarder (<code class="inline">Ctrl+S</code>), fermer puis rouvrir le fichier. Vérifier :</p>
       <ul class="checklist">
         <li><code class="inline">CustomEffectParameters (22)</code> est bien conservé.</li>
@@ -1120,7 +1138,7 @@
   </section>
 
   <footer>
-    <p>Page dédiée · Version mythique 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.38</p>
+    <p>Page dédiée · Version mythique 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.39</p>
   </footer>
 </div>
 
@@ -1144,6 +1162,7 @@
     <h2 style="font-size:1.05rem">⏱ In 30 seconds</h2>
     <ul class="checklist">
       <li>Back up <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> + its <code class="mono">.uexp</code>.</li>
+      <li>Check the native damage: <code class="mono">Weapon_Damage_Min</code>/<code class="mono">Max</code> = 84-120, nothing to change.</li>
       <li>Add the 34 import rows from the <a href="#m3-en">corrected table</a> (rows -23 to -56), then close/reopen.</li>
       <li>Boost the Value of the 5 native entries (index 0 to 4): +50 %, +50 %, +38 %, +38 %, −80 %.</li>
       <li>Create structures 5 to 21 in <code class="inline">CustomEffectParameters</code>, then fill the 17 blocks (Effect + Value).</li>
@@ -1302,7 +1321,24 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">2</span> Adding the imports to the Import Data (pattern: 2 rows per effect)</h3>
+      <h3><span class="stepnum">2</span> Base damage: native 84-120 (to keep)</h3>
+      <p>Four properties drive the weapon's damage: <code class="mono">Weapon_Damage_Min</code>, <code class="mono">Weapon_Damage_Max</code>, <code class="mono">Weapon_Damage_Min_NGP</code> and <code class="mono">Weapon_Damage_Max_NGP</code>, all <code class="inline">FloatProperty</code>. The two <code class="mono">_NGP</code> properties apply in New Game Plus. This build does <strong>not</strong> modify damage: the 5aB keeps its native values, <strong>84-120</strong>. Open the weapon's <code class="mono">Value</code> property and check:</p>
+      <table>
+        <thead>
+          <tr><th>Property</th><th>Type</th><th>Native value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Weapon_Damage_Min</td><td class="mono">FloatProperty</td><td class="mono" data-copy="84"><strong>84</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Max</td><td class="mono">FloatProperty</td><td class="mono" data-copy="120"><strong>120</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Min_NGP</td><td class="mono">FloatProperty</td><td class="mono">to note from your file</td></tr>
+          <tr><td class="mono">Weapon_Damage_Max_NGP</td><td class="mono">FloatProperty</td><td class="mono">to note from your file</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Why check without changing anything: these values are your return point if you ever change the damage, and their presence confirms you are on the right asset (the 5aB, not the legendary). Also note your native <code class="mono">_NGP</code> values: they are not documented here, never guess them from the legendary's (100-130), each weapon has its own. Nothing to enter in this step, close the property.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">3</span> Adding the imports to the Import Data (pattern: 2 rows per effect)</h3>
       <ol>
         <li>Open <code class="inline">ITM_Weapon_SwordDawnwalker5aB.uasset</code> in UAssetGUI (engine 5.5, Dawnwalker mapping).</li>
         <li>Click <strong>Import Data</strong> in the left-hand tree.</li>
@@ -1312,12 +1348,12 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">3</span> Automatic Name Map check</h3>
+      <h3><span class="stepnum">4</span> Automatic Name Map check</h3>
       <p>Click <strong>Name Map</strong> in the left-hand menu: all the new text strings must appear at the very bottom of the table. UAssetGUI manages this table automatically; this check only confirms that no write was corrupted.</p>
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">4</span> Creating the parent structures in CustomEffectParameters</h3>
+      <h3><span class="stepnum">5</span> Creating the parent structures in CustomEffectParameters</h3>
       <ol>
         <li>Click <code class="inline">CustomEffectParameters (5)</code>.</li>
         <li>On the <code class="mono">*</code> row of the right-hand grid, create index 5:</li>
@@ -1357,7 +1393,7 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">5</span> Filling the child fields</h3>
+      <h3><span class="stepnum">6</span> Filling the child fields</h3>
       <p>Two phases: first <strong>boost the Value of the 5 native entries</strong> (their Effect is already filled), then fill the 17 new entries.</p>
       <h3 style="font-size:1rem">Phase 1 · Boost the 5 native entries (index 0 to 4)</h3>
       <p>For each index, select the <code class="mono">N (2)</code> node in the tree, click the <code class="mono">Value</code> property and replace its value:</p>
@@ -1600,7 +1636,7 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">6</span> Saving and integrity check</h3>
+      <h3><span class="stepnum">7</span> Saving and integrity check</h3>
       <p>Save (<code class="inline">Ctrl+S</code>), close then reopen the file. Verify:</p>
       <ul class="checklist">
         <li><code class="inline">CustomEffectParameters (22)</code> is preserved.</li>
@@ -1658,7 +1694,7 @@
   </section>
 
   <footer>
-    <p>Dedicated page · Mythic 5aB version · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.38</p>
+    <p>Dedicated page · Mythic 5aB version · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.39</p>
   </footer>
 </div>
 

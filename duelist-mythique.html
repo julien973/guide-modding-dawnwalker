@@ -606,6 +606,7 @@
     <ul class="checklist">
       <li>Copier le build mythique (<code class="mono">dossier_mod_Mythique</code>) vers le nouveau dossier de travail <code class="mono">dossier_mod_duelist_5aB</code> (robocopy, étape 1).</li>
       <li>Vérifier le type : <code class="mono">EItemWeaponSubtype</code> sous <code class="mono">Value2</code> = <code class="mono">Short</code> (Great vers Short).</li>
+      <li>Vérifier les dégâts natifs : <code class="mono">Weapon_Damage_Min</code>/<code class="mono">Max</code> = 84-120, conservés par le profil, rien à modifier.</li>
       <li>Remplacer la Value des 4 natives visées (index 0, 2, 3, 4) et vérifier l'index 1 à <code class="mono">0.096</code> (valeur d'origine, à restaurer depuis le build complet).</li>
       <li>Ramener la table aux 12 entrées du profil : supprimer les entrées hors profil (départ build complet) ou créer les structures 5 à 11 (départ copie sans entrées créées), puis régler les valeurs.</li>
       <li>Contrôle : l'arbre affiche <code class="mono">CustomEffectParameters (12)</code>, chaque nœud 5-11 à <code class="mono">(2)</code> enfants.</li>
@@ -734,7 +735,24 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">3</span> Création des structures parentes dans CustomEffectParameters</h3>
+      <h3><span class="stepnum">3</span> Dégâts de base : natifs 84-120 (conservés)</h3>
+      <p>Quatre propriétés pilotent les dégâts de l'arme : <code class="mono">Weapon_Damage_Min</code>, <code class="mono">Weapon_Damage_Max</code>, <code class="mono">Weapon_Damage_Min_NGP</code> et <code class="mono">Weapon_Damage_Max_NGP</code>, toutes en <code class="inline">FloatProperty</code>. Les deux propriétés <code class="mono">_NGP</code> s'appliquent en New Game Plus. Le profil Duelist conserve délibérément les dégâts natifs de la 5aB, <strong>84-120</strong> : rien à saisir, juste à vérifier :</p>
+      <table>
+        <thead>
+          <tr><th>Propriété</th><th>Type</th><th>Valeur native</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Weapon_Damage_Min</td><td class="mono">FloatProperty</td><td class="mono" data-copy="84"><strong>84</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Max</td><td class="mono">FloatProperty</td><td class="mono" data-copy="120"><strong>120</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Min_NGP</td><td class="mono">FloatProperty</td><td class="mono">à relever sur ton fichier</td></tr>
+          <tr><td class="mono">Weapon_Damage_Max_NGP</td><td class="mono">FloatProperty</td><td class="mono">à relever sur ton fichier</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Pourquoi vérifier : la copie doit avoir exactement les valeurs de ta source (dossier_mod_Mythique). Un écart signalerait une mauvaise base de départ. Relève aussi tes valeurs <code class="mono">_NGP</code> natives : elles ne sont pas documentées, ne les invente jamais à partir de celles de la légendaire (100-130). Ne rien saisir à cette étape.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">4</span> Création des structures parentes dans CustomEffectParameters</h3>
       <ol>
         <li>Clic sur <code class="inline">CustomEffectParameters (5)</code>.</li>
         <li>Sur la ligne <code class="mono">*</code> de la grille de droite, créer l'index 5 :</li>
@@ -764,7 +782,7 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">4</span> Remplissage des champs enfants</h3>
+      <h3><span class="stepnum">5</span> Remplissage des champs enfants</h3>
       <p>Deux phases : d'abord <strong>booster la Value des 4 natives visées</strong> (leur Effect est déjà rempli ; l'index 1 ne se touche pas), puis remplir les 7 nouvelles entrées.</p>
       <h3 style="font-size:1rem">Phase 1 · Booster les 4 natives visées (index 0, 2, 3, 4)</h3>
       <p>Pour chaque index, sélectionner le nœud <code class="mono">N (2)</code> dans l'arbre, cliquer la propriété <code class="mono">Value</code> et remplacer sa valeur :</p>
@@ -876,7 +894,7 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">5</span> Sauvegarde et vérification d'intégrité</h3>
+      <h3><span class="stepnum">6</span> Sauvegarde et vérification d'intégrité</h3>
       <p>Sauvegarder (<code class="inline">Ctrl+S</code>), fermer puis rouvrir le fichier. Vérifier :</p>
       <ul class="checklist">
         <li><code class="inline">CustomEffectParameters (12)</code> est bien conservé.</li>
@@ -937,7 +955,7 @@
   </section>
 
   <footer>
-    <p>Page dédiée · Perfect Duelist · Mythique 5aB allégée · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v1.4</p>
+    <p>Page dédiée · Perfect Duelist · Mythique 5aB allégée · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v1.5</p>
   </footer>
 </div>
 
@@ -962,6 +980,7 @@
     <ul class="checklist">
       <li>Copy the mythic build (<code class="mono">dossier_mod_Mythique</code>) to the new working folder <code class="mono">dossier_mod_duelist_5aB</code> (robocopy, step 1).</li>
       <li>Check the type: <code class="mono">EItemWeaponSubtype</code> under <code class="mono">Value2</code> = <code class="mono">Short</code> (Great to Short).</li>
+      <li>Check the native damage: <code class="mono">Weapon_Damage_Min</code>/<code class="mono">Max</code> = 84-120, kept by the profile, nothing to change.</li>
       <li>Replace the Value of the 4 targeted native entries (index 0, 2, 3, 4) and check index 1 at <code class="mono">0.096</code> (original value, to restore from the full build).</li>
       <li>Bring the table down to the profile's 12 entries: delete the out-of-profile entries (full-build start) or create structures 5 to 11 (blank-copy start), then set the values.</li>
       <li>Check: the tree shows <code class="mono">CustomEffectParameters (12)</code>, each node 5-11 with <code class="mono">(2)</code> children.</li>
@@ -1090,7 +1109,24 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">3</span> Creating the parent structures in CustomEffectParameters</h3>
+      <h3><span class="stepnum">3</span> Base damage: native 84-120 (kept)</h3>
+      <p>Four properties drive the weapon's damage: <code class="mono">Weapon_Damage_Min</code>, <code class="mono">Weapon_Damage_Max</code>, <code class="mono">Weapon_Damage_Min_NGP</code> and <code class="mono">Weapon_Damage_Max_NGP</code>, all <code class="inline">FloatProperty</code>. The two <code class="mono">_NGP</code> properties apply in New Game Plus. The Duelist profile deliberately keeps the 5aB's native damage, <strong>84-120</strong>: nothing to enter, just check:</p>
+      <table>
+        <thead>
+          <tr><th>Property</th><th>Type</th><th>Native value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Weapon_Damage_Min</td><td class="mono">FloatProperty</td><td class="mono" data-copy="84"><strong>84</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Max</td><td class="mono">FloatProperty</td><td class="mono" data-copy="120"><strong>120</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Min_NGP</td><td class="mono">FloatProperty</td><td class="mono">to note from your file</td></tr>
+          <tr><td class="mono">Weapon_Damage_Max_NGP</td><td class="mono">FloatProperty</td><td class="mono">to note from your file</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Why check: the copy must have exactly the values of your source (dossier_mod_Mythique). A mismatch would mean a wrong starting base. Also note your native <code class="mono">_NGP</code> values: they are not documented, never guess them from the legendary's (100-130). Nothing to enter in this step.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">4</span> Creating the parent structures in CustomEffectParameters</h3>
       <ol>
         <li>Click <code class="inline">CustomEffectParameters (5)</code>.</li>
         <li>On the <code class="mono">*</code> row of the right-hand grid, create index 5:</li>
@@ -1120,7 +1156,7 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">4</span> Filling in the child fields</h3>
+      <h3><span class="stepnum">5</span> Filling in the child fields</h3>
       <p>Two phases: first <strong>boost the Value of the 4 targeted native entries</strong> (their Effect is already filled; index 1 is untouched), then fill the 7 new entries.</p>
       <h3 style="font-size:1rem">Phase 1 · Boost the 4 targeted native entries (index 0, 2, 3, 4)</h3>
       <p>For each index, select the <code class="mono">N (2)</code> node in the tree, click the <code class="mono">Value</code> property and replace its value:</p>
@@ -1232,7 +1268,7 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">5</span> Save and integrity check</h3>
+      <h3><span class="stepnum">6</span> Save and integrity check</h3>
       <p>Save (<code class="inline">Ctrl+S</code>), close then reopen the file. Check:</p>
       <ul class="checklist">
         <li><code class="inline">CustomEffectParameters (12)</code> is preserved.</li>
@@ -1293,7 +1329,7 @@
   </section>
 
   <footer>
-    <p>Dedicated page · Perfect Duelist · Lightweight Mythic 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v1.4</p>
+    <p>Dedicated page · Perfect Duelist · Lightweight Mythic 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v1.5</p>
   </footer>
 </div>
 
