@@ -592,7 +592,7 @@
 <section class="hero">
     <p class="kicker">Page dédiée · Modding d'arme sous Unreal Engine 5.5</p>
     <h1>La Perfect Duelist : la mythique allégée orientée duel</h1>
-    <p class="lead">Le profil « Perfect Duelist » sur la mythique <code class="mono">ITM_Weapon_SwordDawnwalker5aB</code>, construit dans <strong>ton dossier du build complet</strong> (32 imports déjà saisis, ta table <code class="inline">CustomEffectParameters</code> en cours : 19 entrées à ce jour, en route vers les 22 du build complet) : <strong>12 entrées</strong> (5 natives dont 4 boostées, le vol de vie, 6 effets de duel), type passé en <strong>Short</strong> pour la cadence, dégâts natifs 84-120 conservés. <strong>Zéro import à ajouter</strong> : les classes existent déjà (lignes -24 à -44).</p>
+    <p class="lead">Le profil « Perfect Duelist » sur la mythique <code class="mono">ITM_Weapon_SwordDawnwalker5aB</code>, construit dans <strong>ton dossier du build complet</strong> (32 imports déjà saisis, ta table <code class="inline">CustomEffectParameters</code> en cours : 21 entrées à ce jour, les 2 derniers ajouts étant des effets qui aident au blocage parfait, en route vers les 22 du build complet) : <strong>12 entrées</strong> (5 natives dont 4 boostées, le vol de vie, 6 effets de duel), type passé en <strong>Short</strong> pour la cadence, dégâts natifs 84-120 conservés. <strong>Zéro import à ajouter</strong> : les classes existent déjà (lignes -24 à -44).</p>
     <div class="badges">
       <span class="badge">Unreal Engine 5.5</span>
       <span class="badge">Conteneur IoStore / Zen</span>
@@ -628,10 +628,10 @@
   <section class="section" id="m1-fr">
     <h2><span class="num">1</span> Vue d'ensemble : le profil et la base</h2>
     <div class="card">
-    <p>La 5aB est la version mythique de l'épée : <code class="mono">ItemId = SwordDawnwalker5aB</code>, dégâts natifs 84-120 (conservés par le profil), type passé de Great à <strong>Short</strong> via <code class="mono">EItemWeaponSubtype</code> sous <code class="mono">Value2</code> pour rendre l'arme très rapide. La base est <strong>ton dossier de travail du build complet</strong> : les 32 imports y sont déjà saisis (lignes -23 à -54), et ta table <code class="inline">CustomEffectParameters</code> est en cours : <strong>19 entrées à ce jour</strong> (les 5 natives boostées + 14 créées), en route vers les <strong>22 du build complet</strong>. Le profil Duelist ramène cette table à <strong>12 entrées</strong> : les 5 natives (4 boostées, la régénération active conservée), le vol de vie, et les 6 effets de duel.</p>
+    <p>La 5aB est la version mythique de l'épée : <code class="mono">ItemId = SwordDawnwalker5aB</code>, dégâts natifs 84-120 (conservés par le profil), type passé de Great à <strong>Short</strong> via <code class="mono">EItemWeaponSubtype</code> sous <code class="mono">Value2</code> pour rendre l'arme très rapide. La base est <strong>ton dossier de travail du build complet</strong> : les 32 imports y sont déjà saisis (lignes -23 à -54), et ta table <code class="inline">CustomEffectParameters</code> est en cours : <strong>21 entrées à ce jour</strong> (les 5 natives boostées + 16 créées, les 2 derniers ajouts étant des effets qui aident au blocage parfait), en route vers les <strong>22 du build complet</strong>. Le profil Duelist ramène cette table à <strong>12 entrées</strong> : les 5 natives (4 boostées, la régénération active conservée), le vol de vie, et les 6 effets de duel.</p>
     <div class="callout tip">
       <p class="callout-title">💡 Deux chemins selon ton point de départ</p>
-      <p><strong>Départ du build complet</strong> (recommandé : ta table actuelle, 19 entrées en route vers 22) : supprimer les entrées hors profil, <strong>toujours de la plus haute vers la plus basse</strong> (index 8, 9, 11, 13, 16, 17, 18 aujourd'hui ; les index 19, 20, 21 s'ajouteront quand le build complet sera terminé, soit 10 suppressions au total). <strong>Départ d'une copie sans entrées créées</strong> : suivre la création des structures 5 à 11 de la section 4. Dans les deux cas, régler ensuite les valeurs selon le tableau de la section 2. Par suppression, l'ordre final des index diffère du tableau (le vol de vie arrive en index 7) : c'est sans conséquence, seuls <code class="inline">Effect</code>, <code class="inline">Variant</code> et <code class="inline">Value</code> comptent.</p>
+      <p><strong>Départ du build complet</strong> (recommandé : ta table actuelle, 21 entrées en route vers 22) : supprimer les entrées hors profil, <strong>toujours de la plus haute vers la plus basse</strong> (index 8, 9, 11, 13, 16, 17, 18, 19, 20 aujourd'hui, les index 19 et 20 étant les ajouts de blocage parfait, hors profil Duelist ; l'index 21 s'ajoutera quand le build complet sera terminé, soit 10 suppressions au total). <strong>Départ d'une copie sans entrées créées</strong> : suivre la création des structures 5 à 11 de la section 4. Dans les deux cas, régler ensuite les valeurs selon le tableau de la section 2. Par suppression, l'ordre final des index diffère du tableau (le vol de vie arrive en index 7) : c'est sans conséquence, seuls <code class="inline">Effect</code>, <code class="inline">Variant</code> et <code class="inline">Value</code> comptent.</p>
     </div>
     <h3 style="font-size:1rem">Rappels essentiels (identiques au guide principal)</h3>
     <ul>
@@ -937,7 +937,7 @@
   </section>
 
   <footer>
-    <p>Page dédiée · Perfect Duelist · Mythique 5aB allégée · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v1.3</p>
+    <p>Page dédiée · Perfect Duelist · Mythique 5aB allégée · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v1.4</p>
   </footer>
 </div>
 
@@ -948,7 +948,7 @@
 <section class="hero">
     <p class="kicker">Dedicated page · UE 5.5 weapon modding</p>
     <h1>The Perfect Duelist: the lightweight duel-oriented mythic</h1>
-    <p class="lead">The "Perfect Duelist" profile on the mythic <code class="mono">ITM_Weapon_SwordDawnwalker5aB</code>, built in <strong>your full build's work folder</strong> (32 imports already typed, your <code class="inline">CustomEffectParameters</code> table in progress: 19 entries to date, on the way to the full build's 22): <strong>12 entries</strong> (5 native, 4 of them boosted, plus lifesteal and 6 duel effects), type switched to <strong>Short</strong> for cadence, native 84-120 damage kept. <strong>Zero imports to add</strong>: the classes already exist (rows -24 to -44).</p>
+    <p class="lead">The "Perfect Duelist" profile on the mythic <code class="mono">ITM_Weapon_SwordDawnwalker5aB</code>, built in <strong>your full build's work folder</strong> (32 imports already typed, your <code class="inline">CustomEffectParameters</code> table in progress: 21 entries to date, the 2 latest additions being effects that help with perfect blocking, on the way to the full build's 22): <strong>12 entries</strong> (5 native, 4 of them boosted, plus lifesteal and 6 duel effects), type switched to <strong>Short</strong> for cadence, native 84-120 damage kept. <strong>Zero imports to add</strong>: the classes already exist (rows -24 to -44).</p>
     <div class="badges">
       <span class="badge">Unreal Engine 5.5</span>
       <span class="badge">IoStore / Zen container</span>
@@ -984,10 +984,10 @@
   <section class="section" id="m1-en">
     <h2><span class="num">1</span> Overview: the profile and the base</h2>
     <div class="card">
-    <p>The 5aB is the mythic version of the sword: <code class="mono">ItemId = SwordDawnwalker5aB</code>, native damage 84-120 (kept by the profile), type switched from Great to <strong>Short</strong> via <code class="mono">EItemWeaponSubtype</code> under <code class="mono">Value2</code> to make the weapon very fast. The base is <strong>your full build's work folder</strong>: the 32 imports are already typed there (rows -23 to -54), and your <code class="inline">CustomEffectParameters</code> table is in progress: <strong>19 entries to date</strong> (the 5 boosted native ones + 14 created), on the way to the <strong>full build's 22</strong>. The Duelist profile brings this table down to <strong>12 entries</strong>: the 5 native ones (4 boosted, active regen kept), lifesteal, and the 6 duel effects.</p>
+    <p>The 5aB is the mythic version of the sword: <code class="mono">ItemId = SwordDawnwalker5aB</code>, native damage 84-120 (kept by the profile), type switched from Great to <strong>Short</strong> via <code class="mono">EItemWeaponSubtype</code> under <code class="mono">Value2</code> to make the weapon very fast. The base is <strong>your full build's work folder</strong>: the 32 imports are already typed there (rows -23 to -54), and your <code class="inline">CustomEffectParameters</code> table is in progress: <strong>21 entries to date</strong> (the 5 boosted native ones + 16 created, the 2 latest additions being effects that help with perfect blocking), on the way to the <strong>full build's 22</strong>. The Duelist profile brings this table down to <strong>12 entries</strong>: the 5 native ones (4 boosted, active regen kept), lifesteal, and the 6 duel effects.</p>
     <div class="callout tip">
       <p class="callout-title">💡 Two paths depending on your starting point</p>
-      <p><strong>Starting from the full build</strong> (recommended: your current table, 19 entries on the way to 22): delete the out-of-profile entries, <strong>always from the highest index down</strong> (indexes 8, 9, 11, 13, 16, 17, 18 today; indexes 19, 20, 21 will add on once the full build is finished, i.e. 10 deletions in total). <strong>Starting from a copy with no created entries</strong>: follow the creation of structures 5 to 11 in section 4. In both cases, set the values afterwards using the section 2 table. When deleting, the final index order differs from the table (lifesteal ends up at index 7): this is harmless, only <code class="inline">Effect</code>, <code class="inline">Variant</code> and <code class="inline">Value</code> matter.</p>
+      <p><strong>Starting from the full build</strong> (recommended: your current table, 21 entries on the way to 22): delete the out-of-profile entries, <strong>always from the highest index down</strong> (indexes 8, 9, 11, 13, 16, 17, 18, 19, 20 today, indexes 19 and 20 being the perfect-blocking additions, out of the Duelist profile; index 21 will add on once the full build is finished, i.e. 10 deletions in total). <strong>Starting from a copy with no created entries</strong>: follow the creation of structures 5 to 11 in section 4. In both cases, set the values afterwards using the section 2 table. When deleting, the final index order differs from the table (lifesteal ends up at index 7): this is harmless, only <code class="inline">Effect</code>, <code class="inline">Variant</code> and <code class="inline">Value</code> matter.</p>
     </div>
     <h3 style="font-size:1rem">Essential reminders (same as the main guide)</h3>
     <ul>
@@ -1293,7 +1293,7 @@
   </section>
 
   <footer>
-    <p>Dedicated page · Perfect Duelist · Lightweight Mythic 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v1.3</p>
+    <p>Dedicated page · Perfect Duelist · Lightweight Mythic 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v1.4</p>
   </footer>
 </div>
 
