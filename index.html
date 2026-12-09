@@ -752,7 +752,7 @@
           </marker>
         </defs>
         <rect x="15" y="30" width="170" height="62" rx="10" fill="#f5f5f4" stroke="#d6d3d1"/>
-        <text x="100" y="56" font-size="12" font-weight="700" fill="#1c1917" text-anchor="middle" font-family="monospace">dossier_mod_legacy\</text>
+        <text x="100" y="56" font-size="12" font-weight="700" fill="#1c1917" text-anchor="middle" font-family="monospace">dossier_mod_legacy_ZeroMercy\</text>
         <text x="100" y="74" font-size="10.5" fill="#78716c" text-anchor="middle" font-family="monospace">arborescence legacy .uasset</text>
 
         <line x1="185" y1="61" x2="235" y2="61" stroke="#b3222c" stroke-width="2" marker-end="url(#arr2)"/>
@@ -861,7 +861,7 @@
     <h3>Extraction de l'asset du jeu (retoc to-legacy)</h3>
     <div class="card">
     <p>Le jeu livre ses assets au format <strong>Zen / IoStore</strong> (conteneurs <code class="inline">.utoc</code> / <code class="inline">.ucas</code>), illisibles directement par UAssetGUI. La première étape de tout mod d'arme consiste donc à extraire l'asset au format <strong>legacy</strong> (fichier <code class="inline">.uasset</code> classique). Ouvrir une invite de commandes dans le dossier de <code class="inline">retoc.exe</code> et exécuter, sur <strong>une seule ligne continue</strong> :</p>
-    <pre><code class="cmd">.\retoc.exe -a 0xE98095DA4BEA0C8C2B916AC25BBDAAB744A410BD409DB56CF6B5035E22489029 to-legacy --version UE5_5 -f "SwordDawnwalker5a" "C:\Jeux\The Blood of Dawnwalker\Dawnwalker\Content\Paks" "D:\Downloads\dossier_mod_legacy"</code></pre>
+    <pre><code class="cmd">.\retoc.exe -a 0xE98095DA4BEA0C8C2B916AC25BBDAAB744A410BD409DB56CF6B5035E22489029 to-legacy --version UE5_5 -f "SwordDawnwalker5a" "C:\Jeux\The Blood of Dawnwalker\Dawnwalker\Content\Paks" "D:\Downloads\dossier_mod_legacy_ZeroMercy"</code></pre>
     <ul>
       <li><strong><code>-a</code></strong> — la clé AES du jeu (publique) qui déchiffre les conteneurs IoStore.</li>
       <li><strong><code>to-legacy --version UE5_5</code></strong> — convertit le format Zen vers le format legacy éditable, pour la version moteur du jeu.</li>
@@ -891,8 +891,8 @@
 
     <h3>Structure stricte des dossiers</h3>
     <div class="card">
-    <p>L'arborescence doit <strong>impérativement</strong> reproduire le chemin interne du jeu à partir d'un dossier racine (ex. <code class="inline">dossier_mod_legacy</code>) :</p>
-    <pre><code>dossier_mod_legacy\
+    <p>L'arborescence doit <strong>impérativement</strong> reproduire le chemin interne du jeu à partir d'un dossier racine (ex. <code class="inline">dossier_mod_legacy_ZeroMercy</code>) :</p>
+    <pre><code>dossier_mod_legacy_ZeroMercy\
 └── Dawnwalker\
     └── Content\
         └── _Dawnwalker\
@@ -913,7 +913,7 @@
     <div class="step">
       <h3><span class="stepnum">1</span> Sauvegarde de sécurité</h3>
       <p>Copie toujours ton dossier de travail avant toute modification binaire :</p>
-      <pre><code class="cmd">robocopy "D:\Downloads\dossier_mod_legacy" "D:\Downloads\dossier_mod_legacy_BACKUP" /E</code></pre>
+      <pre><code class="cmd">robocopy "D:\Downloads\dossier_mod_legacy_ZeroMercy" "D:\Downloads\dossier_mod_legacy_ZeroMercy_BACKUP" /E</code></pre>
       <div class="callout tip">
         <p class="callout-title">💡 Pourquoi robocopy plutôt que xcopy ?</p>
         <p><code>robocopy</code> est l'outil de copie moderne de Windows : il ne s'interrompt pas à la première erreur rencontrée, préserve les attributs et les horodatages des fichiers, et gère les chemins longs. Le paramètre <code>/E</code> copie tous les sous-dossiers, y compris les vides — exactement ce qu'il faut pour sauvegarder une arborescence de mod complète.</p>
@@ -1300,7 +1300,7 @@
     <h2><span class="num">5</span> Compilation avec retoc (format Zen)</h2>
     <div class="card">
     <p>retoc fonctionne dans les deux sens : <code class="inline">to-legacy</code> pour extraire l'asset du jeu (section 3), <code class="inline">to-zen</code> pour réempaqueter ton dossier modifié vers le format IoStore / Zen du jeu. Ouvrir une invite de commandes (<code class="inline">cmd.exe</code>) dans le dossier où se trouve <code class="inline">retoc.exe</code>. Exécuter la commande sur <strong>une seule ligne continue</strong> :</p>
-    <pre><code class="cmd">.\retoc.exe to-zen --version UE5_5 "D:\Downloads\dossier_mod_legacy" "Sword_Of_SaintM_OP_P.utoc"</code></pre>
+    <pre><code class="cmd">.\retoc.exe to-zen --version UE5_5 "D:\Downloads\dossier_mod_legacy_ZeroMercy" "Sword_Of_SaintM_OP_P.utoc"</code></pre>
     <div class="callout warn">
       <p class="callout-title">⚠️ Remarque</p>
       <p>Sous <code>cmd.exe</code>, n'utilise pas de caractères de continuation PowerShell comme les backticks <code>`</code>, sous peine de générer des erreurs « commande introuvable ».</p>
@@ -1421,8 +1421,9 @@
          · v2.33 page Duelist légendaire v1.3 : tables S1/S2 remises au format du guide principal (pourcentages dans la colonne statistique, lignes créées surlignées avec pastilles « new » sur les Variant), conformément à la demande de Julien (FR/EN)
          · v2.34 rétroportage des acquis des pages dédiées vers le guide principal : nouvelle étape 2 « Type de l'arme : Great → Short » (EItemWeaponSubtype sous Value2) et nouvelle étape 3 « Dégâts de base : 70-88 » (Weapon_Damage_Min/Max/Min_NGP/Max_NGP en FloatProperty, valeurs V1 70/88/100/130), anciennes étapes 2-6 renumérotées 4-8, références croisées et listes « En 30 secondes » mises à jour (FR/EN)
          · v2.35 rétroportage du format des tableaux de remplissage (étape 7, anciennement 5) : les 32 blocs A-P (16 FR + 16 EN) passent des fieldrows aux tableaux transposés Name/Type/Variant/Value (colonnes = champs UAssetGUI, une ligne par propriété), data-copy sur les cellules à valeur + note, et correctif JS de copie (data-copy prioritaire sur innerText) — format et correctif validés sur la page mythique v2.32-v2.34 (FR/EN)
-         · v2.36 section 2 scindée en deux tableaux récapitulatifs : A. ta légendaire actuelle « Zero Mercy » (7 entrées réelles : 4 natives poussées à fond + mortels/animaux/vol de vie créés, pastilles new, Variants -4/-2/-3/-1/-21/-23/-25) ; B. le build complet de référence à 20 entrées conservé pour préparer les ajouts futurs (relié au catalogue section 7 et à la page continuation, comptes de l'intro corrigés : 4 natives + 16 ajoutées) ; références croisées et sommaire mis à jour (FR/EN) -->
-    <p>Guide de référence — Modding d'arme · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.36</p>
+         · v2.36 section 2 scindée en deux tableaux récapitulatifs : A. ta légendaire actuelle « Zero Mercy » (7 entrées réelles : 4 natives poussées à fond + mortels/animaux/vol de vie créés, pastilles new, Variants -4/-2/-3/-1/-21/-23/-25) ; B. le build complet de référence à 20 entrées conservé pour préparer les ajouts futurs (relié au catalogue section 7 et à la page continuation, comptes de l'intro corrigés : 4 natives + 16 ajoutées) ; références croisées et sommaire mis à jour (FR/EN)
+         · v2.37 renommage des dossiers de travail vers les noms réels des builds de Julien : légendaire = dossier_mod_legacy_ZeroMercy dans toutes les commandes (extraction to-legacy, sauvegarde robocopy, compilation to-zen) et dans l'arborescence d'exemple ; page mythique = dossier_mod_Mythique ; source de la page Duelist légendaire alignée (FR/EN) -->
+    <p>Guide de référence — Modding d'arme · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.37</p>
   </footer>
 </div>
 
@@ -1694,7 +1695,7 @@
     <h3>Extracting the asset from the game (retoc to-legacy)</h3>
     <div class="card">
     <p>The game ships its assets in the <strong>Zen / IoStore</strong> format (<code class="inline">.utoc</code> / <code class="inline">.ucas</code> containers), which UAssetGUI cannot read directly. The first step of any weapon mod is therefore to extract the asset into the <strong>legacy</strong> format (a classic <code class="inline">.uasset</code> file). Open a command prompt in the folder holding <code class="inline">retoc.exe</code> and run, on <strong>one single continuous line</strong>:</p>
-    <pre><code class="cmd">.\retoc.exe -a 0xE98095DA4BEA0C8C2B916AC25BBDAAB744A410BD409DB56CF6B5035E22489029 to-legacy --version UE5_5 -f "SwordDawnwalker5a" "C:\Games\The Blood of Dawnwalker\Dawnwalker\Content\Paks" "D:\Downloads\dossier_mod_legacy"</code></pre>
+    <pre><code class="cmd">.\retoc.exe -a 0xE98095DA4BEA0C8C2B916AC25BBDAAB744A410BD409DB56CF6B5035E22489029 to-legacy --version UE5_5 -f "SwordDawnwalker5a" "C:\Games\The Blood of Dawnwalker\Dawnwalker\Content\Paks" "D:\Downloads\dossier_mod_legacy_ZeroMercy"</code></pre>
     <ul>
       <li><strong><code>-a</code></strong> — the game's (public) AES key that decrypts the IoStore containers.</li>
       <li><strong><code>to-legacy --version UE5_5</code></strong> — converts the Zen format into the editable legacy format, for the game's engine version.</li>
@@ -1724,8 +1725,8 @@
 
     <h3>Strict folder structure</h3>
     <div class="card">
-    <p>The tree <strong>must</strong> reproduce the game's internal path from a root folder (e.g. <code class="inline">dossier_mod_legacy</code>):</p>
-    <pre><code>dossier_mod_legacy\
+    <p>The tree <strong>must</strong> reproduce the game's internal path from a root folder (e.g. <code class="inline">dossier_mod_legacy_ZeroMercy</code>):</p>
+    <pre><code>dossier_mod_legacy_ZeroMercy\
 └── Dawnwalker\
     └── Content\
         └── _Dawnwalker\
@@ -1746,7 +1747,7 @@
     <div class="step">
       <h3><span class="stepnum">1</span> Safety backup</h3>
       <p>Always copy your working folder before any binary modification:</p>
-      <pre><code class="cmd">robocopy "D:\Downloads\dossier_mod_legacy" "D:\Downloads\dossier_mod_legacy_BACKUP" /E</code></pre>
+      <pre><code class="cmd">robocopy "D:\Downloads\dossier_mod_legacy_ZeroMercy" "D:\Downloads\dossier_mod_legacy_ZeroMercy_BACKUP" /E</code></pre>
       <div class="callout tip">
         <p class="callout-title">💡 Why robocopy instead of xcopy?</p>
         <p><code>robocopy</code> is Windows' modern copy tool: it does not stop at the first error, preserves file attributes and timestamps, and handles long paths. The <code>/E</code> parameter copies all subdirectories, including empty ones — exactly what you need to back up a complete mod tree.</p>
@@ -2137,7 +2138,7 @@
     <h2><span class="num">5</span> Compiling with retoc (Zen format)</h2>
     <div class="card">
     <p>retoc works in both directions: <code class="inline">to-legacy</code> to extract the asset from the game (section 3), <code class="inline">to-zen</code> to repack your modified folder into the game's IoStore / Zen format. Open a command prompt (<code class="inline">cmd.exe</code>) in the folder containing <code class="inline">retoc.exe</code>. Run the command on <strong>one single continuous line</strong>:</p>
-    <pre><code class="cmd">.\retoc.exe to-zen --version UE5_5 "D:\Downloads\dossier_mod_legacy" "Sword_Of_SaintM_OP_P.utoc"</code></pre>
+    <pre><code class="cmd">.\retoc.exe to-zen --version UE5_5 "D:\Downloads\dossier_mod_legacy_ZeroMercy" "Sword_Of_SaintM_OP_P.utoc"</code></pre>
     <div class="callout warn">
       <p class="callout-title">⚠️ Note</p>
       <p>Under <code>cmd.exe</code>, do not use PowerShell continuation characters such as backticks <code>`</code>, or you will get "command not found" errors.</p>
@@ -2239,7 +2240,7 @@
   </section>
 
   <footer class="site">
-    <p>Reference guide — Weapon modding · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.36</p>
+    <p>Reference guide — Weapon modding · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.37</p>
   </footer>
 </div>
 
