@@ -613,7 +613,7 @@
       <li><b>Passer le type</b> d'arme de Great à Short (<code class="mono">EItemWeaponSubtype</code> sous <code class="mono">Value2</code>) : cadence très rapide, taille et apparence inchangées.</li>
       <li><b>Régler les dégâts</b> de base sur 70-88 (100-130 en NGP+) via les quatre propriétés <code class="mono">Weapon_Damage_*</code>.</li>
       <li><b>Ajouter les 32 imports</b> dans l'Import Data (16 paires Package + Classe <code class="mono">_C</code> : 2 effets d'origine manquants + 10 demandés + 4 magie).</li>
-      <li><b>Créer</b> les entrées 4 à 19 de <code class="mono">CustomEffectParameters</code>, puis remplir <code class="mono">Effect</code> et <code class="mono">Value</code> pour chacune (tableau de la section 2).</li>
+      <li><b>Créer</b> les entrées 4 à 19 de <code class="mono">CustomEffectParameters</code>, puis remplir <code class="mono">Effect</code> et <code class="mono">Value</code> pour chacune (tableau B de la section 2).</li>
       <li><b>Sauvegarder, fermer, rouvrir</b> UAssetGUI et vérifier l'intégrité.</li>
       <li><b>Compiler</b> avec <code class="mono">retoc to-zen --version UE5_5</code>.</li>
       <li><b>Installer</b> les 3 fichiers (<code class="mono">.utoc / .ucas / .pak</code>) dans <code class="mono">Paks\~mods\</code> et tester en jeu.</li>
@@ -624,7 +624,7 @@
     <h2>Sommaire</h2>
     <ol>
       <li><a href="#s1-fr">Vue d'ensemble & mécanique interne</a></li>
-      <li><a href="#s2-fr">Tableau récapitulatif des statistiques</a></li>
+      <li><a href="#s2-fr">Tableaux récapitulatifs des statistiques</a></li>
       <li><a href="#s3-fr">Outils et structure de travail</a></li>
       <li><a href="#s4-fr">Procédure technique pas à pas</a></li>
       <li><a href="#s5-fr">Compilation avec retoc</a></li>
@@ -783,9 +783,28 @@
 
   <!-- ============ SECTION 2 ============ -->
   <section class="section" id="s2-fr">
-    <h2><span class="num">2</span> Tableau récapitulatif des statistiques</h2>
+    <h2><span class="num">2</span> Tableaux récapitulatifs des statistiques</h2>
     <div class="card">
-    <p>État final visé du tableau <code class="inline">CustomEffectParameters</code> après modification — build complet à <strong>20 entrées</strong> : les 6 d'origine, puis les 10 effets demandés (vol de vie, charges de focus, endurance, parade) et les 4 effets magie (coût des sorts, dégâts magiques, résistance magique, recharge des sorts). Les valeurs sont des exemples : ajuste-les à ta guise :</p>
+    <h3 style="font-size:1rem">A. Ta légendaire actuelle : Zero Mercy (7 entrées réelles)</h3>
+    <p>État réel du tableau <code class="inline">CustomEffectParameters</code> de ta légendaire <code class="mono">ITM_Weapon_SwordDawnwalker5a.uasset</code> : le profil <strong>Zero Mercy</strong>, base de la Perfect Duelist : les 4 natives poussées à fond, puis les 3 entrées créées (mortels, animaux, vol de vie). L'arbre affiche <code class="mono">CustomEffectParameters (7)</code> :</p>
+    <table>
+      <thead>
+        <tr><th>Index</th><th>Statistique visée</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">0</td><td>Recharge des compétences d'épée ≈ −80 % <span style="color:var(--muted);font-size:.8rem">(native poussée)</span></td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-4</td><td class="mono">-0.364</td></tr>
+        <tr><td class="mono">1</td><td>Chances de critique en mêlée ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(native poussée)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-2</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">2</td><td>Dégâts des critiques d'épée ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(native poussée)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-3</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">3</td><td>Dégâts contre les surnaturels (Corrupted) ≈ +90 % <span style="color:var(--muted);font-size:.8rem">(native poussée)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono">0.409</td></tr>
+        <tr class="highlight"><td class="mono">4</td><td><strong>Dégâts contre les mortels (Untouched) ≈ +90 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-21</span></td><td class="mono"><strong>0.409</strong></td></tr>
+        <tr class="highlight"><td class="mono">5</td><td><strong>Dégâts contre les animaux ≈ +90 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-23</span></td><td class="mono"><strong>0.409</strong></td></tr>
+        <tr class="highlight"><td class="mono">6</td><td><strong>Vol de vie ≈ +50 %</strong></td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono"><span class="pill new">-25</span></td><td class="mono"><strong>0.227</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.85rem;color:var(--muted)">Les 4 premières existaient en version plus faible sur la lame d'origine et sont poussées à leur maximum ; les 3 dernières sont des ajouts injectés par imports Blueprint (lignes -20 à -25 de l'Import Data, déjà saisies). Type passé en Short et dégâts réglés : voir les étapes 2 et 3 de la section 4. Échelle observée : <code class="mono">Value = % ÷ 220</code>. Le profil Perfect Duelist (11 entrées) se construit sur cette base : voir la page dédiée.</p>
+
+    <h3 style="font-size:1rem">B. Le build complet de référence (20 entrées, pour les ajouts futurs)</h3>
+    <p>Ce tableau reste la référence pour préparer tout ajout futur d'effet : chaque effet du catalogue (section 7) et de la page continuation y trouve son entrée <code class="inline">CustomEffectParameters</code>, ses imports et ses valeurs d'exemple. Build complet à <strong>20 entrées</strong> : les 4 d'origine poussées à fond, puis les 16 effets ajoutés (dégâts ciblés, vol de vie, charges de focus, endurance, parade, et les 4 effets magie). Les valeurs sont des exemples : ajuste-les à ta guise :</p>
     <table>
       <thead>
         <tr><th>Index</th><th>Statistique visée</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
@@ -929,7 +948,7 @@
     </div>
 
       <h3><span class="stepnum">4</span> Ajout des imports dans l'Import Data (motif : 2 lignes par effet)</h3>
-      <p>Pour qu'Unreal Engine sache quelles classes charger, il faut déclarer chaque classe Blueprint (<code class="inline">BlueprintGeneratedClass</code>) <strong>ET</strong> son package parent (<code class="inline">Package</code>). Le tableau ci-dessous montre l'<strong>état final complet</strong> du build à 16 effets (32 lignes) : les 4 lignes des deux premiers effets (Mortels, Animaux), puis les 20 lignes des 10 effets suivants (vol de vie, charges de focus, endurance, parade), puis les 8 lignes des 4 effets magie — soit exactement les 16 effets du tableau de la section 2 (index 4 à 19).</p>
+      <p>Pour qu'Unreal Engine sache quelles classes charger, il faut déclarer chaque classe Blueprint (<code class="inline">BlueprintGeneratedClass</code>) <strong>ET</strong> son package parent (<code class="inline">Package</code>). Le tableau ci-dessous montre l'<strong>état final complet</strong> du build à 16 effets (32 lignes) : les 4 lignes des deux premiers effets (Mortels, Animaux), puis les 20 lignes des 10 effets suivants (vol de vie, charges de focus, endurance, parade), puis les 8 lignes des 4 effets magie — soit exactement les 16 effets du tableau B de la section 2 (index 4 à 19).</p>
       <ol>
         <li>Ouvrir <code class="inline">ITM_Weapon_SwordDawnwalker5a.uasset</code> dans UAssetGUI.</li>
         <li>Dans le panneau de gauche, cliquer sur <strong>Import Data</strong>.</li>
@@ -1401,8 +1420,9 @@
          · v2.32 page Duelist légendaire v1.2 sur l'état réel du fichier de Julien (captures UAssetGUI) : base = 7 entrées déjà réduites (l'étape de suppression devient une vérification), 4 valeurs à 0.182, création documentée des 4 entrées blocage parfait (index 7-10, Variants -31/-35/-39/-41), dégâts 58-70 via Weapon_Damage_Min/Max, réponse à la question des imports (un ajout irait après -51) (FR/EN)
          · v2.33 page Duelist légendaire v1.3 : tables S1/S2 remises au format du guide principal (pourcentages dans la colonne statistique, lignes créées surlignées avec pastilles « new » sur les Variant), conformément à la demande de Julien (FR/EN)
          · v2.34 rétroportage des acquis des pages dédiées vers le guide principal : nouvelle étape 2 « Type de l'arme : Great → Short » (EItemWeaponSubtype sous Value2) et nouvelle étape 3 « Dégâts de base : 70-88 » (Weapon_Damage_Min/Max/Min_NGP/Max_NGP en FloatProperty, valeurs V1 70/88/100/130), anciennes étapes 2-6 renumérotées 4-8, références croisées et listes « En 30 secondes » mises à jour (FR/EN)
-         · v2.35 rétroportage du format des tableaux de remplissage (étape 7, anciennement 5) : les 32 blocs A-P (16 FR + 16 EN) passent des fieldrows aux tableaux transposés Name/Type/Variant/Value (colonnes = champs UAssetGUI, une ligne par propriété), data-copy sur les cellules à valeur + note, et correctif JS de copie (data-copy prioritaire sur innerText) — format et correctif validés sur la page mythique v2.32-v2.34 (FR/EN) -->
-    <p>Guide de référence — Modding d'arme · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.35</p>
+         · v2.35 rétroportage du format des tableaux de remplissage (étape 7, anciennement 5) : les 32 blocs A-P (16 FR + 16 EN) passent des fieldrows aux tableaux transposés Name/Type/Variant/Value (colonnes = champs UAssetGUI, une ligne par propriété), data-copy sur les cellules à valeur + note, et correctif JS de copie (data-copy prioritaire sur innerText) — format et correctif validés sur la page mythique v2.32-v2.34 (FR/EN)
+         · v2.36 section 2 scindée en deux tableaux récapitulatifs : A. ta légendaire actuelle « Zero Mercy » (7 entrées réelles : 4 natives poussées à fond + mortels/animaux/vol de vie créés, pastilles new, Variants -4/-2/-3/-1/-21/-23/-25) ; B. le build complet de référence à 20 entrées conservé pour préparer les ajouts futurs (relié au catalogue section 7 et à la page continuation, comptes de l'intro corrigés : 4 natives + 16 ajoutées) ; références croisées et sommaire mis à jour (FR/EN) -->
+    <p>Guide de référence — Modding d'arme · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.36</p>
   </footer>
 </div>
 
@@ -1431,7 +1451,7 @@
       <li><b>Switch the weapon type</b> from Great to Short (<code class="mono">EItemWeaponSubtype</code> under <code class="mono">Value2</code>): very fast cadence, size and appearance unchanged.</li>
       <li><b>Set the base damage</b> to 70-88 (100-130 in NGP+) through the four <code class="mono">Weapon_Damage_*</code> properties.</li>
       <li><b>Add the 32 imports</b> to the Import Data (16 pairs of Package + <code class="mono">_C</code> Class: 2 missing original effects + 10 requested + 4 magic).</li>
-      <li><b>Create</b> entries 4 to 19 in <code class="mono">CustomEffectParameters</code>, then fill in <code class="mono">Effect</code> and <code class="mono">Value</code> for each (section 2 table).</li>
+      <li><b>Create</b> entries 4 to 19 in <code class="mono">CustomEffectParameters</code>, then fill in <code class="mono">Effect</code> and <code class="mono">Value</code> for each (section 2, table B).</li>
       <li><b>Save, close, reopen</b> UAssetGUI and verify integrity.</li>
       <li><b>Compile</b> with <code class="mono">retoc to-zen --version UE5_5</code>.</li>
       <li><b>Install</b> the 3 files (<code class="mono">.utoc / .ucas / .pak</code>) into <code class="mono">Paks\~mods\</code> and test in game.</li>
@@ -1442,7 +1462,7 @@
     <h2>Contents</h2>
     <ol>
       <li><a href="#s1-en">Overview &amp; internal mechanics</a></li>
-      <li><a href="#s2-en">Statistics summary table</a></li>
+      <li><a href="#s2-en">Statistics summary tables</a></li>
       <li><a href="#s3-en">Tools and work structure</a></li>
       <li><a href="#s4-en">Step-by-step technical procedure</a></li>
       <li><a href="#s5-en">Compiling with retoc</a></li>
@@ -1596,9 +1616,28 @@
 
   <!-- ============ SECTION 2 ============ -->
   <section class="section" id="s2-en">
-    <h2><span class="num">2</span> Statistics summary table</h2>
+    <h2><span class="num">2</span> Statistics summary tables</h2>
     <div class="card">
-    <p>Target final state of the <code class="inline">CustomEffectParameters</code> array after modification — full build with <strong>20 entries</strong>: the original 6, then the 10 requested effects (lifesteal, focus charges, stamina, parry) and the 4 magic effects (spell cost, magic damage, magic resistance, spell cooldown). Values are examples: adjust them to your liking:</p>
+    <h3 style="font-size:1rem">A. Your current legendary: Zero Mercy (7 real entries)</h3>
+    <p>Real state of the <code class="inline">CustomEffectParameters</code> array in your legendary <code class="mono">ITM_Weapon_SwordDawnwalker5a.uasset</code>: the <strong>Zero Mercy</strong> profile, base of the Perfect Duelist: the 4 native entries pushed to their maximum, then the 3 created entries (mortals, animals, lifesteal). The tree shows <code class="mono">CustomEffectParameters (7)</code>:</p>
+    <table>
+      <thead>
+        <tr><th>Index</th><th>Target stat</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">0</td><td>Swordmastery cooldown ≈ −80 % <span style="color:var(--muted);font-size:.8rem">(boosted native)</span></td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-4</td><td class="mono">-0.364</td></tr>
+        <tr><td class="mono">1</td><td>Melee critical hit chance ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(boosted native)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-2</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">2</td><td>Sword critical hit damage ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(boosted native)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-3</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">3</td><td>Damage vs supernatural (Corrupted) ≈ +90 % <span style="color:var(--muted);font-size:.8rem">(boosted native)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono">0.409</td></tr>
+        <tr class="highlight"><td class="mono">4</td><td><strong>Damage vs mortals (Untouched) ≈ +90 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-21</span></td><td class="mono"><strong>0.409</strong></td></tr>
+        <tr class="highlight"><td class="mono">5</td><td><strong>Damage vs animals ≈ +90 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-23</span></td><td class="mono"><strong>0.409</strong></td></tr>
+        <tr class="highlight"><td class="mono">6</td><td><strong>Lifesteal ≈ +50 %</strong></td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono"><span class="pill new">-25</span></td><td class="mono"><strong>0.227</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.85rem;color:var(--muted)">The first four existed in weaker form on the vanilla blade and are pushed to their full potential; the last three are additions injected through Blueprint imports (rows -20 to -25 of the Import Data, already typed). Type switched to Short and damage set: see steps 2 and 3 of section 4. Observed scale: <code class="mono">Value = % ÷ 220</code>. The Perfect Duelist profile (11 entries) builds on this base: see the dedicated page.</p>
+
+    <h3 style="font-size:1rem">B. The full reference build (20 entries, for future additions)</h3>
+    <p>This table remains the reference for preparing any future effect addition: every effect from the catalogue (section 7) and the continuation page finds its <code class="inline">CustomEffectParameters</code> entry, imports and example values here. Full build with <strong>20 entries</strong>: the original 4 pushed to their maximum, then the 16 added effects (targeted damage, lifesteal, focus charges, stamina, parry, and the 4 magic effects). Values are examples: adjust them to your liking:</p>
     <table>
       <thead>
         <tr><th>Index</th><th>Target stat</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
@@ -1742,7 +1781,7 @@
     </div>
 
       <h3><span class="stepnum">4</span> Adding the imports to the Import Data (pattern: 2 rows per effect)</h3>
-      <p>For Unreal Engine to know which classes to load, each Blueprint class (<code class="inline">BlueprintGeneratedClass</code>) <strong>AND</strong> its parent package (<code class="inline">Package</code>) must be declared. The table below shows the <strong>complete final state</strong> of the 16-effect build (32 rows): the 4 rows of the first two effects (Mortals, Animals), then the 20 rows of the next 10 effects (lifesteal, focus charges, stamina, parry), then the 8 rows of the 4 magic effects — exactly the 16 effects of the section 2 table (indexes 4 to 19).</p>
+      <p>For Unreal Engine to know which classes to load, each Blueprint class (<code class="inline">BlueprintGeneratedClass</code>) <strong>AND</strong> its parent package (<code class="inline">Package</code>) must be declared. The table below shows the <strong>complete final state</strong> of the 16-effect build (32 rows): the 4 rows of the first two effects (Mortals, Animals), then the 20 rows of the next 10 effects (lifesteal, focus charges, stamina, parry), then the 8 rows of the 4 magic effects — exactly the 16 effects of section 2’s table B (indexes 4 to 19).</p>
       <ol>
         <li>Open <code class="inline">ITM_Weapon_SwordDawnwalker5a.uasset</code> in UAssetGUI.</li>
         <li>In the left panel, click <strong>Import Data</strong>.</li>
@@ -2200,7 +2239,7 @@
   </section>
 
   <footer class="site">
-    <p>Reference guide — Weapon modding · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.35</p>
+    <p>Reference guide — Weapon modding · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.36</p>
   </footer>
 </div>
 
