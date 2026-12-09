@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="fr">
 <head>
@@ -594,7 +593,7 @@
   <section class="hero">
     <p class="kicker">Page dédiée · Modding d'arme sous Unreal Engine 5.5</p>
     <h1>La version mythique 5aB : le guide complet adapté</h1>
-    <p class="lead">Le même build 16 effets que le <a href="index.html">guide principal</a>, mais pour la mythique <code class="mono">ITM_Weapon_SwordDawnwalker5aB</code>, avec <strong>tous ses numéros réels</strong> : imports, OuterIndex, Variant et entrées <code class="inline">CustomEffectParameters</code>. Les numéros du guide principal sont ceux de la légendaire : sur la 5aB, tout est décalé.</p>
+    <p class="lead">Le build du <a href="index.html">guide principal</a> (16 effets) enrichi du focus au blocage (17 effets), pour la mythique <code class="mono">ITM_Weapon_SwordDawnwalker5aB</code>, avec <strong>tous ses numéros réels</strong> : imports, OuterIndex, Variant et entrées <code class="inline">CustomEffectParameters</code>. Les numéros du guide principal sont ceux de la légendaire : sur la 5aB, tout est décalé.</p>
     <div class="badges">
       <span class="badge">Unreal Engine 5.5</span>
       <span class="badge">Conteneur IoStore / Zen</span>
@@ -607,10 +606,10 @@
     <h2 style="font-size:1.05rem">⏱ En 30 secondes</h2>
     <ul class="checklist">
       <li>Sauvegarder <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> + son <code class="mono">.uexp</code>.</li>
-      <li>Ajouter les 32 lignes d'imports du <a href="#m3-fr">tableau corrigé</a> (lignes -23 à -54), puis fermer/rouvrir.</li>
+      <li>Ajouter les 34 lignes d'imports du <a href="#m3-fr">tableau corrigé</a> (lignes -23 à -56), puis fermer/rouvrir.</li>
       <li>Booster la Value des 5 entrées d'origine (index 0 à 4) : +50 %, +50 %, +38 %, +38 %, −80 %.</li>
-      <li>Créer les structures 5 à 20 dans <code class="inline">CustomEffectParameters</code>, puis remplir les 16 blocs (Effect + Value).</li>
-      <li>Contrôler : l'arbre affiche <code class="mono">CustomEffectParameters (21)</code>, chaque nœud 5-20 à <code class="mono">(2)</code> enfants.</li>
+      <li>Créer les structures 5 à 21 dans <code class="inline">CustomEffectParameters</code>, puis remplir les 17 blocs (Effect + Value).</li>
+      <li>Contrôler : l'arbre affiche <code class="mono">CustomEffectParameters (22)</code>, chaque nœud 5-21 à <code class="mono">(2)</code> enfants.</li>
       <li>Compiler avec <code class="inline">retoc to-zen</code>, suffixe <code class="mono">_P</code>, copier les 3 fichiers dans <code class="mono">~mods</code>, tester.</li>
     </ul>
   </div>
@@ -620,7 +619,7 @@
     <ol>
       <li><a href="#m1-fr">Vue d'ensemble : la 5aB et sa mécanique</a></li>
       <li><a href="#m2-fr">Tableau récapitulatif des statistiques (21 entrées)</a></li>
-      <li><a href="#m3-fr">Les imports : le tableau corrigé à saisir (32 lignes)</a></li>
+      <li><a href="#m3-fr">Les imports : le tableau corrigé à saisir (34 lignes)</a></li>
       <li><a href="#m4-fr">Procédure technique pas à pas</a></li>
       <li><a href="#m5-fr">Compilation avec retoc (format Zen)</a></li>
       <li><a href="#m6-fr">Installation &amp; procédure de test</a></li>
@@ -668,7 +667,7 @@
   <section class="section" id="m2-fr">
     <h2><span class="num">2</span> Tableau récapitulatif des statistiques (21 entrées)</h2>
     <div class="card">
-    <p>Le build <strong>conserve les 5 effets d'origine en boostant leurs valeurs</strong> (index 0 à 4, comme sur la légendaire) et <strong>ajoute les 16 effets du guide principal</strong> (index 5 à 20). L'arbre final doit indiquer <code class="mono">CustomEffectParameters (21)</code> :</p>
+    <p>Le build <strong>conserve les 5 effets d'origine en boostant leurs valeurs</strong> (index 0 à 4, comme sur la légendaire) et <strong>ajoute les 16 effets du guide principal plus le focus au blocage</strong> (index 5 à 21). L'arbre final doit indiquer <code class="mono">CustomEffectParameters (22)</code> :</p>
     <table>
       <thead>
         <tr><th>Index</th><th>Statistique visée</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
@@ -695,15 +694,16 @@
         <tr class="highlight"><td class="mono">18</td><td><strong>Dégâts magiques +50 %</strong></td><td class="mono">GE_MagicDamageMultiplier_C</td><td class="mono"><span class="pill new">-50</span></td><td class="mono"><strong>0.227</strong></td></tr>
         <tr class="highlight"><td class="mono">19</td><td><strong>Résistance magique +50 %</strong></td><td class="mono">GE_MagicResistanceMultiplier_C</td><td class="mono"><span class="pill new">-52</span></td><td class="mono"><strong>0.227</strong></td></tr>
         <tr class="highlight"><td class="mono">20</td><td><strong>Recharge des sorts −50 %</strong></td><td class="mono">GE_SpellCooldownMultiplier_C</td><td class="mono"><span class="pill new">-54</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">21</td><td><strong>Charges de focus au blocage +100 %</strong></td><td class="mono">GE_FocusChargesOnBlockRegenMultiplier_C</td><td class="mono"><span class="pill new">-56</span></td><td class="mono"><strong>0.455</strong></td></tr>
       </tbody>
     </table>
-    <p style="font-size:.85rem;color:var(--muted)">Mêmes effets et mêmes valeurs que le build du guide principal (index 4 à 19 là-bas, 5 à 20 ici) : seuls les index d'entrée et les Variant changent, car ils dépendent du contenu propre de la 5aB.</p>
+    <p style="font-size:.85rem;color:var(--muted)">Mêmes effets et mêmes valeurs que le build du guide principal (index 4 à 19 là-bas, 5 à 20 ici) : seuls les index d'entrée et les Variant changent, car ils dépendent du contenu propre de la 5aB. L'entrée 21 (focus au blocage) est propre à ce build : elle n'existe pas dans le guide principal.</p>
     </div>
   </section>
 
   <!-- ============ SECTION 3 (FR) ============ -->
   <section class="section" id="m3-fr">
-    <h2><span class="num">3</span> Les imports : le tableau corrigé à saisir (32 lignes)</h2>
+    <h2><span class="num">3</span> Les imports : le tableau corrigé à saisir (34 lignes)</h2>
     <div class="card">
     <p>Motif identique au guide principal : <strong>2 lignes par effet</strong> (le Package parent, puis la classe <code class="inline">..._C</code>), saisies sur la ligne <code class="mono">*</code> en bas de l'Import Data. Ce tableau est le tableau <strong>corrigé pour la 5aB</strong>, à suivre tel quel :</p>
     <table>
@@ -743,11 +743,13 @@
         <tr><td class="mono">-52</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-51</td><td class="mono">GE_MagicResistanceMultiplier_C</td></tr>
         <tr><td class="mono">-53</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_SpellCooldownMultiplier</td></tr>
         <tr><td class="mono">-54</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-53</td><td class="mono">GE_SpellCooldownMultiplier_C</td></tr>
+        <tr><td class="mono">-55</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_FocusChargesOnBlockRegenMultiplier</td></tr>
+        <tr><td class="mono">-56</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-55</td><td class="mono">GE_FocusChargesOnBlockRegenMultiplier_C</td></tr>
       </tbody>
     </table>
     <div class="callout warn">
       <p class="callout-title">⚠ Si tu as déjà saisi ces lignes avec le tableau du guide principal</p>
-      <p>Les numéros du guide principal sont ceux de la légendaire : sur la 5aB, tes lignes sont bien aux bonnes places (-23 à -54), mais l'<strong>OuterIndex des 16 lignes de classe</strong> doit être corrigé de <strong>+3</strong> pour correspondre au tableau ci-dessus (chaque classe doit pointer vers la ligne de SON package). Exemple : la classe <code class="mono">GE_ParryStaminaRestoreMultiplier_C</code> (ligne -44) doit avoir OuterIndex <code class="mono">-43</code>, pas <code class="mono">-40</code>. Les lignes Package (OuterIndex <code class="mono">0</code>) sont correctes, ne pas y toucher.</p>
+      <p>Les numéros du guide principal sont ceux de la légendaire : sur la 5aB, tes lignes sont bien aux bonnes places (-23 à -54), mais l'<strong>OuterIndex des 16 lignes de classe déjà saisies</strong> doit être corrigé de <strong>+3</strong> pour correspondre au tableau ci-dessus (chaque classe doit pointer vers la ligne de SON package). Exemple : la classe <code class="mono">GE_ParryStaminaRestoreMultiplier_C</code> (ligne -44) doit avoir OuterIndex <code class="mono">-43</code>, pas <code class="mono">-40</code>. Les lignes Package (OuterIndex <code class="mono">0</code>) sont correctes, ne pas y toucher. Les deux lignes nouvelles (-55 Package et -56 classe, focus au blocage) se saisissent directement avec les valeurs du tableau : leur OuterIndex (-55) est déjà le bon.</p>
     </div>
     </div>
   </section>
@@ -766,9 +768,9 @@
       <ol>
         <li>Ouvrir <code class="inline">ITM_Weapon_SwordDawnwalker5aB.uasset</code> dans UAssetGUI (moteur 5.5, mapping Dawnwalker).</li>
         <li>Cliquer sur <strong>Import Data</strong> dans l'arborescence de gauche.</li>
-        <li>Sur la ligne <code class="mono">*</code> en bas, saisir une à une les 32 lignes du <a href="#m3-fr">tableau de la section 3</a> : chaque ligne prend automatiquement le numéro suivant (-23 à -54).</li>
+        <li>Sur la ligne <code class="mono">*</code> en bas, saisir une à une les 34 lignes du <a href="#m3-fr">tableau de la section 3</a> : chaque ligne prend automatiquement le numéro suivant (-23 à -56).</li>
       </ol>
-      <p><strong>Contrôle</strong> : fermer le fichier (sans sauvegarder si demandé) puis le rouvrir. Les 32 nouvelles lignes doivent être là, numérotées -23 à -54, avec l'OuterIndex exactement comme dans le tableau.</p>
+      <p><strong>Contrôle</strong> : fermer le fichier (sans sauvegarder si demandé) puis le rouvrir. Les 34 nouvelles lignes doivent être là, numérotées -23 à -56, avec l'OuterIndex exactement comme dans le tableau.</p>
     </div>
 
     <div class="step">
@@ -786,7 +788,7 @@
       <div class="fieldrow"><span class="k">Type</span><span class="v">StructProperty</span></div>
       <div class="fieldrow"><span class="k">Variant</span><span class="v">CustomEffectParameter</span></div>
       <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée.</p>
-      <p>Répéter la même opération pour créer les index 6 à 20 : sur chaque nouvelle ligne <code class="mono">*</code>, saisir le numéro d'index comme Name, puis :</p>
+      <p>Répéter la même opération pour créer les index 6 à 21 : sur chaque nouvelle ligne <code class="mono">*</code>, saisir le numéro d'index comme Name, puis :</p>
       <table>
         <thead>
           <tr><th>Index créé</th><th>Name</th><th>Type</th><th>Variant</th></tr>
@@ -807,17 +809,18 @@
         <tr><td class="mono">18</td><td class="mono">18</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
         <tr><td class="mono">19</td><td class="mono">19</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
         <tr><td class="mono">20</td><td class="mono">20</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        <tr><td class="mono">21</td><td class="mono">21</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
         </tbody>
       </table>
       <div class="callout info">
         <p class="callout-title">✔ Résultat attendu</p>
-        <p>L'arbre à gauche doit indiquer au final <code>CustomEffectParameters (21)</code> : les 16 structures créées (index 5 à 20) sont vides, chacune notée <code>(0)</code>.</p>
+        <p>L'arbre à gauche doit indiquer au final <code>CustomEffectParameters (22)</code> : les 17 structures créées (index 5 à 21) sont vides, chacune notée <code>(0)</code>.</p>
       </div>
     </div>
 
     <div class="step">
       <h3><span class="stepnum">5</span> Remplissage des champs enfants</h3>
-      <p>Deux phases : d'abord <strong>booster la Value des 5 entrées d'origine</strong> (leur Effect est déjà rempli), puis remplir les 16 nouvelles entrées.</p>
+      <p>Deux phases : d'abord <strong>booster la Value des 5 entrées d'origine</strong> (leur Effect est déjà rempli), puis remplir les 17 nouvelles entrées.</p>
       <h3 style="font-size:1rem">Phase 1 · Booster les 5 entrées d'origine (index 0 à 4)</h3>
       <p>Pour chaque index, sélectionner le nœud <code class="mono">N (2)</code> dans l'arbre, cliquer la propriété <code class="mono">Value</code> et remplacer sa valeur :</p>
       <table>
@@ -833,7 +836,7 @@
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée après chaque remplacement.</p>
-      <h3 style="font-size:1rem">Phase 2 · Les 16 nouvelles entrées (index 5 à 20)</h3>
+      <h3 style="font-size:1rem">Phase 2 · Les 17 nouvelles entrées (index 5 à 21)</h3>
       <p>Pour <strong>chaque</strong> index créé, sélectionner le nœud <code class="mono">N (0)</code> puis remplir les deux propriétés enfants (Effect puis Value) :</p>
       <h3 style="font-size:1rem">A. Remplir l’index 5 (Untouched)</h3>
       <p>Sélectionner <code class="mono">5 (0)</code> dans l’arbre de gauche, puis remplir les deux propriétés :</p>
@@ -1043,14 +1046,27 @@
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">20 (2)</code>.</p>
 
+      <h3 style="font-size:1rem">Q. Remplir l’index 21 (Focus au blocage)</h3>
+      <p>Sélectionner <code class="mono">21 (0)</code> dans l’arbre de gauche, puis remplir les deux propriétés :</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-56"><strong>-56</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe Focus au blocage de l’Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_FocusChargesOnBlockRegenMultiplier_C)</td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.455</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">21 (2)</code>.</p>
+
     </div>
 
     <div class="step">
       <h3><span class="stepnum">6</span> Sauvegarde et vérification d'intégrité</h3>
       <p>Sauvegarder (<code class="inline">Ctrl+S</code>), fermer puis rouvrir le fichier. Vérifier :</p>
       <ul class="checklist">
-        <li><code class="inline">CustomEffectParameters (21)</code> est bien conservé.</li>
-        <li>Tous les nœuds de 5 à 20 indiquent bien <code class="mono">(2)</code> enfants.</li>
+        <li><code class="inline">CustomEffectParameters (22)</code> est bien conservé.</li>
+        <li>Tous les nœuds de 5 à 21 indiquent bien <code class="mono">(2)</code> enfants.</li>
         <li>Les noms de classes (ex. <code class="mono">GE_DamageAgainstUntouchedMultiplier_C</code>, <code class="mono">GE_ItemLifestealMultiplier_C</code>, <code class="mono">GE_MagicCostMultiplier_C</code>) s'affichent clairement à côté de leur <code class="inline">ObjectProperty</code>.</li>
       </ul>
       <div class="callout tip">
@@ -1097,13 +1113,14 @@
       <li>Absence de crash au chargement du menu / de la sauvegarde.</li>
       <li>Ouverture de l'inventaire et équipement de la 5aB <em>(si une référence binaire était fausse, le jeu crasherait au moment d'équiper)</em>.</li>
       <li>Vérification des dégâts : frapper un humain (+90 % applicables) puis un animal (+90 % applicables).</li>
+      <li>Bloquer une attaque : les charges de focus augmentent (focus au blocage +100 %).</li>
       <li>Vérifier où la 5aB s'équipe : c'est la version mythique, son accessibilité exacte (NG+ ou non) reste à confirmer en jeu.</li>
     </ul>
     </div>
   </section>
 
   <footer>
-    <p>Page dédiée · Version mythique 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.35</p>
+    <p>Page dédiée · Version mythique 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.36</p>
   </footer>
 </div>
 
@@ -1114,7 +1131,7 @@
   <section class="hero">
     <p class="kicker">Dedicated page · Weapon modding under Unreal Engine 5.5</p>
     <h1>The mythic 5aB version: the complete adapted guide</h1>
-    <p class="lead">The same 16-effect build as the <a href="index.html">main guide</a>, but for the mythic <code class="mono">ITM_Weapon_SwordDawnwalker5aB</code>, with <strong>all its real numbers</strong>: imports, OuterIndex, Variant and <code class="inline">CustomEffectParameters</code> entries. The main guide's numbers belong to the legendary sword: on the 5aB, everything is shifted.</p>
+    <p class="lead">The <a href="index.html">main guide</a>'s build (16 effects) enriched with block focus regen (17 effects), for the mythic <code class="mono">ITM_Weapon_SwordDawnwalker5aB</code>, with <strong>all its real numbers</strong>: imports, OuterIndex, Variant and <code class="inline">CustomEffectParameters</code> entries. The main guide's numbers belong to the legendary sword: on the 5aB, everything is shifted.</p>
     <div class="badges">
       <span class="badge">Unreal Engine 5.5</span>
       <span class="badge">IoStore / Zen container</span>
@@ -1127,10 +1144,10 @@
     <h2 style="font-size:1.05rem">⏱ In 30 seconds</h2>
     <ul class="checklist">
       <li>Back up <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> + its <code class="mono">.uexp</code>.</li>
-      <li>Add the 32 import rows from the <a href="#m3-en">corrected table</a> (rows -23 to -54), then close/reopen.</li>
+      <li>Add the 34 import rows from the <a href="#m3-en">corrected table</a> (rows -23 to -56), then close/reopen.</li>
       <li>Boost the Value of the 5 native entries (index 0 to 4): +50 %, +50 %, +38 %, +38 %, −80 %.</li>
-      <li>Create structures 5 to 20 in <code class="inline">CustomEffectParameters</code>, then fill the 16 blocks (Effect + Value).</li>
-      <li>Check: the tree shows <code class="mono">CustomEffectParameters (21)</code>, each node 5-20 with <code class="mono">(2)</code> children.</li>
+      <li>Create structures 5 to 21 in <code class="inline">CustomEffectParameters</code>, then fill the 17 blocks (Effect + Value).</li>
+      <li>Check: the tree shows <code class="mono">CustomEffectParameters (22)</code>, each node 5-21 with <code class="mono">(2)</code> children.</li>
       <li>Compile with <code class="inline">retoc to-zen</code>, <code class="mono">_P</code> suffix, copy the 3 files into <code class="mono">~mods</code>, test.</li>
     </ul>
   </div>
@@ -1140,7 +1157,7 @@
     <ol>
       <li><a href="#m1-en">Overview: the 5aB and its mechanics</a></li>
       <li><a href="#m2-en">Statistics summary table (21 entries)</a></li>
-      <li><a href="#m3-en">The imports: the corrected table to type (32 rows)</a></li>
+      <li><a href="#m3-en">The imports: the corrected table to type (34 rows)</a></li>
       <li><a href="#m4-en">Step-by-step technical procedure</a></li>
       <li><a href="#m5-en">Compilation with retoc (Zen format)</a></li>
       <li><a href="#m6-en">Installation &amp; test procedure</a></li>
@@ -1188,7 +1205,7 @@
   <section class="section" id="m2-en">
     <h2><span class="num">2</span> Statistics summary table (21 entries)</h2>
     <div class="card">
-    <p>The build <strong>keeps the 5 native effects while boosting their values</strong> (index 0 to 4, same as on the legendary sword) and <strong>adds the main guide's 16 effects</strong> (index 5 to 20). The final tree must show <code class="mono">CustomEffectParameters (21)</code>:</p>
+    <p>The build <strong>keeps the 5 native effects while boosting their values</strong> (index 0 to 4, same as on the legendary sword) and <strong>adds the main guide's 16 effects plus block focus regen</strong> (index 5 to 21). The final tree must show <code class="mono">CustomEffectParameters (22)</code>:</p>
     <table>
       <thead>
         <tr><th>Index</th><th>Target stat</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
@@ -1215,15 +1232,16 @@
         <tr class="highlight"><td class="mono">18</td><td><strong>Magic damage +50 %</strong></td><td class="mono">GE_MagicDamageMultiplier_C</td><td class="mono"><span class="pill new">-50</span></td><td class="mono"><strong>0.227</strong></td></tr>
         <tr class="highlight"><td class="mono">19</td><td><strong>Magic resistance +50 %</strong></td><td class="mono">GE_MagicResistanceMultiplier_C</td><td class="mono"><span class="pill new">-52</span></td><td class="mono"><strong>0.227</strong></td></tr>
         <tr class="highlight"><td class="mono">20</td><td><strong>Spell cooldown −50 %</strong></td><td class="mono">GE_SpellCooldownMultiplier_C</td><td class="mono"><span class="pill new">-54</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">21</td><td><strong>Focus charges on block +100 %</strong></td><td class="mono">GE_FocusChargesOnBlockRegenMultiplier_C</td><td class="mono"><span class="pill new">-56</span></td><td class="mono"><strong>0.455</strong></td></tr>
       </tbody>
     </table>
-    <p style="font-size:.85rem;color:var(--muted)">Same effects and same values as the main guide's build (index 4 to 19 there, 5 to 20 here): only the entry indexes and the Variants change, because they depend on the 5aB's own content.</p>
+    <p style="font-size:.85rem;color:var(--muted)">Same effects and same values as the main guide's build (index 4 to 19 there, 5 to 20 here): only the entry indexes and the Variants change, because they depend on the 5aB's own content. Entry 21 (block focus regen) is specific to this build: it does not exist in the main guide.</p>
     </div>
   </section>
 
   <!-- ============ SECTION 3 (EN) ============ -->
   <section class="section" id="m3-en">
-    <h2><span class="num">3</span> The imports: the corrected table to type (32 rows)</h2>
+    <h2><span class="num">3</span> The imports: the corrected table to type (34 rows)</h2>
     <div class="card">
     <p>Same pattern as the main guide: <strong>2 rows per effect</strong> (the parent Package, then the <code class="inline">..._C</code> class), typed on the <code class="mono">*</code> row at the bottom of the Import Data. This table is the <strong>corrected table for the 5aB</strong>, to follow as-is:</p>
     <table>
@@ -1263,11 +1281,13 @@
         <tr><td class="mono">-52</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-51</td><td class="mono">GE_MagicResistanceMultiplier_C</td></tr>
         <tr><td class="mono">-53</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_SpellCooldownMultiplier</td></tr>
         <tr><td class="mono">-54</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-53</td><td class="mono">GE_SpellCooldownMultiplier_C</td></tr>
+        <tr><td class="mono">-55</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_FocusChargesOnBlockRegenMultiplier</td></tr>
+        <tr><td class="mono">-56</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-55</td><td class="mono">GE_FocusChargesOnBlockRegenMultiplier_C</td></tr>
       </tbody>
     </table>
     <div class="callout warn">
       <p class="callout-title">⚠ If you already typed these rows with the main guide's table</p>
-      <p>The main guide's numbers belong to the legendary sword: on the 5aB, your rows sit at the right places (-23 to -54), but the <strong>OuterIndex of the 16 class rows</strong> must be corrected by <strong>+3</strong> to match the table above (each class must point to ITS package's row). Example: the <code class="mono">GE_ParryStaminaRestoreMultiplier_C</code> class (row -44) must have OuterIndex <code class="mono">-43</code>, not <code class="mono">-40</code>. The Package rows (OuterIndex <code class="mono">0</code>) are correct, do not touch them.</p>
+      <p>The main guide's numbers belong to the legendary sword: on the 5aB, your rows sit at the right places (-23 to -54), but the <strong>OuterIndex of the 16 already-typed class rows</strong> must be corrected by <strong>+3</strong> to match the table above (each class must point to ITS package's row). Example: the <code class="mono">GE_ParryStaminaRestoreMultiplier_C</code> class (row -44) must have OuterIndex <code class="mono">-43</code>, not <code class="mono">-40</code>. The Package rows (OuterIndex <code class="mono">0</code>) are correct, do not touch them. The two new rows (-55 Package and -56 class, block focus regen) are typed directly with the table's values: their OuterIndex (-55) is already correct.</p>
     </div>
     </div>
   </section>
@@ -1286,9 +1306,9 @@
       <ol>
         <li>Open <code class="inline">ITM_Weapon_SwordDawnwalker5aB.uasset</code> in UAssetGUI (engine 5.5, Dawnwalker mapping).</li>
         <li>Click <strong>Import Data</strong> in the left-hand tree.</li>
-        <li>On the <code class="mono">*</code> row at the bottom, type one by one the 32 rows of the <a href="#m3-en">section 3 table</a>: each row automatically takes the next number (-23 to -54).</li>
+        <li>On the <code class="mono">*</code> row at the bottom, type one by one the 34 rows of the <a href="#m3-en">section 3 table</a>: each row automatically takes the next number (-23 to -56).</li>
       </ol>
-      <p><strong>Check</strong>: close the file (without saving if asked) then reopen it. The 32 new rows must be there, numbered -23 to -54, with the OuterIndex exactly as in the table.</p>
+      <p><strong>Check</strong>: close the file (without saving if asked) then reopen it. The 34 new rows must be there, numbered -23 to -56, with the OuterIndex exactly as in the table.</p>
     </div>
 
     <div class="step">
@@ -1306,7 +1326,7 @@
       <div class="fieldrow"><span class="k">Type</span><span class="v">StructProperty</span></div>
       <div class="fieldrow"><span class="k">Variant</span><span class="v">CustomEffectParameter</span></div>
       <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter.</p>
-      <p>Repeat the same operation to create indexes 6 to 20: on each new <code class="mono">*</code> row, type the index number as Name, then:</p>
+      <p>Repeat the same operation to create indexes 6 to 21: on each new <code class="mono">*</code> row, type the index number as Name, then:</p>
       <table>
         <thead>
           <tr><th>Created index</th><th>Name</th><th>Type</th><th>Variant</th></tr>
@@ -1327,17 +1347,18 @@
         <tr><td class="mono">18</td><td class="mono">18</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
         <tr><td class="mono">19</td><td class="mono">19</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
         <tr><td class="mono">20</td><td class="mono">20</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        <tr><td class="mono">21</td><td class="mono">21</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
         </tbody>
       </table>
       <div class="callout info">
         <p class="callout-title">✔ Expected result</p>
-        <p>The left-hand tree must finally show <code>CustomEffectParameters (21)</code>: the 16 created structures (index 5 to 20) are empty, each marked <code>(0)</code>.</p>
+        <p>The left-hand tree must finally show <code>CustomEffectParameters (22)</code>: the 17 created structures (index 5 to 21) are empty, each marked <code>(0)</code>.</p>
       </div>
     </div>
 
     <div class="step">
       <h3><span class="stepnum">5</span> Filling the child fields</h3>
-      <p>Two phases: first <strong>boost the Value of the 5 native entries</strong> (their Effect is already filled), then fill the 16 new entries.</p>
+      <p>Two phases: first <strong>boost the Value of the 5 native entries</strong> (their Effect is already filled), then fill the 17 new entries.</p>
       <h3 style="font-size:1rem">Phase 1 · Boost the 5 native entries (index 0 to 4)</h3>
       <p>For each index, select the <code class="mono">N (2)</code> node in the tree, click the <code class="mono">Value</code> property and replace its value:</p>
       <table>
@@ -1353,7 +1374,7 @@
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter after each replacement.</p>
-      <h3 style="font-size:1rem">Phase 2 · The 16 new entries (index 5 to 20)</h3>
+      <h3 style="font-size:1rem">Phase 2 · The 17 new entries (index 5 to 21)</h3>
       <p>For <strong>each</strong> created index, select the <code class="mono">N (0)</code> node then fill the two child properties (Effect then Value):</p>
       <h3 style="font-size:1rem">A. Fill in index 5 (Untouched)</h3>
       <p>Select <code class="mono">5 (0)</code> in the left-hand tree, then fill in both properties:</p>
@@ -1563,14 +1584,27 @@
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">20 (2)</code>.</p>
 
+      <h3 style="font-size:1rem">Q. Fill in index 21 (Block focus regen)</h3>
+      <p>Select <code class="mono">21 (0)</code> in the left-hand tree, then fill in both properties:</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-56"><strong>-56</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the Block focus regen class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_FocusChargesOnBlockRegenMultiplier_C)</td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.455</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">21 (2)</code>.</p>
+
     </div>
 
     <div class="step">
       <h3><span class="stepnum">6</span> Saving and integrity check</h3>
       <p>Save (<code class="inline">Ctrl+S</code>), close then reopen the file. Verify:</p>
       <ul class="checklist">
-        <li><code class="inline">CustomEffectParameters (21)</code> is preserved.</li>
-        <li>Every node from 5 to 20 shows <code class="mono">(2)</code> children.</li>
+        <li><code class="inline">CustomEffectParameters (22)</code> is preserved.</li>
+        <li>Every node from 5 to 21 shows <code class="mono">(2)</code> children.</li>
         <li>The class names (e.g. <code class="mono">GE_DamageAgainstUntouchedMultiplier_C</code>, <code class="mono">GE_ItemLifestealMultiplier_C</code>, <code class="mono">GE_MagicCostMultiplier_C</code>) display clearly next to their <code class="inline">ObjectProperty</code>.</li>
       </ul>
       <div class="callout tip">
@@ -1617,13 +1651,14 @@
       <li>No crash when loading the menu / the save.</li>
       <li>Open the inventory and equip the 5aB <em>(if a binary reference was wrong, the game would crash when equipping)</em>.</li>
       <li>Check damage: hit a human (+90 % applies) then an animal (+90 % applies).</li>
+      <li>Block an attack: focus charges increase (block focus regen +100 %).</li>
       <li>Check where the 5aB can be equipped: it is the mythic version, its exact availability (NG+ or not) still has to be confirmed in game.</li>
     </ul>
     </div>
   </section>
 
   <footer>
-    <p>Dedicated page · Mythic 5aB version · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.35</p>
+    <p>Dedicated page · Mythic 5aB version · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.36</p>
   </footer>
 </div>
 
@@ -1751,7 +1786,7 @@
     pres[pi].addEventListener('click', function(){
       var el = this;
       if (navigator.clipboard && navigator.clipboard.writeText){
-        /* v2.35 — data-copy : si une cellule affiche une valeur + une note
+        /* v2.36 — data-copy : si une cellule affiche une valeur + une note
            complémentaire entre parenthèses, data-copy contient la valeur SEULE :
            le clic copie data-copy, jamais la note. */
         navigator.clipboard.writeText(el.getAttribute('data-copy') || el.innerText).then(function(){

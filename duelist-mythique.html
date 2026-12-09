@@ -1,0 +1,1510 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>La Perfect Duelist · mythique 5aB · Guide Modding Arme UE 5.5 · The Blood of Dawnwalker</title>
+<style>
+  :root{
+    --radius:16px; --radius-sm:12px;
+  }
+  /* ---------- Thème JOUR · sépia vivant (dérive de teinte au scroll) ---------- */
+  body.day{
+    --surface-alpha:.62;
+    --surface:rgba(255,255,255,var(--surface-alpha)); --ink:#2f2822; --muted:#7c6f5f;
+    --accent:#b3453e; --accent-soft:rgba(179,69,62,.1); --accent-ink:#8f3a34;
+    --border:#e6dbc8; --border-strong:#d8c9b0;
+    --panel-border:rgba(176,148,116,.3); --neutral-bg:rgba(255,255,255,.55);
+    --th-bg:#3a322c; --th-ink:#faf6ef; --stepnum-bg:#b3453e;
+    --row-even:rgba(166,138,105,.08); --row-hover:rgba(166,138,105,.15);
+    --quick-grad:linear-gradient(180deg, rgba(255,255,255,calc(var(--surface-alpha) + .05)), rgba(255,255,255,calc(var(--surface-alpha) - .06)));
+    --fieldrow-bg:var(--row-even); --inline-bg:rgba(90,70,40,.08);
+    --svg-ink:#1c1917; --svg-sub:#a8a29e; --svg-box:#f5f5f4; --svg-boxline:#d6d3d1; --svg-sep:#e7e5e4; --svg-accbox:#fdf1f1; --svg-accline:#e7b6b9;
+    --text-glow:rgba(179,69,62,.28); --halo:0 0 26px rgba(179,69,62,.14);
+    --progress-grad:linear-gradient(90deg,#fbbf24,#d97706,#b3453e); --progress-glow:0 0 10px rgba(217,119,6,.55);
+    --shadow-sm:0 1px 2px rgba(28,25,23,.05), 0 4px 14px rgba(28,25,23,.06);
+    --shadow-md:0 2px 6px rgba(28,25,23,.06), 0 16px 40px rgba(28,25,23,.12);
+    --code-bg:#1c1917; --code-ink:#f5f5f4; --code-accent:#fca5a5;
+    --info-bg:#eff6ff; --info-ink:#1e40af; --info-border:#3b82f6;
+    --warn-bg:#fff7ed; --warn-ink:#9a3412; --warn-border:#f97316;
+    --tip-bg:#f0fdf4; --tip-ink:#166534; --tip-border:#22c55e;
+    --topbar-bg:rgba(247,240,230,.72); --topbar-border:rgba(221,210,196,.6);
+    --grad-accent:linear-gradient(135deg, #b3453e, #9d6b3f);
+    --hero-bar:linear-gradient(90deg, #b3453e, #9d6b3f);
+    --dot-glow:0 0 10px rgba(179,69,62,.5);
+    color:var(--ink);
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(245,158,11,.13), transparent 60%),
+      radial-gradient(700px 420px at 10% 20%, rgba(179,34,44,.07), transparent 62%),
+      linear-gradient(180deg, #f7f0e6 0%, #f3e9db 100%);
+    background-attachment:fixed;
+  }
+  /* ---------- Thème NUIT · glassmorphism sombre constant ---------- */
+  body.night{
+    --bg:#241a33; --surface:rgba(255,255,255,.16); --ink:#faf3ee; --muted:#c9b8d4;
+    --accent:#f06192; --accent-soft:rgba(240,97,146,.18); --accent-ink:#f8a5c0;
+    --border:rgba(235,225,255,.18); --border-strong:rgba(235,225,255,.3);
+    --panel-border:rgba(255,255,255,.28); --neutral-bg:rgba(255,255,255,.08);
+    --th-bg:rgba(18,13,28,.55); --th-ink:#f5e8e0; --stepnum-bg:var(--accent);
+    --row-even:rgba(255,255,255,.05); --row-hover:rgba(255,255,255,.1);
+    --quick-grad:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.08));
+    --fieldrow-bg:var(--row-even); --inline-bg:rgba(255,255,255,.12);
+    --svg-ink:#f5e8e0; --svg-sub:#b8a6c9; --svg-box:rgba(255,255,255,.08); --svg-boxline:rgba(255,255,255,.22); --svg-sep:rgba(255,255,255,.16); --svg-accbox:rgba(240,97,146,.14); --svg-accline:rgba(240,97,146,.45);
+    --text-glow:rgba(244,114,182,.42); --halo:0 0 30px rgba(240,97,146,.24);
+    --progress-grad:linear-gradient(90deg,#f06192,#fbbf24,#4ade80,#38bdf8,#a78bfa); --progress-glow:0 0 12px rgba(240,97,146,.6);
+    --shadow-sm:0 1px 2px rgba(10,3,5,.2), 0 4px 14px rgba(10,3,5,.25);
+    --shadow-md:0 2px 6px rgba(10,3,5,.25), 0 16px 40px rgba(10,3,5,.4);
+    --code-bg:rgba(17,12,26,.9); --code-ink:#eadfd9; --code-accent:#fca5a5;
+    --info-bg:rgba(59,130,246,.16); --info-ink:#93c5fd; --info-border:#3b82f6;
+    --warn-bg:rgba(249,115,22,.16); --warn-ink:#fdba74; --warn-border:#f97316;
+    --tip-bg:rgba(34,197,94,.16); --tip-ink:#86efac; --tip-border:#22c55e;
+    --topbar-bg:rgba(28,20,38,.74); --topbar-border:rgba(235,225,255,.16);
+    --grad-accent:linear-gradient(135deg, #f06192, #9d00ff);
+    --hero-bar:linear-gradient(90deg, #f06192, #9d00ff);
+    --dot-glow:0 0 10px rgba(244,114,182,.9);
+    color:var(--ink);
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(157,0,255,.28), transparent 62%),
+      radial-gradient(760px 480px at 88% 12%, rgba(255,45,117,.2), transparent 62%),
+      radial-gradient(680px 460px at 50% 108%, rgba(0,194,255,.14), transparent 65%),
+      linear-gradient(180deg, #2b2140 0%, #241a33 55%, #1e1629 100%);
+    background-attachment:fixed;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:72px}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    line-height:1.65; font-size:16px;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  code, pre, .mono{font-family:"Cascadia Code", "SF Mono", Consolas, "Courier New", monospace}
+
+  /* ---------- Topbar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:60;
+    background:var(--topbar-bg); backdrop-filter:blur(16px) saturate(1.5);
+    -webkit-backdrop-filter:blur(16px) saturate(1.5);
+    border-bottom:1px solid var(--topbar-border);
+    box-shadow:var(--shadow-sm);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:.55rem 1.4rem; gap:1rem; flex-wrap:wrap;
+    /* Correctif artefact : promotion du topbar sur sa propre couche GPU —
+       évite le trait clair qui clignote au bord pendant le défilement
+       (recalcul du backdrop-filter à chaque frame). */
+    transform:translateZ(0);
+  }
+  .brand{display:flex; align-items:center; gap:.6rem; font-weight:700; font-size:.95rem}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:var(--dot-glow);display:inline-block}
+  .brand small{color:var(--muted); font-weight:500}
+  .actions{display:flex; align-items:center; gap:.5rem; flex-wrap:wrap}
+  .btn{
+    border:1px solid var(--border-strong); background:var(--surface); color:var(--ink);
+    padding:.35rem .8rem; border-radius:999px; font-size:.85rem; font-weight:600;
+    cursor:pointer; transition:all .18s ease; font-family:inherit;
+    box-shadow:var(--shadow-sm);
+  }
+  .btn:hover{border-color:var(--accent); color:var(--accent); transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .lang-switch{display:flex; border:1px solid var(--border-strong); border-radius:999px; overflow:hidden}
+  .lang-switch button{
+    border:none; background:transparent; padding:.35rem .85rem; font-size:.85rem;
+    font-weight:700; cursor:pointer; color:var(--muted); font-family:inherit;
+    display:inline-flex; align-items:center; gap:.45rem;
+  }
+  .flag{width:18px; height:12px; border-radius:2px; flex:0 0 auto; display:inline-block; box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+  .lang-switch button.active{background:var(--grad-accent); color:#fff}
+  .btn-primary{background:var(--grad-accent); border-color:transparent; color:#fff}
+  .btn-primary:hover{filter:brightness(1.12); color:#fff; box-shadow:0 4px 16px rgba(0,0,0,.22)}
+
+  /* ---------- Layout ---------- */
+  main{max-width:920px; margin:0 auto; padding:0 1.4rem 0; position:relative; z-index:1}
+  .content{padding-top:2.2rem}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:var(--surface); border:1px solid var(--panel-border); border-radius:20px;
+    padding:2.4rem 2.2rem; margin-bottom:2.2rem; position:relative; overflow:hidden;
+    box-shadow:var(--shadow-md);
+  }
+  .hero::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:5px;
+    background:var(--hero-bar);
+  }
+  .hero .kicker{color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-size:.75rem; margin:0 0 .5rem}
+  .hero h1{margin:0 0 .6rem; font-size:clamp(1.55rem, 4.5vw, 2.1rem); line-height:1.15; letter-spacing:-.025em; text-wrap:balance}
+  .hero p.lead{margin:0 0 1.2rem; color:var(--muted); font-size:1.05rem; max-width:60ch}
+  .badges{display:flex; flex-wrap:wrap; gap:.5rem}
+  .badge{
+    background:var(--accent-soft); color:var(--accent-ink); border:1px solid var(--panel-border);
+    padding:.25rem .7rem; border-radius:999px; font-size:.78rem; font-weight:600;
+  }
+  .badge.neutral{background:var(--neutral-bg); color:var(--muted); border-color:var(--border)}
+
+  /* ---------- TOC ---------- */
+  .toc{
+    background:var(--surface); border:1px solid var(--panel-border); border-radius:var(--radius);
+    padding:1.2rem 1.5rem; margin-bottom:2.4rem; box-shadow:var(--shadow-sm);
+  }
+  .toc h2{margin:0 0 .6rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted)}
+  .toc ol{margin:0; padding-left:1.3rem; columns:2; column-gap:2rem}
+  .toc li{margin:.25rem 0; break-inside:avoid}
+  .toc a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--border-strong)}
+  .toc a:hover{color:var(--accent); border-color:var(--accent)}
+
+  /* ---------- Sections ---------- */
+  .section{margin:3rem 0}
+  .section > h2{
+    display:flex; align-items:center; gap:.8rem;
+    font-size:1.45rem; letter-spacing:-.01em; margin:0 0 1.2rem;
+    padding-bottom:.65rem; border-bottom:none; position:relative;
+  }
+  /* Design riche : filet dégradé sous chaque titre de section
+     (bronze→terre cuite en jour, rose→violet en nuit). */
+  .section > h2::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:2px;
+    border-radius:999px; background:var(--hero-bar); opacity:.5;
+  }
+  .section > h2 .num{
+    background:var(--grad-accent); color:#fff; font-size:.85rem; font-weight:800;
+    width:1.9rem; height:1.9rem; border-radius:8px; display:inline-flex;
+    align-items:center; justify-content:center; flex:0 0 auto;
+  }
+  h3{font-size:1.08rem; margin:1.8rem 0 .7rem}
+  h3 .tag{color:var(--accent); font-weight:800; margin-right:.4rem}
+  p{margin:.7rem 0}
+  ul,ol{padding-left:1.4rem}
+  li{margin:.35rem 0}
+  a{color:var(--accent)}
+
+  /* ---------- Cards & callouts ---------- */
+  .card{
+    background:var(--surface); border:1px solid var(--panel-border); border-radius:var(--radius);
+    padding:1.3rem 1.5rem; margin:1.2rem 0; box-shadow:var(--shadow-sm);
+  }
+  .callout{
+    border-radius:var(--radius-sm); padding:1rem 1.2rem; margin:1.2rem 0;
+    border-left:4px solid; font-size:.95rem; box-shadow:var(--shadow-sm);
+  }
+  .callout .callout-title{font-weight:700; margin:0 0 .3rem; display:flex; gap:.45rem; align-items:center}
+  .callout.info{background:var(--info-bg); border-color:var(--info-border); color:var(--info-ink)}
+  .callout.warn{background:var(--warn-bg); border-color:var(--warn-border); color:var(--warn-ink)}
+  .callout.tip{background:var(--tip-bg); border-color:var(--tip-border); color:var(--tip-ink)}
+  .callout p{margin:.2rem 0}
+  .callout code{background:rgba(0,0,0,.06); padding:.05rem .35rem; border-radius:4px}
+
+  /* ---------- Quick summary ---------- */
+  .quick{background:var(--quick-grad); border:1px solid var(--panel-border); border-radius:var(--radius); padding:1.4rem 1.6rem; margin:0 0 1rem; box-shadow:var(--shadow-sm)}
+  .quick h3{margin:.2rem 0 .8rem; color:var(--accent-ink)}
+  .quick ol{margin:0}
+  .quick b{color:var(--accent-ink)}
+
+  /* ---------- Formula ---------- */
+  .formula{
+    /* Design riche : bordure dégradée (fond sombre plein + liseré gradient) */
+    background:linear-gradient(var(--code-bg), var(--code-bg)) padding-box, var(--grad-accent) border-box;
+    border:1px solid transparent; color:var(--code-ink); border-radius:var(--radius-sm); overflow-x:auto;
+    padding:1rem 1.4rem; text-align:center; font-family:Consolas, monospace;
+    font-size:1.05rem; margin:1.2rem 0; letter-spacing:.02em; box-shadow:var(--shadow-sm);
+  }
+  .formula .res{color:#fcd34d}
+
+  /* ---------- Tables ---------- */
+  table{width:100%; border-collapse:collapse; margin:1.2rem 0; font-size:.9rem; background:var(--surface); border-radius:var(--radius-sm); overflow:hidden; border:1px solid var(--panel-border); box-shadow:var(--shadow-sm)}
+  /* Mots très longs (noms de classes UE, chemins) dans les titres, listes
+     et paragraphes : coupés à la ligne plutôt que de déborder de la carte. */
+  @media screen{
+    h1, h2, h3{overflow-wrap:break-word}
+    li, p, dd{overflow-wrap:break-word}
+  }
+  /* Safari iOS « gonfle » parfois le texte des blocs plus larges que
+     l'écran (tableaux défilables) : on désactive cette inflation pour
+     que la taille du texte reste celle définie ci-dessus. */
+  html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+  th{
+    background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02) 55%, rgba(0,0,0,.10)), var(--th-bg); color:var(--th-ink); text-align:left; padding:.65rem .8rem;
+    font-size:.75rem; text-transform:uppercase; letter-spacing:.06em;
+  }
+  td{padding:.6rem .8rem; border-top:1px solid var(--border); vertical-align:top; overflow-wrap:break-word}
+  tbody tr{transition:background .15s ease}
+  tbody tr:nth-child(even){background:var(--row-even)}
+  tbody tr:hover{background:var(--row-hover)}
+  td.mono, th.mono{font-family:Consolas, monospace; font-size:.83rem}
+  /* ⚠️ Les deux blocs @media ci-dessous doivent rester APRÈS les règles
+     de base td / th / td.mono ci-dessus : à spécificité égale, c'est la
+     dernière règle de la feuille qui gagne — placés avant, ils étaient
+     silencieusement écrasés (bug v2.16 → v2.19). */
+  /* Mobile : tableaux défilables au doigt (gauche ↔ droite), comme un
+     tableau BB-code. display:block transforme la table en conteneur de
+     défilement ; les mots entiers (chemins, noms de classes) gardent
+     leur largeur naturelle au lieu d'être compressés caractère par
+     caractère. Réservé aux petits écrans : sur PC, display:block
+     détachait le tableau de la largeur de sa carte et le faisait
+     déborder à droite. Tableaux un peu plus compacts au passage (texte
+     et marges réduits) pour limiter la largeur à faire défiler. */
+  @media screen and (max-width:720px){
+    table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch}
+    table{font-size:.8rem}
+    td{padding:.5rem .6rem}
+    th{padding:.5rem .6rem}
+    td.mono, th.mono{font-size:.74rem}
+  }
+  /* PC et impression : dans les cellules, les jetons très longs (chemins
+     /Game/…, noms de classes) se replient à la ligne pour que le tableau
+     reste dans sa carte — un tableau ne descend jamais sous sa largeur
+     minimale, et « anywhere » est ce qui la réduit. Sur mobile on garde
+     le défilement au doigt avec des colonnes intactes. */
+  @media screen and (min-width:721px), print{
+    td{overflow-wrap:anywhere}
+  }
+  .pill{
+    display:inline-block; padding:.1rem .55rem; border-radius:999px;
+    font-size:.78rem; font-weight:700; font-family:Consolas, monospace;
+  }
+  .pill.new{background:var(--grad-accent); color:#fff}
+  .pill.old{background:var(--neutral-bg); color:var(--muted); border:1px solid var(--border)}
+  tr.highlight td{background:var(--accent-soft)}
+  tr.highlight td:first-child{border-left:3px solid var(--accent)}
+
+  /* ---------- Code ---------- */
+  pre{
+    background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,0) 16%), var(--code-bg); color:var(--code-ink); border-radius:var(--radius-sm);
+    padding:1rem 1.2rem; overflow-x:auto; font-size:.85rem; line-height:1.6; margin:1.1rem 0; box-shadow:var(--shadow-sm);
+  }
+  pre .c{color:#a8a29e}
+  pre .a{color:var(--code-accent)}
+  code.inline{background:var(--inline-bg); border:1px solid var(--border); padding:.08rem .4rem; border-radius:5px; font-size:.85em}
+  pre code .cmd{color:#93c5fd}
+
+  /* ---------- Steps ---------- */
+  .step{
+    background:var(--surface); border:1px solid var(--panel-border); border-radius:var(--radius);
+    padding:1.3rem 1.5rem; margin:1.4rem 0; position:relative; box-shadow:var(--shadow-sm);
+  }
+  .step h3{margin:.1rem 0 .2rem; display:flex; align-items:center; gap:.7rem; font-size:1.05rem}
+  .step .stepnum{
+    background:var(--stepnum-bg); color:#fff; width:1.7rem; height:1.7rem; border-radius:50%;
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:.8rem; font-weight:800; flex:0 0 auto;
+  }
+  .fieldrow{display:flex; gap:.5rem; flex-wrap:wrap; margin:.5rem 0; padding:.4rem .6rem; background:linear-gradient(135deg, var(--fieldrow-bg), transparent 80%); border:1px solid var(--panel-border); border-radius:8px; transition:background .15s ease, border-color .15s ease}
+  .fieldrow:hover{background:var(--row-hover); border-color:var(--border-strong)}
+  .fieldrow .k{font-family:Consolas, monospace; font-size:.82rem; color:var(--muted); min-width:5.5rem}
+  .fieldrow .v{font-family:Consolas, monospace; font-size:.85rem; font-weight:600}
+  .fieldrow .v.acc{color:var(--accent-ink)}
+
+  /* ---------- Figures ---------- */
+  figure{margin:1.6rem 0}
+  figure svg{width:100%; height:auto; display:block; background:var(--surface); border:1px solid var(--panel-border); border-radius:var(--radius-sm); box-shadow:var(--shadow-sm)}
+  /* En nuit, les schémas deviennent des cartes sombres comme les blocs de code :
+     les « exemples » (formules, commandes, diagrammes) partagent le même noir-violet. */
+  body.night figure svg{background:rgba(17,12,26,.9)}
+  /* Schémas SVG adaptatifs : le CSS écrase les attributs fill/stroke codés en dur —
+     chaque couleur d'origine est redirigée vers une variable de thème.
+     Jour = valeurs d'origine ; nuit = encre claire, boîtes translucides, accents roses. */
+  figure svg text[fill="#1c1917"]{fill:var(--svg-ink)}
+  figure svg [fill="#78716c"]{fill:var(--muted)}
+  figure svg [fill="#a8a29e"]{fill:var(--svg-sub)}
+  figure svg [fill="#f5f5f4"]{fill:var(--svg-box)}
+  figure svg [fill="#fdf1f1"]{fill:var(--svg-accbox)}
+  figure svg [fill="#8f1a22"]{fill:var(--accent-ink)}
+  figure svg [stroke="#78716c"]{stroke:var(--muted)}
+  figure svg [stroke="#d6d3d1"]{stroke:var(--svg-boxline)}
+  figure svg [stroke="#e7e5e4"]{stroke:var(--svg-sep)}
+  figure svg [stroke="#e7b6b9"]{stroke:var(--svg-accline)}
+  figure svg [stroke="#b3222c"]{stroke:var(--accent)}
+  figure svg marker path[fill="#b3222c"]{fill:var(--accent)}
+  figcaption{font-size:.82rem; color:var(--muted); text-align:center; margin-top:.5rem}
+
+  /* Schémas agrandissables : un clic ouvre le schéma en plein écran
+     (lightbox ci-dessous). Le badge 🔍 signale que c'est cliquable. */
+  figure.zoomable{cursor:zoom-in; position:relative}
+  figure.zoomable::after{
+    content:"🔍"; position:absolute; top:.55rem; right:.65rem; z-index:2;
+    width:1.9rem; height:1.9rem; display:flex; align-items:center; justify-content:center;
+    font-size:.9rem; background:var(--surface); border:1px solid var(--border);
+    border-radius:8px; box-shadow:var(--shadow-sm); pointer-events:none; opacity:.9;
+  }
+
+  /* ---------- Lightbox (zoom plein écran des schémas) ----------
+     Le SVG déplacé ici garde ses variables de thème (il reste dans un
+     élément figure). Sur mobile il est affiché ~2,4× plus large que
+     l'écran et se parcourt au doigt ; sur PC il est limité à 1400 px. */
+  #lightbox{
+    position:fixed; inset:0; z-index:1000; display:none;
+    background:rgba(10,8,14,.88); cursor:zoom-out;
+  }
+  #lightbox.open{display:flex; align-items:center; justify-content:center}
+  #lightbox .lb-scroll{
+    overflow:auto; max-width:100%; max-height:100vh;
+    padding:1.6rem 1.2rem; -webkit-overflow-scrolling:touch;
+  }
+  #lightbox .lb-close{
+    position:fixed; top:1rem; right:1rem; z-index:1001;
+    width:2.4rem; height:2.4rem; border:1px solid rgba(255,255,255,.25);
+    border-radius:999px; background:rgba(255,255,255,.12); color:#f5f5f4;
+    font-size:1.1rem; line-height:1; cursor:pointer;
+  }
+  #lightbox figure{margin:0; width:min(1400px, 240vw)}
+  #lightbox figcaption{color:#d6d3d1}
+
+  /* ---------- Checklist ---------- */
+  ul.checklist{list-style:none; padding-left:0}
+  ul.checklist li{padding-left:1.8rem; position:relative}
+  ul.checklist li::before{
+    content:"✓"; position:absolute; left:0; top:0;
+    color:var(--tip-ink); font-weight:800;
+  }
+
+  /* ---------- Footer ---------- */
+  footer.site{
+    border-top:1px solid var(--border); margin-top:3rem; padding-top:1.4rem;
+    color:var(--muted); font-size:.82rem; text-align:center;
+  }
+
+  /* ---------- Language visibility ---------- */
+  body.lang-en .content.fr{display:none}
+  body.lang-fr .content.en{display:none}
+
+  /* ---------- Verre dépoli global + sépia vivant (thème jour) ---------- */
+  @media screen{
+    .hero, .toc, .quick, .card, .step, .callout, .formula, pre, figure svg, table{
+      backdrop-filter:blur(12px) saturate(1.35);
+      -webkit-backdrop-filter:blur(12px) saturate(1.35);
+    }
+
+    /* Exemples vivants : schémas, tableaux et blocs de commande réagissent au survol
+       (soulèvement léger + halo lumineux + bordure accent) */
+    figure svg, table, pre{transition:box-shadow .25s ease, border-color .25s ease, transform .25s ease}
+    figure svg:hover, table:hover, pre:hover{
+      border-color:var(--accent); box-shadow:var(--shadow-md), var(--halo); transform:translateY(-2px);
+    }
+
+    /* Glow de lisibilité : le texte s'illumine doucement sous le curseur
+       (jour : lueur braise ; nuit : lueur rose) */
+    p, li, td, th, figcaption, .formula, .fieldrow .k, .fieldrow .v{transition:text-shadow .18s ease}
+    p:hover, li:hover, td:hover, th:hover, figcaption:hover, .formula:hover,
+    .fieldrow:hover .k, .fieldrow:hover .v{text-shadow:0 0 12px var(--text-glow)}
+
+    /* Mode projecteur (allégé) : seule la carte survolée réagit — liseré renforcé
+       + halo lumineux. Plus d'atténuation des autres cartes : elle s'appliquait
+       à une vingtaine de surfaces en verre simultanément et forçait le recalcul
+       du flou à chaque frame (trait parasite en haut de page pendant le scroll).
+       Le halo positif s'applique à TOUS les panneaux, y compris hero/sommaire/résumé. */
+    .hero, .toc, .quick, .content .card, .content .step{transition:border-color .25s ease, box-shadow .25s ease}
+    .hero:hover, .toc:hover, .quick:hover, .content .card:hover, .content .step:hover{
+      border-color:var(--border-strong); box-shadow:var(--shadow-md), var(--halo);
+    }
+
+    /* Barre de progression : suit la lecture via scroll-timeline (repli : masquée) */
+    @supports (animation-timeline: scroll()){
+      #progress{animation:progressGrow linear both; animation-timeline:scroll(root)}
+    }
+    @keyframes progressGrow{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+
+    /* Copier en un clic : les blocs de commande se copient au clic */
+    pre{position:relative; cursor:copy}
+    pre::after{
+      content:""; position:absolute; top:.45rem; right:.6rem; font-size:.72rem;
+      font-weight:700; color:#86efac; opacity:0; transition:opacity .2s ease;
+      text-shadow:0 0 8px rgba(134,239,172,.5);
+    }
+    body.lang-fr pre.copied::after{content:"✓ Copié"}
+    body.lang-en pre.copied::after{content:"✓ Copied"}
+    pre.copied::after{opacity:1}
+
+    /* Cellules copiables : les valeurs des tableaux (imports, récap, pointeurs)
+       se copient une par une — pratique pour les saisir au fur et à mesure
+       dans UAssetGUI. Feedback : fond accent + coche ✓ éphémère. */
+    td.mono{position:relative; cursor:copy}
+    td.mono.copied{background:var(--accent-soft)}
+    td.mono.copied::after{
+      content:"✓"; position:absolute; top:.1rem; right:.25rem;
+      font-size:.68rem; font-weight:800; color:var(--tip-ink);
+    }
+
+    /* Valeurs des fiches copiables : Name/Type/Variant/Value se copient
+       une par une — workflow UAssetGUI champ par champ. */
+    .fieldrow .v{cursor:copy}
+    .fieldrow .v.copied{background:var(--accent-soft); border-radius:6px}
+    .fieldrow .v.copied::after{content:" ✓"; color:var(--tip-ink); font-weight:800}
+
+    /* v2.27 — Repère persistant de copie : après le badge « ✓ Copié »
+       éphémère, l'élément copié garde une marque discrète (barre latérale
+       accent + fond teinté) : on voit d'un coup d'œil ce qui est déjà
+       copié et où l'on en est dans les tableaux de saisie. */
+    pre.copy-done{box-shadow:var(--shadow-sm), inset 4px 0 0 var(--accent)}
+    td.mono.copy-done{background:var(--accent-soft); box-shadow:inset 3px 0 0 0 var(--accent)}
+    .fieldrow .v.copy-done{background:var(--accent-soft); border-radius:6px; box-shadow:inset 2px 0 0 0 var(--accent)}
+
+    /* v2.28 — Marques PAR LIGNE : les copy-done vivent sur la ligne en cours
+       (tr d'un tableau, bloc d'effet d'une fiche, bloc pre) ; changer de
+       ligne efface les marques précédentes. Bouton flottant « ↩ Annuler » :
+       défait la dernière action (pose, retrait, ou effacement de la ligne
+       précédente) ; n'apparaît que s'il y a quelque chose à annuler ;
+       masqué à l'impression (déjà couvert par .btn). */
+    #btn-undo{position:fixed; right:1.3rem; bottom:1.3rem; z-index:60; box-shadow:var(--shadow-sm)}
+    #btn-undo[hidden]{display:none}
+
+    /* v2.27 — Cartes et étapes repliables : chaque bloc .card / .step porte
+       un bouton « Déplier / Replier » et démarre REPLIÉ (page courte).
+       Repliée, une carte ne montre que sa première ligne de résumé ; une
+       étape ne montre que son titre. L'état est mémorisé par le navigateur
+       et l'impression affiche toujours tout (voir beforeprint dans le JS). */
+    .card-toggle{
+      display:block; width:max-content; margin:0 0 .5rem auto;
+      border:1px solid var(--border-strong); background:var(--surface); color:var(--muted);
+      border-radius:999px; padding:.22rem .8rem; font-size:.72rem; font-weight:700;
+      cursor:pointer; font-family:inherit; line-height:1.35;
+    }
+    .card-toggle:hover{border-color:var(--accent); color:var(--accent-ink)}
+    .step .card-toggle{display:inline-block; margin:0 0 0 auto}
+    .card.collapsed > *:not(.card-toggle):not(:nth-child(2)){display:none}
+    .step.collapsed > *:not(h3){display:none}
+
+    /* Sommaire vivant : la section en cours de lecture s'illumine */
+    .toc a{transition:color .2s ease}
+    .toc a.active{color:var(--accent); font-weight:700; border-color:var(--accent)}
+
+    /* Lignes « nouveautés » : pulsation douce (l'index 4 et 5 — les modifs du guide) */
+    tbody tr.highlight{animation:rowGlow 3.5s ease-in-out infinite}
+    @keyframes rowGlow{
+      0%,100%{box-shadow:inset 3px 0 0 var(--accent)}
+      50%{box-shadow:inset 3px 0 0 var(--accent), inset 0 0 22px var(--accent-soft)}
+    }
+
+    /* Accessibilité : sans animation préférée, pas de pulsation ni de filament */
+    @media (prefers-reduced-motion:reduce){
+      tbody tr.highlight{animation:none}
+      #progress{display:none}
+    }
+
+    /* Sépia vivant : deux couches de teinte dont l'opacité est pilotée
+       par la position de scroll (CSS natif 2026, zéro JavaScript).
+       Fonction continue => aucune couture possible. Jour uniquement. */
+    .ambient{position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0}
+    body.day .a-rose{
+      background:
+        radial-gradient(820px 480px at 15% 30%, rgba(240,150,60,.2), transparent 62%),
+        radial-gradient(700px 440px at 85% 60%, rgba(214,110,120,.16), transparent 62%),
+        linear-gradient(180deg, #f6e8dc 0%, #f2ddcd 100%);
+      animation:phase2 linear both;
+      animation-timeline:scroll(root);
+    }
+    body.day .a-mauve{
+      background:
+        radial-gradient(820px 480px at 20% 55%, rgba(157,120,200,.16), transparent 62%),
+        radial-gradient(700px 440px at 80% 85%, rgba(196,140,180,.14), transparent 62%),
+        linear-gradient(180deg, #efe4e4 0%, #e9dcdc 100%);
+      animation:phase3 linear both;
+      animation-timeline:scroll(root);
+    }
+    @keyframes phase2{0%{opacity:0} 30%{opacity:0} 60%{opacity:1} 100%{opacity:1}}
+    @keyframes phase3{0%{opacity:0} 55%{opacity:0} 95%{opacity:1} 100%{opacity:1}}
+    /* Repli : sans animation-timeline, les couches resteraient visibles
+       en fin d'animation temporelle — on les retire, fond sépia statique. */
+    @supports not (animation-timeline: scroll()){
+      .ambient{display:none}
+    }
+
+    /* Cartes « vivantes » : elles blanchissent progressivement au fil de la
+       dérive sépia (sépia → rosé → mauve) pour conserver un contraste constant
+       avec le fond. @property permet d'animer la variable alpha du verre.
+       Repli : sans support, alpha reste à .62 (verre fixe). */
+    @property --surface-alpha{syntax:'<number>'; inherits:true; initial-value:.62}
+    @supports (animation-timeline: scroll()){
+      body.day{
+        animation:surfaceWhiten linear both;
+        animation-timeline:scroll(root);
+      }
+      @keyframes surfaceWhiten{0%{--surface-alpha:.62} 40%{--surface-alpha:.62} 100%{--surface-alpha:.95}}
+    }
+  }
+
+  /* ---------- Barre de progression (filament posé sur le bord du topbar) ----------
+     Vivante dans le topbar : position:absolute dans le header sticky, elle
+     reste posée sur le bord inférieur quelle que soit la hauteur du topbar. */
+  #progress{
+    position:absolute; bottom:0; left:0; right:0; height:3px;
+    background:var(--progress-grad); transform-origin:0 50%; transform:scaleX(0);
+    pointer-events:none; box-shadow:var(--progress-glow);
+    will-change:transform; /* couche GPU dédiée : le flou du topbar ne se recalcule pas à chaque frame */
+  }
+
+  /* ---------- Print ---------- */
+  @page{size:A4; margin:13mm}
+  @media print{
+    body, body.day, body.night{background:#fff !important; font-size:11.5px; color:#1c1917}
+    *{box-shadow:none !important; backdrop-filter:none !important}
+    .topbar{position:static; border-bottom:2px solid #1c1917}
+    .actions, .lang-switch, .btn{display:none !important}
+    .card-toggle{display:none !important}
+    .hero, .card, .step, .callout, figure svg{break-inside:avoid}
+    .section{break-inside:auto}
+    h2, h3{break-after:avoid}
+    pre, table{break-inside:avoid}
+    a{color:inherit; text-decoration:none}
+    .toc, #progress{display:none}
+    /* Impression depuis le thème nuit : les schémas reprennent un fond clair
+       (sinon fond sombre + textes sombres réinitialisés = illisible en PDF). */
+    body.night figure svg{background:#fff}
+    .hero::before{background:var(--accent)}
+    /* Palette claire forcée : le thème actif ne doit pas suivre à l'impression
+       (les variables de thème sont posées sur body.day/body.night : le reset
+       doit donc cibler les MÊMES sélecteurs pour gagner en cascade) */
+    body.day, body.night{--ink:#1c1917; --muted:#78716c; --surface:#ffffff; --panel-border:rgba(236,228,218,.8);
+      --border:#ece4da; --border-strong:#ddd2c4; --code-bg:#1c1917; --code-ink:#f5f5f4;
+      --th-bg:#292524; --th-ink:#fafaf9; --row-even:#faf5ef; --row-hover:#fdf8f2;
+      --quick-grad:linear-gradient(180deg,#fff,#fdf6f1); --fieldrow-bg:#faf5ef;
+      --svg-ink:#1c1917; --svg-sub:#a8a29e; --svg-box:#f5f5f4; --svg-boxline:#d6d3d1; --svg-sep:#e7e5e4; --svg-accbox:#fdf1f1; --svg-accline:#e7b6b9;
+      --inline-bg:#f0eeec; --accent:#b3222c; --accent-soft:#fdf1f1; --accent-ink:#8f1a22;
+      --stepnum-bg:#1c1917;
+      --grad-accent:linear-gradient(135deg,#b3222c,#9d6b3f); --hero-bar:linear-gradient(90deg,#b3222c,#9d6b3f);
+      --info-bg:#eff6ff; --info-ink:#1e40af; --info-border:#3b82f6;
+      --warn-bg:#fff7ed; --warn-ink:#9a3412; --warn-border:#f97316;
+      --tip-bg:#f0fdf4; --tip-ink:#166534; --tip-border:#22c55e}
+  }
+</style>
+<body class="lang-fr day">
+
+<div class="ambient a-rose"></div>
+<div class="ambient a-mauve"></div>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span> Guide Modding <small>· UE 5.5 · The Blood of Dawnwalker · <a href="index.html">← Guide principal</a></small></div>
+  <div class="actions">
+    <button class="btn" id="btn-theme" title="Thème jour / nuit">🌙</button>
+    <div class="lang-switch">
+      <button id="btn-fr" class="active"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#ffffff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg>FR</button>
+      <button id="btn-en"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#ffffff" stroke-width="6"/><path d="M30,0 V30 M0,15 H60" stroke="#ffffff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3.5"/></svg>EN</button>
+    </div>
+    <button class="btn" id="btn-fold" data-fr="Tout déplier" data-en="Expand all">Tout déplier</button>
+    <button class="btn btn-primary" id="btn-print" data-fr="Imprimer · PDF" data-en="Print · PDF">Imprimer · PDF</button>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main>
+<!-- ============================= FRANÇAIS ============================= -->
+<div class="content fr" lang="fr">
+
+<section class="hero">
+    <p class="kicker">Page dédiée · Modding d'arme sous Unreal Engine 5.5</p>
+    <h1>La Perfect Duelist : la mythique allégée orientée duel</h1>
+    <p class="lead">Le profil « Perfect Duelist » appliqué à la mythique <code class="mono">ITM_Weapon_SwordDawnwalker5aB</code> : un build allégé de <strong>11 entrées</strong> (5 d'origine, dont 4 boostées, plus 6 effets de duel), avec <strong>tous ses numéros réels</strong>. La 5aB compte 22 imports d'origine : les paires ajoutées commencent à -23, pas à -20 comme sur la légendaire.</p>
+    <div class="badges">
+      <span class="badge">Unreal Engine 5.5</span>
+      <span class="badge">Conteneur IoStore / Zen</span>
+      <span class="badge">UAssetGUI</span>
+      <span class="badge neutral">Gameplay Ability System (GAS)</span>
+    </div>
+  </section>
+
+  <div class="card">
+    <h2 style="font-size:1.05rem">⏱ En 30 secondes</h2>
+    <ul class="checklist">
+      <li>Sauvegarder <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> + son <code class="mono">.uexp</code> .</li>
+      <li>Ajouter les 12 lignes d'imports du <a href="#m3-fr">tableau corrigé</a> (lignes -23 à -34), puis fermer/rouvrir.</li>
+      <li>Remplacer la Value des 4 entrées d'origine boostées (index 0, 2, 3, 4 ; l'index 1 est conservé).</li>
+      <li>Créer les structures 5 à 10 dans <code class="inline">CustomEffectParameters</code>, puis remplir les 6 blocs (Effect + Value).</li>
+      <li>Contrôle : l'arbre affiche <code class="mono">CustomEffectParameters (11)</code>, chaque nœud 5-10 à <code class="mono">(2)</code> enfants.</li>
+      <li>Compiler avec <code class="inline">retoc to-zen</code>, suffixe <code class="mono">_P</code>, copier les 3 fichiers dans <code class="mono">~mods</code>, tester.</li>
+    </ul>
+  </div>
+
+  <nav class="toc">
+    <h2>Sommaire</h2>
+    <ol>
+      <li><a href="#m1-fr">Vue d'ensemble : le profil Perfect Duelist</a></li>
+      <li><a href="#m2-fr">Tableau récapitulatif des statistiques (11 entrées)</a></li>
+      <li><a href="#m3-fr">Les imports : le tableau à saisir (12 lignes)</a></li>
+      <li><a href="#m4-fr">Procédure technique pas à pas</a></li>
+      <li><a href="#m5-fr">Compilation avec retoc (format Zen)</a></li>
+      <li><a href="#m6-fr">Installation &amp; procédure de test</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============ SECTION 1 (FR) ============ -->
+  <section class="section" id="m1-fr">
+    <h2><span class="num">1</span> Vue d'ensemble : le profil Perfect Duelist</h2>
+    <div class="card">
+    <p>La 5aB est la version mythique de l'épée : <code class="mono">ItemId = SwordDawnwalker5aB</code>, type <strong>Great</strong>, dégâts 84-120. Le profil Perfect Duelist y prend la forme d'un build allégé : les 4 effets d'origine utiles au duel sont boostés, la régénération active des charges de focus est conservée telle quelle, et 6 effets de duel sont ajoutés. Même méthode que la page du build complet, mais avec <strong>ses propres numéros</strong> : la 5aB compte 22 imports d'origine, toutes les lignes ajoutées glissent donc de 3 crans.</p>
+    <h3 style="font-size:1rem">Rappels essentiels (identiques au guide principal)</h3>
+    <ul>
+      <li>Un <code class="inline">FPackageIndex</code> négatif pointe vers l'Import Data : <strong>index réel = −Variant − 1</strong>.</li>
+      <li>Les imports vont toujours <strong>par paires</strong> : le Package parent (chemin complet), puis la classe <code class="inline">BlueprintGeneratedClass ..._C</code> dont l'OuterIndex pointe vers la ligne de SON package.</li>
+      <li>Jamais <code class="inline">Default__</code> (CDO) : toujours la classe <code class="inline">..._C</code>.</li>
+    </ul>
+    <h3 style="font-size:1rem">L'état d'origine de l'arme (avant toute modification)</h3>
+    <p>Sa table <code class="inline">CustomEffectParameters</code> contient 5 entrées (index 0 à 4) :</p>
+    <table>
+      <thead>
+        <tr><th>Index</th><th>Effet d'origine</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">0</td><td>Dégâts contre les surnaturels (Corrupted) ≈ +21 %</td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono">0.096</td></tr>
+        <tr><td class="mono">1</td><td>Régénération active des charges de focus ≈ +21 %</td><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td class="mono">-2</td><td class="mono">0.096</td></tr>
+        <tr><td class="mono">2</td><td>Chances de critique en mêlée ≈ +13 %</td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-3</td><td class="mono">0.06</td></tr>
+        <tr><td class="mono">3</td><td>Dégâts des critiques d'épée ≈ +20 %</td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-4</td><td class="mono">0.09</td></tr>
+        <tr><td class="mono">4</td><td>Recharge des compétences d'épée ≈ −13 %</td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-5</td><td class="mono">-0.06</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.85rem;color:var(--muted)">Dans l'origine, le seul effet de dégâts vise les surnaturels (<code class="mono">Corrupted</code>). Les imports <code class="mono">Untouched</code> et <code class="mono">Animals</code> n'existent pas d'origine dans la 5aB : le build les ajoute, sans créer de doublon. Échelle observée : <code class="mono">Value = % ÷ 220</code>.</p>
+    <div class="callout warn">
+      <p class="callout-title">⚠ Règle d'or</p>
+      <p>Les numéros d'un asset ne se copient <strong>jamais</strong> d'un fichier à l'autre : un <code class="inline">OuterIndex</code> ou un <code class="inline">Variant</code> n'a de sens que dans le fichier qui le contient. Avant tout build sur une nouvelle arme : relever sa dernière ligne d'import et sa table <code class="inline">CustomEffectParameters</code> d'origine.</p>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 (FR) ============ -->
+  <section class="section" id="m2-fr">
+    <h2><span class="num">2</span> Tableau récapitulatif des statistiques (11 entrées)</h2>
+    <div class="card">
+    <p>Le build <strong>conserve les 5 effets d'origine : 4 boostés, 1 conservé</strong> (index 0 à 4) et <strong>ajoute les 6 effets du profil Duelist</strong> (index 5 à 10). L'arbre final doit indiquer <code class="mono">CustomEffectParameters (11)</code> :</p>
+    <table>
+      <thead>
+        <tr><th>Index</th><th>Statistique visée</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">0</td><td>Dégâts contre les surnaturels (Corrupted) ≈ +40 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr><td class="mono">1</td><td>Régénération active des charges de focus ≈ +21 % <span style="color:var(--muted);font-size:.8rem">(conservée)</span></td><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td class="mono">-2</td><td class="mono">0.096</td></tr>
+        <tr><td class="mono">2</td><td>Chances de critique en mêlée ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-3</td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr><td class="mono">3</td><td>Dégâts des critiques d'épée ≈ +40 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-4</td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr><td class="mono">4</td><td>Recharge des compétences d'épée ≈ −80 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-5</td><td class="mono"><strong>-0.364</strong></td></tr>
+        <tr class="highlight"><td class="mono">5</td><td><strong>Dégâts contre les mortels (Untouched) +40 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-24</span></td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr class="highlight"><td class="mono">6</td><td><strong>Dégâts contre les animaux +40 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-26</span></td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr class="highlight"><td class="mono">7</td><td><strong>Fenêtre de blocage parfait +99 %</strong></td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono"><span class="pill new">-28</span></td><td class="mono"><strong>0.45</strong></td></tr>
+        <tr class="highlight"><td class="mono">8</td><td><strong>Coût d'endurance du blocage −80 %</strong></td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-30</span></td><td class="mono"><strong>-0.364</strong></td></tr>
+        <tr class="highlight"><td class="mono">9</td><td><strong>Endurance restaurée au blocage parfait +90 %</strong></td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td class="mono"><span class="pill new">-32</span></td><td class="mono"><strong>0.409</strong></td></tr>
+        <tr class="highlight"><td class="mono">10</td><td><strong>Coût d'endurance des attaques −80 %</strong></td><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-34</span></td><td class="mono"><strong>-0.364</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.85rem;color:var(--muted)">L'entrée 1 (régénération active des charges de focus) reste à sa valeur d'origine : le profil Duelist ne la modifie pas. Le profil ne touche ni au vol de vie, ni à la magie : pour ces effets, voir la page du build complet. La fenêtre de blocage parfait +99 % (<code class="mono">0.45</code>) frôle la valeur maximale observée (<code class="mono">0.455</code> ≈ +100 %).</p>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 (FR) ============ -->
+  <section class="section" id="m3-fr">
+    <h2><span class="num">3</span> Les imports : le tableau à saisir (12 lignes)</h2>
+    <div class="card">
+    <p>Motif identique au guide principal : <strong>2 lignes par effet</strong> (le Package parent, puis la classe <code class="inline">..._C</code>), saisies sur la ligne <code class="mono">*</code> en bas de l'Import Data. La 5aB vanilla compte 22 imports : les 6 paires commencent donc à la ligne -23 (3 crans de plus que sur la légendaire) :</p>
+    <table>
+      <thead>
+        <tr><th>Ligne auto</th><th>ClassPackage</th><th>ClassName</th><th>OuterIndex</th><th>ObjectName</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">-23</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstUntouchedMultiplier</td></tr>
+        <tr><td class="mono">-24</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-23</td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td></tr>
+        <tr><td class="mono">-25</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstAnimalsMultiplier</td></tr>
+        <tr><td class="mono">-26</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-25</td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td></tr>
+        <tr><td class="mono">-27</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryWindowMultiplier</td></tr>
+        <tr><td class="mono">-28</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-27</td><td class="mono">GE_ParryWindowMultiplier_C</td></tr>
+        <tr><td class="mono">-29</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_OmniblockStaminaCostMultiplier</td></tr>
+        <tr><td class="mono">-30</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-29</td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td></tr>
+        <tr><td class="mono">-31</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryStaminaRestoreMultiplier</td></tr>
+        <tr><td class="mono">-32</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-31</td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td></tr>
+        <tr><td class="mono">-33</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_AttackStaminaCostMultiplier</td></tr>
+        <tr><td class="mono">-34</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-33</td><td class="mono">GE_AttackStaminaCostMultiplier_C</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">
+      <p class="callout-title">⚠ Si tu réutilises ton dossier du build complet</p>
+      <p>Ton dossier de travail du build complet (<code class="mono">dossier_mod_5aB</code>) contient déjà les 32 imports saisis, dont les 6 classes de ce build, mais à des lignes différentes : <code class="mono">Untouched</code> -24, <code class="mono">Animals</code> -26, <code class="mono">AttackStaminaCost</code> -34, <code class="mono">OmniblockStaminaCost</code> -38, <code class="mono">ParryWindow</code> -42, <code class="mono">ParryStaminaRestore</code> -44. Dans ce cas : sauter l'étape 2 (on ne ressaisit jamais un import existant), et reporter ces Variants dans les blocs A à F de la section 4. Le reste est identique, tant qu'aucune entrée <code class="inline">CustomEffectParameters</code> n'a encore été créée dans ce dossier. Les imports supplémentaires déjà présents ne gênent pas le build.</p>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4 (FR) ============ -->
+  <section class="section" id="m4-fr">
+    <h2><span class="num">4</span> Procédure technique pas à pas</h2>
+
+    <div class="step">
+      <h3><span class="stepnum">1</span> Sauvegarde de sécurité</h3>
+      <p>Avant toute modification, copier <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> et son <code class="mono">.uexp</code> dans un dossier de sauvegarde. C'est l'étape qui ne change jamais, quelle que soit l'arme.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">2</span> Ajout des imports dans l'Import Data (motif : 2 lignes par effet)</h3>
+      <ol>
+        <li>Ouvrir <code class="inline">ITM_Weapon_SwordDawnwalker5aB.uasset</code> dans UAssetGUI (moteur 5.5, mapping Dawnwalker).</li>
+        <li>Cliquer sur <strong>Import Data</strong> dans l'arborescence de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> en bas, saisir une à une les 12 lignes du <a href="#m3-fr">tableau de la section 3</a> : chaque ligne prend automatiquement le numéro suivant (-23 à -34).</li>
+      </ol>
+      <p><strong>Contrôle</strong> : fermer le fichier (sans sauvegarder si demandé) puis le rouvrir. Les 12 nouvelles lignes doivent être là, numérotées -23 à -34, avec l'OuterIndex exactement comme dans le tableau.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">3</span> Contrôle automatique du Name Map</h3>
+      <p>Cliquer sur <strong>Name Map</strong> dans le menu de gauche : toutes les nouvelles chaînes de texte doivent figurer tout en bas de la table. UAssetGUI gère cette table automatiquement, ce contrôle ne sert qu'à confirmer qu'aucune écriture n'a été corrompue.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">4</span> Création des structures parentes dans CustomEffectParameters</h3>
+      <ol>
+        <li>Clic sur <code class="inline">CustomEffectParameters (5)</code>.</li>
+        <li>Sur la ligne <code class="mono">*</code> de la grille de droite, créer l'index 5 :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">5</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">StructProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v">CustomEffectParameter</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée.</p>
+      <p>Répéter la même opération pour créer les index 6 à 10 : sur chaque nouvelle ligne <code class="mono">*</code>, saisir le numéro d'index comme Name, puis :</p>
+      <table>
+        <thead>
+          <tr><th>Index créé</th><th>Name</th><th>Type</th><th>Variant</th></tr>
+        </thead>
+        <tbody>
+        <tr><td class="mono">6</td><td class="mono">6</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        <tr><td class="mono">7</td><td class="mono">7</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        <tr><td class="mono">8</td><td class="mono">8</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        <tr><td class="mono">9</td><td class="mono">9</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        <tr><td class="mono">10</td><td class="mono">10</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        </tbody>
+      </table>
+      <div class="callout info">
+        <p class="callout-title">✔ Résultat attendu</p>
+        <p>L'arbre à gauche doit indiquer au final <code>CustomEffectParameters (11)</code> : les 6 structures créées (index 5 à 10) sont vides, chacune notée <code>(0)</code>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">5</span> Remplissage des champs enfants</h3>
+      <p>Deux phases : d'abord <strong>booster la Value des 4 entrées d'origine visées par le profil</strong> (leur Effect est déjà rempli ; l'index 1 ne se touche pas), puis remplir les 6 nouvelles entrées.</p>
+      <h3 style="font-size:1rem">Phase 1 · Booster les 4 entrées d'origine visées (index 0, 2, 3, 4)</h3>
+      <p>Pour chaque index, sélectionner le nœud <code class="mono">N (2)</code> dans l'arbre, cliquer la propriété <code class="mono">Value</code> et remplacer sa valeur :</p>
+      <table>
+        <thead>
+          <tr><th>Index</th><th>Statistique</th><th>Value d'origine</th><th>Nouvelle Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">0</td><td>Dégâts contre les surnaturels (Corrupted)</td><td class="mono">0.096</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
+          <tr><td class="mono">2</td><td>Chances de critique en mêlée</td><td class="mono">0.06</td><td class="mono" data-copy="0.227"><strong>0.227</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +50 %)</span></td></tr>
+          <tr><td class="mono">3</td><td>Dégâts des critiques d'épée</td><td class="mono">0.09</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
+          <tr><td class="mono">4</td><td>Recharge des compétences d'épée</td><td class="mono">-0.06</td><td class="mono" data-copy="-0.364"><strong>-0.364</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ −80 %)</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée après chaque remplacement. L'index 1 (régénération active) ne se touche pas : sa valeur d'origine 0.096 est conservée.</p>
+      <h3 style="font-size:1rem">Phase 2 · Les 6 nouvelles entrées (index 5 à 10)</h3>
+      <p>Pour <strong>chaque</strong> index créé, sélectionner le nœud <code class="mono">N (0)</code> puis remplir les deux propriétés enfants (Effect puis Value) :</p>
+      <h3 style="font-size:1rem">A. Remplir l'index 5 (Untouched)</h3>
+      <p>Sélectionner <code class="mono">5 (0)</code> dans l'arbre de gauche, puis remplir les deux propriétés :</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-24"><strong>-24</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe Untouched de l'Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_DamageAgainstUntouchedMultiplier_C)</td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.182</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">5 (2)</code>.</p>
+
+      <h3 style="font-size:1rem">B. Remplir l'index 6 (Animals)</h3>
+      <p>Sélectionner <code class="mono">6 (0)</code> dans l'arbre de gauche, puis remplir les deux propriétés :</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-26"><strong>-26</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe Animals de l'Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_DamageAgainstAnimalsMultiplier_C)</td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.182</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">6 (2)</code>.</p>
+
+      <h3 style="font-size:1rem">C. Remplir l'index 7 (blocage parfait)</h3>
+      <p>Sélectionner <code class="mono">7 (0)</code> dans l'arbre de gauche, puis remplir les deux propriétés :</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-28"><strong>-28</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe blocage parfait de l'Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_ParryWindowMultiplier_C)</td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.45</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">7 (2)</code>.</p>
+
+      <h3 style="font-size:1rem">D. Remplir l'index 8 (coût du blocage)</h3>
+      <p>Sélectionner <code class="mono">8 (0)</code> dans l'arbre de gauche, puis remplir les deux propriétés :</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-30"><strong>-30</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe coût du blocage de l'Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_OmniblockStaminaCostMultiplier_C)</td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>-0.364</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">8 (2)</code>.</p>
+
+      <h3 style="font-size:1rem">E. Remplir l'index 9 (endurance au blocage)</h3>
+      <p>Sélectionner <code class="mono">9 (0)</code> dans l'arbre de gauche, puis remplir les deux propriétés :</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-32"><strong>-32</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe endurance au blocage de l'Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_ParryStaminaRestoreMultiplier_C)</td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>0.409</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">9 (2)</code>.</p>
+
+      <h3 style="font-size:1rem">F. Remplir l'index 10 (attaques)</h3>
+      <p>Sélectionner <code class="mono">10 (0)</code> dans l'arbre de gauche, puis remplir les deux propriétés :</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-34"><strong>-34</strong> <span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe attaques de l'Import Data)</span></td><td style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_AttackStaminaCostMultiplier_C)</td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(laisser vide)</td><td class="mono"><strong>-0.364</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque propriété avec Entrée. Le nœud devient <code class="mono">10 (2)</code>.</p>
+
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">6</span> Sauvegarde et vérification d'intégrité</h3>
+      <p>Sauvegarder (<code class="inline">Ctrl+S</code>), fermer puis rouvrir le fichier. Vérifier :</p>
+      <ul class="checklist">
+        <li><code class="inline">CustomEffectParameters (11)</code> est bien conservé.</li>
+        <li>Tous les nœuds de 5 à 10 indiquent bien <code class="mono">(2)</code> enfants.</li>
+        <li>Les noms de classes (ex. <code class="mono">GE_DamageAgainstUntouchedMultiplier_C</code>, <code class="mono">GE_ParryWindowMultiplier_C</code>, <code class="mono">GE_AttackStaminaCostMultiplier_C</code>) s'affichent clairement à côté de leur <code class="inline">ObjectProperty</code>.</li>
+      </ul>
+      <div class="callout tip">
+        <p class="callout-title">💡 Pourquoi fermer puis rouvrir ?</p>
+        <p>La réouverture force UAssetGUI à relire le fichier tel qu'il a été écrit sur le disque. Si une écriture était corrompue (nom manquant, index orphelin), c'est à ce moment qu'elle apparaît, bien avant le crash potentiel en jeu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 5 (FR) ============ -->
+  <section class="section" id="m5-fr">
+    <h2><span class="num">5</span> Compilation avec retoc (format Zen)</h2>
+    <div class="card">
+    <p>Le dossier de travail doit reproduire l'arborescence interne du jeu avec <strong>uniquement</strong> l'arme modifiée : <code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\ITM_Weapon_SwordDawnwalker5aB.uasset</code> + son <code class="mono">.uexp</code>. Ne pas mélanger les armes : un mod propre ne contient que l'asset visé. Ouvrir <code class="inline">cmd.exe</code> dans le dossier de <code class="inline">retoc.exe</code> et exécuter, sur <strong>une seule ligne continue</strong> :</p>
+    <pre><code class="cmd">.\retoc.exe to-zen --version UE5_5 "D:\Downloads\dossier_mod_duelist_5aB" "SwordDawnwalker5aB_Duelist_OP_P.utoc"</code></pre>
+    <div class="callout warn">
+      <p class="callout-title">⚠️ Remarque</p>
+      <p>Sous <code>cmd.exe</code>, pas de caractères de continuation PowerShell (backticks) : commande sur une seule ligne, sous peine d'erreurs « commande introuvable ». Adapte le chemin du dossier à ton arborescence réelle.</p>
+    </div>
+    <h3>Contrôle des fichiers de sortie</h3>
+    <p><code class="inline">retoc</code> génère trois fichiers :</p>
+    <ul class="checklist">
+      <li><code class="mono">SwordDawnwalker5aB_Duelist_OP_P.utoc</code></li>
+      <li><code class="mono">SwordDawnwalker5aB_Duelist_OP_P.ucas</code></li>
+      <li><code class="mono">SwordDawnwalker5aB_Duelist_OP_P.pak</code></li>
+    </ul>
+    <p>Vérifier que les trois fichiers ont une taille <strong>supérieure à 0 Ko</strong>.</p>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 6 (FR) ============ -->
+  <section class="section" id="m6-fr">
+    <h2><span class="num">6</span> Installation &amp; procédure de test</h2>
+    <div class="card">
+    <ol>
+      <li>Copier les 3 fichiers générés dans le répertoire de mods du jeu :</li>
+    </ol>
+    <pre><code>...\The Blood of Dawnwalker\Dawnwalker\Content\Paks\~mods\</code></pre>
+    <ol start="2">
+      <li><strong>Important</strong> : le mod légendaire (<code class="mono">Sword_Of_SaintM_OP_P</code>, arme distincte) peut cohabiter, mais deux mods 5aB (build complet <code class="mono">SwordDawnwalker5aB_OP_P</code> et Duelist) ne doivent <strong>jamais</strong> rester installés ensemble : ils ciblent le même asset et se remplacent.</li>
+      <li>Lancer le jeu et tester dans l'ordre :</li>
+    </ol>
+    <ul class="checklist">
+      <li>Absence de crash au chargement du menu / de la sauvegarde.</li>
+      <li>Ouverture de l'inventaire et équipement de l'arme <em>(si une référence binaire était fausse, le jeu crasherait au moment d'équiper)</em>.</li>
+      <li>Coups critiques fréquents en mêlée (+50 % de chances), dégâts des critiques d'épée amplifiés (+40 %).</li>
+      <li>Bloquer une attaque juste avant l'impact : la fenêtre de blocage parfait (+99 %) est nettement plus permissive.</li>
+      <li>Après un blocage parfait : endurance restaurée (+90 %), coût du blocage réduit (−80 %).</li>
+      <li>Enchaîner les attaques : la barre d'endurance baisse peu (coût des attaques −80 %), recharge des compétences d'épée −80 %.</li>
+      <li>Vérifier où la 5aB s'équipe : c'est la version mythique, son accessibilité exacte (NG+ ou non) reste à confirmer en jeu.</li>
+    </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>Page dédiée · Perfect Duelist · Mythique 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v1.0</p>
+  </footer>
+</div>
+
+
+<!-- ============================= ENGLISH ============================= -->
+<div class="content en" lang="en">
+
+<section class="hero">
+    <p class="kicker">Dedicated page · UE 5.5 weapon modding</p>
+    <h1>The Perfect Duelist: the lightweight duel-oriented mythic</h1>
+    <p class="lead">The "Perfect Duelist" profile applied to the mythic <code class="mono">ITM_Weapon_SwordDawnwalker5aB</code>: a lightweight <strong>11-entry</strong> build (5 original, 4 boosted, plus 6 duel effects), with <strong>all its real numbers</strong>. The 5aB has 22 original imports: the added pairs start at -23, not -20 like the legendary.</p>
+    <div class="badges">
+      <span class="badge">Unreal Engine 5.5</span>
+      <span class="badge">IoStore / Zen container</span>
+      <span class="badge">UAssetGUI</span>
+      <span class="badge neutral">Gameplay Ability System (GAS)</span>
+    </div>
+  </section>
+
+  <div class="card">
+    <h2 style="font-size:1.05rem">⏱ In 30 seconds</h2>
+    <ul class="checklist">
+      <li>Back up <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> + its <code class="mono">.uexp</code> .</li>
+      <li>Add the 12 import rows from the <a href="#m3-en">corrected table</a> (rows -23 to -34), then close/reopen.</li>
+      <li>Replace the Value of the 4 original entries targeted by the profile (index 0, 2, 3, 4; index 1 is kept).</li>
+      <li>Create structures 5 to 10 in <code class="inline">CustomEffectParameters</code>, then fill the 6 blocks (Effect + Value).</li>
+      <li>Check: the tree shows <code class="mono">CustomEffectParameters (11)</code>, each node 5-10 with <code class="mono">(2)</code> children.</li>
+      <li>Compile with <code class="inline">retoc to-zen</code>, <code class="mono">_P</code> suffix, copy the 3 files into <code class="mono">~mods</code>, test.</li>
+    </ul>
+  </div>
+
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#m1-en">Overview: the Perfect Duelist profile</a></li>
+      <li><a href="#m2-en">Statistics summary table (11 entries)</a></li>
+      <li><a href="#m3-en">The imports: the table to type (12 rows)</a></li>
+      <li><a href="#m4-en">Step-by-step technical procedure</a></li>
+      <li><a href="#m5-en">Compilation with retoc (Zen format)</a></li>
+      <li><a href="#m6-en">Installation &amp; test procedure</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============ SECTION 1 (EN) ============ -->
+  <section class="section" id="m1-en">
+    <h2><span class="num">1</span> Overview: the Perfect Duelist profile</h2>
+    <div class="card">
+    <p>The 5aB is the mythic version of the sword: <code class="mono">ItemId = SwordDawnwalker5aB</code>, <strong>Great</strong> type, damage 84-120. The Perfect Duelist profile takes the shape of a lightweight build: the 4 duel-relevant original effects are boosted, active focus charge regen is kept as is, and 6 duel effects are added. Same method as the full build page, but with <strong>its own numbers</strong>: the 5aB has 22 original imports, so every added row shifts by 3.</p>
+    <h3 style="font-size:1rem">Essential reminders (same as the main guide)</h3>
+    <ul>
+      <li>A negative <code class="inline">FPackageIndex</code> points into the Import Data: <strong>real index = −Variant − 1</strong>.</li>
+      <li>Imports always come <strong>in pairs</strong>: the parent Package (full path), then the <code class="inline">BlueprintGeneratedClass ..._C</code> class whose OuterIndex points to ITS package's row.</li>
+      <li>Never <code class="inline">Default__</code> (CDO): always the <code class="inline">..._C</code> class.</li>
+    </ul>
+    <h3 style="font-size:1rem">The weapon's original state (before any modification)</h3>
+    <p>Its <code class="inline">CustomEffectParameters</code> table holds 5 entries (index 0 to 4):</p>
+    <table>
+      <thead>
+        <tr><th>Index</th><th>Original effect</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">0</td><td>Damage vs supernatural (Corrupted) ≈ +21 %</td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono">0.096</td></tr>
+        <tr><td class="mono">1</td><td>Active focus charge regen ≈ +21 %</td><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td class="mono">-2</td><td class="mono">0.096</td></tr>
+        <tr><td class="mono">2</td><td>Melee critical hit chance ≈ +13 %</td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-3</td><td class="mono">0.06</td></tr>
+        <tr><td class="mono">3</td><td>Sword critical hit damage ≈ +20 %</td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-4</td><td class="mono">0.09</td></tr>
+        <tr><td class="mono">4</td><td>Sword skill cooldown ≈ −13 %</td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-5</td><td class="mono">-0.06</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.85rem;color:var(--muted)">In the original state, the only damage effect targets the supernatural (<code class="mono">Corrupted</code>). The <code class="mono">Untouched</code> and <code class="mono">Animals</code> imports do not exist originally in the 5aB: the build adds them, without creating any duplicate. Observed scale: <code class="mono">Value = % ÷ 220</code>.</p>
+    <div class="callout warn">
+      <p class="callout-title">⚠ Golden rule</p>
+      <p>An asset's numbers are <strong>never</strong> copied from one file to another: an <code class="inline">OuterIndex</code> or a <code class="inline">Variant</code> only makes sense inside the file that holds it. Before any build on a new weapon: note its last import row and its original <code class="inline">CustomEffectParameters</code> table.</p>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 (EN) ============ -->
+  <section class="section" id="m2-en">
+    <h2><span class="num">2</span> Statistics summary table (11 entries)</h2>
+    <div class="card">
+    <p>The build <strong>keeps the 5 original effects: 4 boosted, 1 kept</strong> (index 0 to 4) and <strong>adds the Duelist profile's 6 effects</strong> (index 5 to 10). The final tree must show <code class="mono">CustomEffectParameters (11)</code>:</p>
+    <table>
+      <thead>
+        <tr><th>Index</th><th>Target statistic</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">0</td><td>Damage vs supernatural (Corrupted) ≈ +40 % <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr><td class="mono">1</td><td>Active focus charge regen ≈ +21 % <span style="color:var(--muted);font-size:.8rem">(kept)</span></td><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td class="mono">-2</td><td class="mono">0.096</td></tr>
+        <tr><td class="mono">2</td><td>Melee critical hit chance ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-3</td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr><td class="mono">3</td><td>Sword critical hit damage ≈ +40 % <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-4</td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr><td class="mono">4</td><td>Sword skill cooldown ≈ −80 % <span style="color:var(--muted);font-size:.8rem">(modified)</span></td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-5</td><td class="mono"><strong>-0.364</strong></td></tr>
+        <tr class="highlight"><td class="mono">5</td><td><strong>Damage vs mortals (Untouched) +40 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-24</span></td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr class="highlight"><td class="mono">6</td><td><strong>Damage vs animals +40 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-26</span></td><td class="mono"><strong>0.182</strong></td></tr>
+        <tr class="highlight"><td class="mono">7</td><td><strong>Perfect block window +99 %</strong></td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono"><span class="pill new">-28</span></td><td class="mono"><strong>0.45</strong></td></tr>
+        <tr class="highlight"><td class="mono">8</td><td><strong>Block stamina cost −80 %</strong></td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-30</span></td><td class="mono"><strong>-0.364</strong></td></tr>
+        <tr class="highlight"><td class="mono">9</td><td><strong>Stamina restored on perfect block +90 %</strong></td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td class="mono"><span class="pill new">-32</span></td><td class="mono"><strong>0.409</strong></td></tr>
+        <tr class="highlight"><td class="mono">10</td><td><strong>Attack stamina cost −80 %</strong></td><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-34</span></td><td class="mono"><strong>-0.364</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:.85rem;color:var(--muted)">Entry 1 (active focus charge regen) stays at its original value: the Duelist profile does not modify it. The profile touches neither lifesteal nor magic: for those effects, see the full build page. The +99 % perfect block window (<code class="mono">0.45</code>) comes close to the highest observed value (<code class="mono">0.455</code> ≈ +100 %).</p>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 (EN) ============ -->
+  <section class="section" id="m3-en">
+    <h2><span class="num">3</span> The imports: the table to type (12 rows)</h2>
+    <div class="card">
+    <p>Same pattern as the main guide: <strong>2 rows per effect</strong> (the parent Package, then the <code class="inline">..._C</code> class), typed on the <code class="mono">*</code> row at the bottom of the Import Data. The vanilla 5aB has 22 imports: the 6 pairs therefore start at row -23 (3 more than the legendary) :</p>
+    <table>
+      <thead>
+        <tr><th>Auto row</th><th>ClassPackage</th><th>ClassName</th><th>OuterIndex</th><th>ObjectName</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">-23</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstUntouchedMultiplier</td></tr>
+        <tr><td class="mono">-24</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-23</td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td></tr>
+        <tr><td class="mono">-25</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstAnimalsMultiplier</td></tr>
+        <tr><td class="mono">-26</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-25</td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td></tr>
+        <tr><td class="mono">-27</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryWindowMultiplier</td></tr>
+        <tr><td class="mono">-28</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-27</td><td class="mono">GE_ParryWindowMultiplier_C</td></tr>
+        <tr><td class="mono">-29</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_OmniblockStaminaCostMultiplier</td></tr>
+        <tr><td class="mono">-30</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-29</td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td></tr>
+        <tr><td class="mono">-31</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryStaminaRestoreMultiplier</td></tr>
+        <tr><td class="mono">-32</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-31</td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td></tr>
+        <tr><td class="mono">-33</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_AttackStaminaCostMultiplier</td></tr>
+        <tr><td class="mono">-34</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-33</td><td class="mono">GE_AttackStaminaCostMultiplier_C</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">
+      <p class="callout-title">⚠ If you reuse your full build's work folder</p>
+      <p>Your full build's work folder (<code class="mono">dossier_mod_5aB</code>) already contains the 32 typed imports, including this build's 6 classes, but at different rows: <code class="mono">Untouched</code> -24, <code class="mono">Animals</code> -26, <code class="mono">AttackStaminaCost</code> -34, <code class="mono">OmniblockStaminaCost</code> -38, <code class="mono">ParryWindow</code> -42, <code class="mono">ParryStaminaRestore</code> -44. In that case: skip step 2 (never re-type an existing import), and report these Variants in blocks A to F of section 4. Everything else is identical, as long as no <code class="inline">CustomEffectParameters</code> entry has been created yet in that folder. The extra imports already present do not disturb the build.</p>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4 (EN) ============ -->
+  <section class="section" id="m4-en">
+    <h2><span class="num">4</span> Step-by-step technical procedure</h2>
+
+    <div class="step">
+      <h3><span class="stepnum">1</span> Safety backup</h3>
+      <p>Before any modification, copy <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> and its <code class="mono">.uexp</code> to a backup folder. This step never changes, whatever the weapon.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">2</span> Adding the imports to the Import Data (pattern: 2 rows per effect)</h3>
+      <ol>
+        <li>Open <code class="inline">ITM_Weapon_SwordDawnwalker5aB.uasset</code> in UAssetGUI (engine 5.5, Dawnwalker mapping).</li>
+        <li>Click <strong>Import Data</strong> in the left-hand tree.</li>
+        <li>On the <code class="mono">*</code> row at the bottom, type one by one the 12 rows of the <a href="#m3-en">section 3 table</a>: each row automatically takes the next number (-23 to -34).</li>
+      </ol>
+      <p><strong>Control</strong>: close the file (without saving if asked) then reopen it. The 12 new rows must be there, numbered -23 to -34, with the OuterIndex exactly as in the table.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">3</span> Automatic Name Map check</h3>
+      <p>Click <strong>Name Map</strong> in the left-hand menu: every new text string must appear at the bottom of the table. UAssetGUI manages this table automatically, this check only confirms that no write got corrupted.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">4</span> Creating the parent structures in CustomEffectParameters</h3>
+      <ol>
+        <li>Click <code class="inline">CustomEffectParameters (5)</code>.</li>
+        <li>On the <code class="mono">*</code> row of the right-hand grid, create index 5:</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">5</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">StructProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v">CustomEffectParameter</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter.</p>
+      <p>Repeat the same operation to create indexes 6 to 10: on each new <code class="mono">*</code> row, type the index number as Name, then:</p>
+      <table>
+        <thead>
+          <tr><th>Created index</th><th>Name</th><th>Type</th><th>Variant</th></tr>
+        </thead>
+        <tbody>
+        <tr><td class="mono">6</td><td class="mono">6</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        <tr><td class="mono">7</td><td class="mono">7</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        <tr><td class="mono">8</td><td class="mono">8</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        <tr><td class="mono">9</td><td class="mono">9</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        <tr><td class="mono">10</td><td class="mono">10</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        </tbody>
+      </table>
+      <div class="callout info">
+        <p class="callout-title">✔ Expected result</p>
+        <p>The tree on the left must finally show <code>CustomEffectParameters (11)</code>: the 6 created structures (index 5 to 10) are empty, each marked <code>(0)</code>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">5</span> Filling in the child fields</h3>
+      <p>Two phases: first <strong>boost the Value of the 4 original entries targeted by the profile</strong> (their Effect is already filled; index 1 is untouched), then fill the 6 new entries.</p>
+      <h3 style="font-size:1rem">Phase 1 · Boost the 4 original entries targeted (index 0, 2, 3, 4)</h3>
+      <p>For each index, select the <code class="mono">N (2)</code> node in the tree, click the <code class="mono">Value</code> property and replace its value:</p>
+      <table>
+        <thead>
+          <tr><th>Index</th><th>Statistic</th><th>Original Value</th><th>New Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">0</td><td>Damage vs supernatural (Corrupted)</td><td class="mono">0.096</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
+          <tr><td class="mono">2</td><td>Melee critical hit chance</td><td class="mono">0.06</td><td class="mono" data-copy="0.227"><strong>0.227</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +50 %)</span></td></tr>
+          <tr><td class="mono">3</td><td>Sword critical hit damage</td><td class="mono">0.09</td><td class="mono" data-copy="0.182"><strong>0.182</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +40 %)</span></td></tr>
+          <tr><td class="mono">4</td><td>Sword skill cooldown</td><td class="mono">-0.06</td><td class="mono" data-copy="-0.364"><strong>-0.364</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ −80 %)</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter after each replacement. Index 1 (active regen) is untouched: its original value 0.096 is kept.</p>
+      <h3 style="font-size:1rem">Phase 2 · The 6 new entries (index 5 to 10)</h3>
+      <p>For <strong>each</strong> created index, select the <code class="mono">N (0)</code> node then fill the two child properties (Effect then Value):</p>
+      <h3 style="font-size:1rem">A. Fill in index 5 (Untouched)</h3>
+      <p>Select <code class="mono">5 (0)</code> in the left-hand tree, then fill in both properties:</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-24"><strong>-24</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the Untouched class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_DamageAgainstUntouchedMultiplier_C)</td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.182</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">5 (2)</code>.</p>
+
+      <h3 style="font-size:1rem">B. Fill in index 6 (Animals)</h3>
+      <p>Select <code class="mono">6 (0)</code> in the left-hand tree, then fill in both properties:</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-26"><strong>-26</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the Animals class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_DamageAgainstAnimalsMultiplier_C)</td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.182</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">6 (2)</code>.</p>
+
+      <h3 style="font-size:1rem">C. Fill in index 7 (perfect block)</h3>
+      <p>Select <code class="mono">7 (0)</code> in the left-hand tree, then fill in both properties:</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-28"><strong>-28</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the perfect block class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_ParryWindowMultiplier_C)</td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.45</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">7 (2)</code>.</p>
+
+      <h3 style="font-size:1rem">D. Fill in index 8 (block cost)</h3>
+      <p>Select <code class="mono">8 (0)</code> in the left-hand tree, then fill in both properties:</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-30"><strong>-30</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the block cost class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_OmniblockStaminaCostMultiplier_C)</td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>-0.364</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">8 (2)</code>.</p>
+
+      <h3 style="font-size:1rem">E. Fill in index 9 (perfect block stamina)</h3>
+      <p>Select <code class="mono">9 (0)</code> in the left-hand tree, then fill in both properties:</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-32"><strong>-32</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the perfect block stamina class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_ParryStaminaRestoreMultiplier_C)</td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>0.409</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">9 (2)</code>.</p>
+
+      <h3 style="font-size:1rem">F. Fill in index 10 (attacks)</h3>
+      <p>Select <code class="mono">10 (0)</code> in the left-hand tree, then fill in both properties:</p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Type</th><th>Variant</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Effect</td><td class="mono">ObjectProperty</td><td class="mono" data-copy="-34"><strong>-34</strong> <span style="font-size:.8rem;color:var(--muted)">(points to the attacks class in the Import Data)</span></td><td style="color:var(--muted)">Leave empty (UAssetGUI resolves the name GE_AttackStaminaCostMultiplier_C)</td></tr>
+          <tr><td class="mono">Value</td><td class="mono">FloatProperty</td><td class="mono" style="color:var(--muted)">(leave empty)</td><td class="mono"><strong>-0.364</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm each property with Enter. The node becomes <code class="mono">10 (2)</code>.</p>
+
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">6</span> Save and integrity check</h3>
+      <p>Save (<code class="inline">Ctrl+S</code>), close then reopen the file. Check:</p>
+      <ul class="checklist">
+        <li><code class="inline">CustomEffectParameters (11)</code> is preserved.</li>
+        <li>Every node from 5 to 10 shows <code class="mono">(2)</code> children.</li>
+        <li>Class names (e.g. <code class="mono">GE_DamageAgainstUntouchedMultiplier_C</code>, <code class="mono">GE_ParryWindowMultiplier_C</code>, <code class="mono">GE_AttackStaminaCostMultiplier_C</code>) display clearly next to their <code class="inline">ObjectProperty</code>.</li>
+      </ul>
+      <div class="callout tip">
+        <p class="callout-title">💡 Why close then reopen?</p>
+        <p>Reopening forces UAssetGUI to re-read the file as written on disk. If a write got corrupted (missing name, orphan index), it shows up right there, long before a potential in-game crash.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 5 (EN) ============ -->
+  <section class="section" id="m5-en">
+    <h2><span class="num">5</span> Compilation with retoc (Zen format)</h2>
+    <div class="card">
+    <p>The work folder must reproduce the game's internal tree with <strong>only</strong> the modified weapon: <code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\ITM_Weapon_SwordDawnwalker5aB.uasset</code> + its <code class="mono">.uexp</code>. Do not mix weapons: a clean mod contains only the targeted asset. Open <code class="inline">cmd.exe</code> in <code class="inline">retoc.exe</code>'s folder and run, on <strong>one single continuous line</strong>:</p>
+    <pre><code class="cmd">.\retoc.exe to-zen --version UE5_5 "D:\Downloads\dossier_mod_duelist_5aB" "SwordDawnwalker5aB_Duelist_OP_P.utoc"</code></pre>
+    <div class="callout warn">
+      <p class="callout-title">⚠️ Note</p>
+      <p>Under <code>cmd.exe</code>, no PowerShell continuation characters (backticks): one single-line command, otherwise you get "command not found" errors. Adapt the folder path to your real tree.</p>
+    </div>
+    <h3>Output files check</h3>
+    <p><code class="inline">retoc</code> generates three files:</p>
+    <ul class="checklist">
+      <li><code class="mono">SwordDawnwalker5aB_Duelist_OP_P.utoc</code></li>
+      <li><code class="mono">SwordDawnwalker5aB_Duelist_OP_P.ucas</code></li>
+      <li><code class="mono">SwordDawnwalker5aB_Duelist_OP_P.pak</code></li>
+    </ul>
+    <p>Check that all three files are <strong>larger than 0 KB</strong>.</p>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 6 (EN) ============ -->
+  <section class="section" id="m6-en">
+    <h2><span class="num">6</span> Installation &amp; test procedure</h2>
+    <div class="card">
+    <ol>
+      <li>Copy the 3 generated files into the game's mod folder:</li>
+    </ol>
+    <pre><code>...\The Blood of Dawnwalker\Dawnwalker\Content\Paks\~mods\</code></pre>
+    <ol start="2">
+      <li><strong>Important</strong>: the legendary mod (<code class="mono">Sword_Of_SaintM_OP_P</code>, a distinct weapon) can coexist, but two 5aB mods (full build <code class="mono">SwordDawnwalker5aB_OP_P</code> and Duelist) must <strong>never</strong> stay installed together: they target the same asset and replace each other.</li>
+      <li>Launch the game and test in order:</li>
+    </ol>
+    <ul class="checklist">
+      <li>No crash when loading the menu / the save.</li>
+      <li>Open the inventory and equip the weapon <em>(if a binary reference was wrong, the game would crash when equipping)</em>.</li>
+      <li>Frequent melee criticals (+50 % chance), amplified sword crit damage (+40 %).</li>
+      <li>Block an attack just before impact: the perfect block window (+99 %) is clearly more forgiving.</li>
+      <li>After a perfect block: stamina restored (+90 %), reduced block cost (−80 %).</li>
+      <li>Chain attacks: the stamina bar barely drops (attack cost −80 %), sword skill cooldown −80 %.</li>
+      <li>Check where the 5aB can be equipped: it is the mythic version, its exact availability (NG+ or not) still has to be confirmed in game.</li>
+    </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>Dedicated page · Perfect Duelist · Mythic 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v1.0</p>
+  </footer>
+</div>
+
+</main>
+
+<script>
+  var btnFr = document.getElementById('btn-fr');
+  var btnEn = document.getElementById('btn-en');
+
+  function setLang(l){
+    document.body.classList.toggle('lang-fr', l === 'fr');
+    document.body.classList.toggle('lang-en', l === 'en');
+    document.documentElement.lang = l;
+    btnFr.classList.toggle('active', l === 'fr');
+    btnEn.classList.toggle('active', l === 'en');
+    var els = document.querySelectorAll('[data-fr]');
+    for (var i = 0; i < els.length; i++){
+      els[i].textContent = (l === 'fr') ? els[i].getAttribute('data-fr') : els[i].getAttribute('data-en');
+    }
+    try { localStorage.setItem('dawnwalker-guide-lang', l); } catch(e){}
+  }
+
+  btnFr.addEventListener('click', function(){ setLang('fr'); });
+  btnEn.addEventListener('click', function(){ setLang('en'); });
+
+  var saved = 'fr';
+  try { saved = localStorage.getItem('dawnwalker-guide-lang') || 'fr'; } catch(e){}
+  setLang(saved);
+
+  document.getElementById('btn-print').addEventListener('click', function(){ window.print(); });
+
+  var btnTheme = document.getElementById('btn-theme');
+  function setTheme(t){
+    document.body.classList.toggle('day', t === 'day');
+    document.body.classList.toggle('night', t === 'night');
+    btnTheme.textContent = (t === 'night') ? '☀️' : '🌙';
+    try { localStorage.setItem('dawnwalker-guide-theme', t); } catch(e){}
+  }
+  btnTheme.addEventListener('click', function(){
+    setTheme(document.body.classList.contains('night') ? 'day' : 'night');
+  });
+  var savedTheme = 'day';
+  try { savedTheme = localStorage.getItem('dawnwalker-guide-theme') || 'day'; } catch(e){}
+  setTheme(savedTheme);
+
+  /* ---- v2.28 : repère de copie PAR LIGNE ----
+     Les marques copy-done vivent par « ligne » : la ligne (tr) d'un tableau,
+     le bloc d'effet d'une fiche (entre deux titres h3/h4), ou le bloc pre
+     lui-même. Cliquer une cellule d'une autre ligne efface les marques de la
+     ligne précédente ; re-cliquer une cellule marquée retire sa marque ; le
+     bouton flottant « ↩ Annuler » défait la dernière action (pose, retrait,
+     ou restauration de la ligne précédente effacée par erreur). */
+  var copyDoneEls = [];
+  var copyHistory = [];
+  var btnUndo = document.getElementById('btn-undo');
+  (function(){
+    var conts = document.querySelectorAll('.step, .card');
+    for (var cgS = 0; cgS < conts.length; cgS++){
+      var blk = 0;
+      var kids = conts[cgS].children;
+      for (var cgK = 0; cgK < kids.length; cgK++){
+        var ch = kids[cgK];
+        if (ch.tagName === 'H3' || ch.tagName === 'H4'){ blk++; continue; }
+        if (ch.classList.contains('fieldrow')){ ch.setAttribute('data-cg', 'c' + cgS + 'b' + blk); }
+      }
+    }
+  })();
+  function copyGroup(el){
+    if (el.tagName === 'TD') return el.closest('tr');
+    if (el.classList.contains('v')) return el.parentElement.getAttribute('data-cg') || el.parentElement;
+    return el;
+  }
+  function updateUndoBtn(){
+    if (!btnUndo) return;
+    if (copyHistory.length){ btnUndo.removeAttribute('hidden'); }
+    else { btnUndo.setAttribute('hidden', 'hidden'); }
+  }
+  function markCopyDone(el){
+    var g = copyGroup(el);
+    if (el.classList.contains('copy-done')){
+      el.classList.remove('copy-done');
+      var ki = copyDoneEls.indexOf(el);
+      if (ki !== -1) copyDoneEls.splice(ki, 1);
+      copyHistory.push({ type: 'unmark', el: el });
+    } else {
+      var cleared = [];
+      for (var ci = copyDoneEls.length - 1; ci >= 0; ci--){
+        var e2 = copyDoneEls[ci];
+        if (copyGroup(e2) !== g){
+          e2.classList.remove('copy-done');
+          cleared.push(e2);
+          copyDoneEls.splice(ci, 1);
+        }
+      }
+      if (cleared.length) copyHistory.push({ type: 'clear', els: cleared });
+      el.classList.add('copy-done');
+      copyDoneEls.push(el);
+      copyHistory.push({ type: 'mark', el: el });
+    }
+    if (copyHistory.length > 60) copyHistory.shift();
+    updateUndoBtn();
+  }
+  if (btnUndo){
+    btnUndo.addEventListener('click', function(){
+      var a = copyHistory.pop();
+      if (!a){ updateUndoBtn(); return; }
+      if (a.type === 'mark'){
+        a.el.classList.remove('copy-done');
+        var mi = copyDoneEls.indexOf(a.el);
+        if (mi !== -1) copyDoneEls.splice(mi, 1);
+      } else if (a.type === 'unmark'){
+        a.el.classList.add('copy-done');
+        copyDoneEls.push(a.el);
+      } else if (a.type === 'clear'){
+        for (var ri = 0; ri < a.els.length; ri++){
+          a.els[ri].classList.add('copy-done');
+          copyDoneEls.push(a.els[ri]);
+        }
+      }
+      updateUndoBtn();
+    });
+  }
+  var pres = document.querySelectorAll('pre, td.mono, .fieldrow .v');
+  for (var pi = 0; pi < pres.length; pi++){
+    pres[pi].addEventListener('click', function(){
+      var el = this;
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        /* v2.36 — data-copy : si une cellule affiche une valeur + une note
+           complémentaire entre parenthèses, data-copy contient la valeur SEULE :
+           le clic copie data-copy, jamais la note. */
+        navigator.clipboard.writeText(el.getAttribute('data-copy') || el.innerText).then(function(){
+          el.classList.add('copied');
+          setTimeout(function(){ el.classList.remove('copied'); }, 1400);
+          markCopyDone(el);
+        }).catch(function(){});
+      }
+    });
+  }
+
+  /* ---- v2.27 : cartes et étapes repliables ----
+     Chaque .card / .step reçoit un bouton « Déplier / Replier », replié par
+     défaut. L'état est mémorisé dans le navigateur (localStorage) ; le bouton
+     « Tout déplier » de la barre bascule l'ensemble ; l'impression (Ctrl+P ou
+     bouton) affiche toujours le guide complet via beforeprint/afterprint. */
+  var FOLD_KEY = 'dawnwalker-guide-fold';
+  var foldOpen = {};
+  try { foldOpen = JSON.parse(localStorage.getItem(FOLD_KEY) || '{}'); } catch(e){ foldOpen = {}; }
+  var foldBlocks = [].slice.call(document.querySelectorAll('.card, .step'));
+  var btnFold = document.getElementById('btn-fold');
+
+  function refreshFoldBtn(){
+    if (!btnFold) return;
+    var allOpen = foldBlocks.every(function(b){ return !b.classList.contains('collapsed'); });
+    btnFold.setAttribute('data-fr', allOpen ? 'Tout replier' : 'Tout déplier');
+    btnFold.setAttribute('data-en', allOpen ? 'Collapse all' : 'Expand all');
+    btnFold.textContent = document.body.classList.contains('lang-fr') ? btnFold.getAttribute('data-fr') : btnFold.getAttribute('data-en');
+  }
+  function applyFold(b, btn, id, open, save){
+    b.classList.toggle('collapsed', !open);
+    if (btn){
+      var fr = document.body.classList.contains('lang-fr');
+      btn.setAttribute('data-fr', open ? '▾ Replier' : '▸ Déplier');
+      btn.setAttribute('data-en', open ? '▾ Collapse' : '▸ Expand');
+      btn.textContent = fr ? btn.getAttribute('data-fr') : btn.getAttribute('data-en');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if (save){
+      foldOpen[id] = open;
+      try { localStorage.setItem(FOLD_KEY, JSON.stringify(foldOpen)); } catch(e){}
+      refreshFoldBtn();
+    }
+  }
+  for (var fbi = 0; fbi < foldBlocks.length; fbi++){
+    (function(b, id){
+      var btn = document.createElement('button');
+      btn.className = 'card-toggle'; btn.type = 'button';
+      if (b.classList.contains('step')){
+        var h = b.querySelector('h3');
+        if (h){ h.appendChild(btn); } else { b.insertBefore(btn, b.firstChild); }
+      } else {
+        b.insertBefore(btn, b.firstChild);
+      }
+      applyFold(b, btn, id, foldOpen[id] === true, false);
+      btn.addEventListener('click', function(){ applyFold(b, btn, id, b.classList.contains('collapsed'), true); });
+    })(foldBlocks[fbi], 'b' + fbi);
+  }
+  if (btnFold){
+    btnFold.addEventListener('click', function(){
+      var open = !foldBlocks.every(function(b){ return !b.classList.contains('collapsed'); });
+      for (var fj = 0; fj < foldBlocks.length; fj++){
+        applyFold(foldBlocks[fj], null, 'b' + fj, open, false);
+        foldOpen['b' + fj] = open;
+      }
+      try { localStorage.setItem(FOLD_KEY, JSON.stringify(foldOpen)); } catch(e){}
+      refreshFoldBtn();
+    });
+    refreshFoldBtn();
+  }
+  var foldPrintBackup = null;
+  window.addEventListener('beforeprint', function(){
+    foldPrintBackup = foldBlocks.map(function(b){ return !b.classList.contains('collapsed'); });
+    for (var pk = 0; pk < foldBlocks.length; pk++) foldBlocks[pk].classList.remove('collapsed');
+  });
+  window.addEventListener('afterprint', function(){
+    if (!foldPrintBackup) return;
+    for (var pr = 0; pr < foldBlocks.length; pr++) foldBlocks[pr].classList.toggle('collapsed', !foldPrintBackup[pr]);
+    foldPrintBackup = null;
+  });
+
+  var tocLinks = document.querySelectorAll('.toc a');
+  var secNodes = document.querySelectorAll('section.section[id]');
+  function updateToc(){
+    var current = null;
+    for (var si = 0; si < secNodes.length; si++){
+      var s = secNodes[si];
+      if (s.offsetParent === null) continue;
+      if (s.getBoundingClientRect().top <= 160) current = s.id;
+    }
+    for (var ti = 0; ti < tocLinks.length; ti++){
+      tocLinks[ti].classList.toggle('active', tocLinks[ti].getAttribute('href') === '#' + current);
+    }
+  }
+  window.addEventListener('scroll', updateToc, {passive:true});
+  window.addEventListener('load', updateToc);
+  updateToc();
+</script>
+
+<button class="btn" id="btn-undo" data-fr="↩ Annuler la copie" data-en="↩ Undo copy" hidden>↩ Annuler la copie</button>
+</body>
+</html>
