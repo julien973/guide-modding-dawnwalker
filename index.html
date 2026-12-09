@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
@@ -629,6 +630,7 @@
       <li><a href="#s6-fr">Installation & test en jeu</a></li>
       <li><a href="#s7-fr">Annexe — Catalogue des effets GE_</a></li>
       <li><a href="continuation.html">Continuation du tableau — autres effets (page dédiée)</a></li>
+      <li><a href="mythique.html">La version mythique 5aB — le build adapté (page dédiée)</a></li>
     </ol>
   </nav>
 
@@ -816,7 +818,7 @@
       <p class="callout-title">📌 Note technique</p>
       <p>Dans les fichiers internes du jeu, la catégorie des humains/mortels est nommée <strong><code>Untouched</code></strong>. N'utilise jamais de nom inventé comme <code>DamageVsMortals</code>.</p>
     </div>
-    <p>Les <strong>14 effets restants</strong> du catalogue (sang, griffes, charges actives, vie, dégâts mêlée, etc.) ne font pas partie de ce build : leurs lignes d'imports et leurs entrées <code class="inline">CustomEffectParameters</code> sont détaillées sur la page dédiée <a href="continuation.html"><strong>Continuation du tableau</strong></a>.</p>
+    <p>Les <strong>14 effets restants</strong> du catalogue (sang, griffes, charges actives, vie, dégâts mêlée, etc.) ne font pas partie de ce build : leurs lignes d'imports et leurs entrées <code class="inline">CustomEffectParameters</code> sont détaillées sur la page dédiée <a href="continuation.html"><strong>Continuation du tableau</strong></a>. Ce build vise la légendaire <code class="inline">ITM_Weapon_SwordDawnwalker5a</code> ; pour la version mythique <code class="inline">ITM_Weapon_SwordDawnwalker5aB</code>, suis la page dédiée <a href="mythique.html"><strong>La version mythique 5aB</strong></a> (numéros d'imports et Variant différents).</p>
     </div>
   </section>
 
@@ -841,7 +843,7 @@
     <ul>
       <li><strong><code>-a</code></strong> — la clé AES du jeu (publique) qui déchiffre les conteneurs IoStore.</li>
       <li><strong><code>to-legacy --version UE5_5</code></strong> — convertit le format Zen vers le format legacy éditable, pour la version moteur du jeu.</li>
-      <li><strong><code>-f "SwordDawnwalker5a"</code></strong> — filtre sur le nom de l'asset : <strong>indispensable</strong>, sans lui retoc convertirait tout le jeu (plus de 100 Go). Le filtre attrape les deux variantes de l'arme : <code class="inline">ITM_Weapon_SwordDawnwalker5a</code> et <code class="inline">ITM_Weapon_SwordDawnwalker5a_NGP</code> (la version mythique NG+ apparue avec le patch 1.2).</li>
+      <li><strong><code>-f "SwordDawnwalker5a"</code></strong> — filtre sur le nom de l'asset : <strong>indispensable</strong>, sans lui retoc convertirait tout le jeu (plus de 100 Go). Le filtre attrape les deux variantes de l'arme : <code class="inline">ITM_Weapon_SwordDawnwalker5a</code> (légendaire) et <code class="inline">ITM_Weapon_SwordDawnwalker5aB</code> (la version mythique apparue avec le patch 1.2). Le build pour la mythique est détaillé sur la page dédiée <a href="mythique.html">La version mythique 5aB</a>.</li>
       <li>Le dernier argument est le dossier de sortie : retoc y recrée l'arborescence legacy complète (voir « Structure stricte des dossiers » ci-dessous).</li>
     </ul>
     <div class="callout warn">
@@ -1442,8 +1444,9 @@
          · v2.25 continuation déplacée sur une page dédiée (imports + entrées des 14 effets) + section 3 extraction to-legacy & mapping UE4SS + cohérence sections 2/4/5 avec le build 20 entrées (FR/EN)
          · v2.26 étapes 4 et 5 détaillées pour les 16 effets : table de création des structures 6-19 + remplissages explicites C à P (FR/EN)
          · v2.27 cartes et étapes repliables (repliées par défaut, état mémorisé, impression toujours complète) + repère persistant des copies + bouton « Tout déplier » (FR/EN)
-         · v2.28 repère de copie PAR LIGNE : les marques s'effacent au changement de ligne (tr / bloc d'effet / pre), re-clic = retire la marque, bouton flottant « ↩ Annuler » (FR/EN) -->
-    <p>Guide de référence — Modding d'arme · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.28</p>
+         · v2.28 repère de copie PAR LIGNE : les marques s'effacent au changement de ligne (tr / bloc d'effet / pre), re-clic = retire la marque, bouton flottant « ↩ Annuler » (FR/EN)
+         · v2.29 correction de l'identification : la version mythique est ITM_Weapon_SwordDawnwalker5aB (pas _NGP) + page dédiée « La version mythique 5aB » (imports -23 à -54, 21 entrées, correctif OuterIndex) (FR/EN) -->
+    <p>Guide de référence — Modding d'arme · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.29</p>
   </footer>
 </div>
 
@@ -1488,6 +1491,7 @@
       <li><a href="#s6-en">Installation &amp; in-game testing</a></li>
       <li><a href="#s7-en">Appendix — GE_ effects catalogue</a></li>
       <li><a href="continuation.html">Table continuation — further effects (dedicated page)</a></li>
+      <li><a href="mythique.html">The mythic 5aB version — the adapted build (dedicated page)</a></li>
     </ol>
   </nav>
 
@@ -1670,7 +1674,7 @@
       <p class="callout-title">📌 Technical note</p>
       <p>In the game's internal files, the humans/mortals category is named <strong><code>Untouched</code></strong>. Never use an invented name such as <code>DamageVsMortals</code>.</p>
     </div>
-    <p>The <strong>14 remaining effects</strong> of the catalogue (blood, claws, active charges, health, melee damage, etc.) are not part of this build: their import rows and <code class="inline">CustomEffectParameters</code> entries are detailed on the dedicated <a href="continuation.html"><strong>Table continuation</strong></a> page.</p>
+    <p>The <strong>14 remaining effects</strong> of the catalogue (blood, claws, active charges, health, melee damage, etc.) are not part of this build: their import rows and <code class="inline">CustomEffectParameters</code> entries are detailed on the dedicated <a href="continuation.html"><strong>Table continuation</strong></a> page. This build targets the legendary <code class="inline">ITM_Weapon_SwordDawnwalker5a</code>; for the mythic version <code class="inline">ITM_Weapon_SwordDawnwalker5aB</code>, follow the dedicated <a href="mythique.html"><strong>Mythic 5aB version</strong></a> page (different import numbers and Variants).</p>
     </div>
   </section>
 
@@ -1695,7 +1699,7 @@
     <ul>
       <li><strong><code>-a</code></strong> — the game's (public) AES key that decrypts the IoStore containers.</li>
       <li><strong><code>to-legacy --version UE5_5</code></strong> — converts the Zen format into the editable legacy format, for the game's engine version.</li>
-      <li><strong><code>-f "SwordDawnwalker5a"</code></strong> — filter on the asset name: <strong>mandatory</strong>, without it retoc would convert the whole game (over 100 GB). The filter catches both variants of the weapon: <code class="inline">ITM_Weapon_SwordDawnwalker5a</code> and <code class="inline">ITM_Weapon_SwordDawnwalker5a_NGP</code> (the mythic NG+ variant introduced with patch 1.2).</li>
+      <li><strong><code>-f "SwordDawnwalker5a"</code></strong> — filter on the asset name: <strong>mandatory</strong>, without it retoc would convert the whole game (over 100 GB). The filter catches both variants of the weapon: <code class="inline">ITM_Weapon_SwordDawnwalker5a</code> (legendary) and <code class="inline">ITM_Weapon_SwordDawnwalker5aB</code> (the mythic variant introduced with patch 1.2). The build for the mythic version is detailed on the dedicated <a href="mythique.html">Mythic 5aB version</a> page.</li>
       <li>The last argument is the output folder: retoc recreates the full legacy tree there (see “Strict folder structure” below).</li>
     </ul>
     <div class="callout warn">
@@ -2289,7 +2293,7 @@
   </section>
 
   <footer class="site">
-    <p>Reference guide — Weapon modding · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.28</p>
+    <p>Reference guide — Weapon modding · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.29</p>
   </footer>
 </div>
 
