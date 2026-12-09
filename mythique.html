@@ -608,6 +608,7 @@
     <ul class="checklist">
       <li>Sauvegarder <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> + son <code class="mono">.uexp</code>.</li>
       <li>Ajouter les 32 lignes d'imports du <a href="#m3-fr">tableau corrigé</a> (lignes -23 à -54), puis fermer/rouvrir.</li>
+      <li>Booster la Value des 5 entrées d'origine (index 0 à 4) : +50 %, +50 %, +38 %, +38 %, −80 %.</li>
       <li>Créer les structures 5 à 20 dans <code class="inline">CustomEffectParameters</code>, puis remplir les 16 blocs (Effect + Value).</li>
       <li>Contrôler : l'arbre affiche <code class="mono">CustomEffectParameters (21)</code>, chaque nœud 5-20 à <code class="mono">(2)</code> enfants.</li>
       <li>Compiler avec <code class="inline">retoc to-zen</code>, suffixe <code class="mono">_P</code>, copier les 3 fichiers dans <code class="mono">~mods</code>, tester.</li>
@@ -667,17 +668,17 @@
   <section class="section" id="m2-fr">
     <h2><span class="num">2</span> Tableau récapitulatif des statistiques (21 entrées)</h2>
     <div class="card">
-    <p>Le build <strong>conserve les 5 effets d'origine</strong> (index 0 à 4) et <strong>ajoute les 16 effets du guide principal</strong> (index 5 à 20). L'arbre final doit indiquer <code class="mono">CustomEffectParameters (21)</code> :</p>
+    <p>Le build <strong>conserve les 5 effets d'origine en boostant leurs valeurs</strong> (index 0 à 4, comme sur la légendaire) et <strong>ajoute les 16 effets du guide principal</strong> (index 5 à 20). L'arbre final doit indiquer <code class="mono">CustomEffectParameters (21)</code> :</p>
     <table>
       <thead>
         <tr><th>Index</th><th>Statistique visée</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">0</td><td>Dégâts contre les surnaturels (Corrupted) ≈ +21 % <span style="color:var(--muted);font-size:.8rem">(origine)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono">0.096</td></tr>
-        <tr><td class="mono">1</td><td>Régénération active des charges de focus ≈ +21 % <span style="color:var(--muted);font-size:.8rem">(origine)</span></td><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td class="mono">-2</td><td class="mono">0.096</td></tr>
-        <tr><td class="mono">2</td><td>Chances de critique en mêlée ≈ +13 % <span style="color:var(--muted);font-size:.8rem">(origine)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-3</td><td class="mono">0.06</td></tr>
-        <tr><td class="mono">3</td><td>Dégâts des critiques d’épée ≈ +20 % <span style="color:var(--muted);font-size:.8rem">(origine)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-4</td><td class="mono">0.09</td></tr>
-        <tr><td class="mono">4</td><td>Recharge des compétences d’épée ≈ −13 % <span style="color:var(--muted);font-size:.8rem">(origine)</span></td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-5</td><td class="mono">-0.06</td></tr>
+        <tr><td class="mono">0</td><td>Dégâts contre les surnaturels (Corrupted) ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr><td class="mono">1</td><td>Régénération active des charges de focus ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td class="mono">-2</td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr><td class="mono">2</td><td>Chances de critique en mêlée ≈ +38 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-3</td><td class="mono"><strong>0.173</strong></td></tr>
+        <tr><td class="mono">3</td><td>Dégâts des critiques d’épée ≈ +38 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-4</td><td class="mono"><strong>0.173</strong></td></tr>
+        <tr><td class="mono">4</td><td>Recharge des compétences d’épée ≈ −80 % <span style="color:var(--muted);font-size:.8rem">(modifiée)</span></td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-5</td><td class="mono"><strong>-0.364</strong></td></tr>
         <tr class="highlight"><td class="mono">5</td><td><strong>Damage vs Mortels +90 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-24</span></td><td class="mono"><strong>0.409</strong></td></tr>
         <tr class="highlight"><td class="mono">6</td><td><strong>Damage vs Animals +90 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-26</span></td><td class="mono"><strong>0.409</strong></td></tr>
         <tr class="highlight"><td class="mono">7</td><td><strong>Vol de vie +50 %</strong></td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono"><span class="pill new">-28</span></td><td class="mono"><strong>0.227</strong></td></tr>
@@ -816,6 +817,23 @@
 
     <div class="step">
       <h3><span class="stepnum">5</span> Remplissage des champs enfants</h3>
+      <p>Deux phases : d'abord <strong>booster la Value des 5 entrées d'origine</strong> (leur Effect est déjà rempli), puis remplir les 16 nouvelles entrées.</p>
+      <h3 style="font-size:1rem">Phase 1 · Booster les 5 entrées d'origine (index 0 à 4)</h3>
+      <p>Pour chaque index, sélectionner le nœud <code class="mono">N (2)</code> dans l'arbre, cliquer la propriété <code class="mono">Value</code> et remplacer sa valeur :</p>
+      <table>
+        <thead>
+          <tr><th>Index</th><th>Statistique</th><th>Value d'origine</th><th>Nouvelle Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">0</td><td>Dégâts contre les surnaturels (Corrupted)</td><td class="mono">0.096</td><td class="mono" data-copy="0.227"><strong>0.227</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +50 %)</span></td></tr>
+          <tr><td class="mono">1</td><td>Régénération active des charges de focus</td><td class="mono">0.096</td><td class="mono" data-copy="0.227"><strong>0.227</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +50 %)</span></td></tr>
+          <tr><td class="mono">2</td><td>Chances de critique en mêlée</td><td class="mono">0.06</td><td class="mono" data-copy="0.173"><strong>0.173</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +38 %)</span></td></tr>
+          <tr><td class="mono">3</td><td>Dégâts des critiques d’épée</td><td class="mono">0.09</td><td class="mono" data-copy="0.173"><strong>0.173</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +38 %)</span></td></tr>
+          <tr><td class="mono">4</td><td>Recharge des compétences d’épée</td><td class="mono">-0.06</td><td class="mono" data-copy="-0.364"><strong>-0.364</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ −80 %)</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée après chaque remplacement.</p>
+      <h3 style="font-size:1rem">Phase 2 · Les 16 nouvelles entrées (index 5 à 20)</h3>
       <p>Pour <strong>chaque</strong> index créé, sélectionner le nœud <code class="mono">N (0)</code> puis remplir les deux propriétés enfants (Effect puis Value) :</p>
       <h3 style="font-size:1rem">A. Remplir l’index 5 (Untouched)</h3>
       <p>Sélectionner <code class="mono">5 (0)</code> dans l’arbre de gauche, puis remplir les deux propriétés :</p>
@@ -1085,7 +1103,7 @@
   </section>
 
   <footer>
-    <p>Page dédiée · Version mythique 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.34</p>
+    <p>Page dédiée · Version mythique 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.35</p>
   </footer>
 </div>
 
@@ -1110,6 +1128,7 @@
     <ul class="checklist">
       <li>Back up <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> + its <code class="mono">.uexp</code>.</li>
       <li>Add the 32 import rows from the <a href="#m3-en">corrected table</a> (rows -23 to -54), then close/reopen.</li>
+      <li>Boost the Value of the 5 native entries (index 0 to 4): +50 %, +50 %, +38 %, +38 %, −80 %.</li>
       <li>Create structures 5 to 20 in <code class="inline">CustomEffectParameters</code>, then fill the 16 blocks (Effect + Value).</li>
       <li>Check: the tree shows <code class="mono">CustomEffectParameters (21)</code>, each node 5-20 with <code class="mono">(2)</code> children.</li>
       <li>Compile with <code class="inline">retoc to-zen</code>, <code class="mono">_P</code> suffix, copy the 3 files into <code class="mono">~mods</code>, test.</li>
@@ -1169,17 +1188,17 @@
   <section class="section" id="m2-en">
     <h2><span class="num">2</span> Statistics summary table (21 entries)</h2>
     <div class="card">
-    <p>The build <strong>keeps the 5 native effects</strong> (index 0 to 4) and <strong>adds the main guide's 16 effects</strong> (index 5 to 20). The final tree must show <code class="mono">CustomEffectParameters (21)</code>:</p>
+    <p>The build <strong>keeps the 5 native effects while boosting their values</strong> (index 0 to 4, same as on the legendary sword) and <strong>adds the main guide's 16 effects</strong> (index 5 to 20). The final tree must show <code class="mono">CustomEffectParameters (21)</code>:</p>
     <table>
       <thead>
         <tr><th>Index</th><th>Target stat</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
       </thead>
       <tbody>
-        <tr><td class="mono">0</td><td>Damage vs Corrupted (supernatural) ≈ +21 % <span style="color:var(--muted);font-size:.8rem">(native)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono">0.096</td></tr>
-        <tr><td class="mono">1</td><td>Active focus charge regen ≈ +21 % <span style="color:var(--muted);font-size:.8rem">(native)</span></td><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td class="mono">-2</td><td class="mono">0.096</td></tr>
-        <tr><td class="mono">2</td><td>Melee critical hit chance ≈ +13 % <span style="color:var(--muted);font-size:.8rem">(native)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-3</td><td class="mono">0.06</td></tr>
-        <tr><td class="mono">3</td><td>Sword critical damage ≈ +20 % <span style="color:var(--muted);font-size:.8rem">(native)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-4</td><td class="mono">0.09</td></tr>
-        <tr><td class="mono">4</td><td>Sword skill cooldown ≈ −13 % <span style="color:var(--muted);font-size:.8rem">(native)</span></td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-5</td><td class="mono">-0.06</td></tr>
+        <tr><td class="mono">0</td><td>Damage vs Corrupted (supernatural) ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(boosted)</span></td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr><td class="mono">1</td><td>Active focus charge regen ≈ +50 % <span style="color:var(--muted);font-size:.8rem">(boosted)</span></td><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td class="mono">-2</td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr><td class="mono">2</td><td>Melee critical hit chance ≈ +38 % <span style="color:var(--muted);font-size:.8rem">(boosted)</span></td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-3</td><td class="mono"><strong>0.173</strong></td></tr>
+        <tr><td class="mono">3</td><td>Sword critical damage ≈ +38 % <span style="color:var(--muted);font-size:.8rem">(boosted)</span></td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-4</td><td class="mono"><strong>0.173</strong></td></tr>
+        <tr><td class="mono">4</td><td>Sword skill cooldown ≈ −80 % <span style="color:var(--muted);font-size:.8rem">(boosted)</span></td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-5</td><td class="mono"><strong>-0.364</strong></td></tr>
         <tr class="highlight"><td class="mono">5</td><td><strong>Damage vs Mortals +90 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-24</span></td><td class="mono"><strong>0.409</strong></td></tr>
         <tr class="highlight"><td class="mono">6</td><td><strong>Damage vs Animals +90 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-26</span></td><td class="mono"><strong>0.409</strong></td></tr>
         <tr class="highlight"><td class="mono">7</td><td><strong>Lifesteal +50 %</strong></td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono"><span class="pill new">-28</span></td><td class="mono"><strong>0.227</strong></td></tr>
@@ -1318,6 +1337,23 @@
 
     <div class="step">
       <h3><span class="stepnum">5</span> Filling the child fields</h3>
+      <p>Two phases: first <strong>boost the Value of the 5 native entries</strong> (their Effect is already filled), then fill the 16 new entries.</p>
+      <h3 style="font-size:1rem">Phase 1 · Boost the 5 native entries (index 0 to 4)</h3>
+      <p>For each index, select the <code class="mono">N (2)</code> node in the tree, click the <code class="mono">Value</code> property and replace its value:</p>
+      <table>
+        <thead>
+          <tr><th>Index</th><th>Stat</th><th>Native Value</th><th>New Value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">0</td><td>Damage vs Corrupted (supernatural)</td><td class="mono">0.096</td><td class="mono" data-copy="0.227"><strong>0.227</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +50 %)</span></td></tr>
+          <tr><td class="mono">1</td><td>Active focus charge regen</td><td class="mono">0.096</td><td class="mono" data-copy="0.227"><strong>0.227</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +50 %)</span></td></tr>
+          <tr><td class="mono">2</td><td>Melee critical hit chance</td><td class="mono">0.06</td><td class="mono" data-copy="0.173"><strong>0.173</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +38 %)</span></td></tr>
+          <tr><td class="mono">3</td><td>Sword critical damage</td><td class="mono">0.09</td><td class="mono" data-copy="0.173"><strong>0.173</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ +38 %)</span></td></tr>
+          <tr><td class="mono">4</td><td>Sword skill cooldown</td><td class="mono">-0.06</td><td class="mono" data-copy="-0.364"><strong>-0.364</strong> <span style="font-size:.8rem;color:var(--muted)">(≈ −80 %)</span></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter after each replacement.</p>
+      <h3 style="font-size:1rem">Phase 2 · The 16 new entries (index 5 to 20)</h3>
       <p>For <strong>each</strong> created index, select the <code class="mono">N (0)</code> node then fill the two child properties (Effect then Value):</p>
       <h3 style="font-size:1rem">A. Fill in index 5 (Untouched)</h3>
       <p>Select <code class="mono">5 (0)</code> in the left-hand tree, then fill in both properties:</p>
@@ -1587,7 +1623,7 @@
   </section>
 
   <footer>
-    <p>Dedicated page · Mythic 5aB version · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.34</p>
+    <p>Dedicated page · Mythic 5aB version · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.35</p>
   </footer>
 </div>
 
@@ -1715,7 +1751,7 @@
     pres[pi].addEventListener('click', function(){
       var el = this;
       if (navigator.clipboard && navigator.clipboard.writeText){
-        /* v2.34 — data-copy : si une cellule affiche une valeur + une note
+        /* v2.35 — data-copy : si une cellule affiche une valeur + une note
            complémentaire entre parenthèses, data-copy contient la valeur SEULE :
            le clic copie data-copy, jamais la note. */
         navigator.clipboard.writeText(el.getAttribute('data-copy') || el.innerText).then(function(){
