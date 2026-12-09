@@ -606,7 +606,7 @@
     <h2 style="font-size:1.05rem">⏱ En 30 secondes</h2>
     <ul class="checklist">
       <li>Sauvegarder <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> + son <code class="mono">.uexp</code>.</li>
-      <li>Vérifier les dégâts natifs : <code class="mono">Weapon_Damage_Min</code>/<code class="mono">Max</code> = 84-120, rien à modifier.</li>
+      <li>Passer les dégâts à 90-130 : <code class="mono">Weapon_Damage_Min</code>/<code class="mono">Max</code> = 90-130, champs <code class="mono">_NGP</code> = 100-140.</li>
 <li>Passer le type d'arme de <strong>Great</strong> à <strong>Short</strong> (<code class="mono">EItemWeaponSubtype</code> sous <code class="mono">Value2</code>) : cadence très rapide, taille et apparence inchangées.</li>
       <li>Ajouter les 34 lignes d'imports du <a href="#m3-fr">tableau corrigé</a> (lignes -23 à -56), puis fermer/rouvrir.</li>
       <li>Booster la Value des 5 entrées d'origine (index 0 à 4) : +84 %, +84 %, +53 %, +79 %, −80 %.</li>
@@ -632,7 +632,7 @@
   <section class="section" id="m1-fr">
     <h2><span class="num">1</span> Vue d'ensemble : la 5aB et sa mécanique</h2>
     <div class="card">
-    <p>La 5aB est la version mythique de l'épée : <code class="mono">ItemId = SwordDawnwalker5aB</code>, type <strong>Great</strong> natif (ce build le passe en <strong>Short</strong>), dégâts 84-120. Elle vit dans le même dossier que la légendaire (<code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\</code>) et se modifie exactement de la même façon. Ce qui change, ce sont <strong>les numéros</strong> :</p>
+    <p>La 5aB est la version mythique de l'épée : <code class="mono">ItemId = SwordDawnwalker5aB</code>, type <strong>Great</strong> natif (ce build le passe en <strong>Short</strong>), dégâts natifs 84-120 portés à 90-130. Elle vit dans le même dossier que la légendaire (<code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\</code>) et se modifie exactement de la même façon. Ce qui change, ce sont <strong>les numéros</strong> :</p>
     <ul>
       <li><strong>22 imports d'origine</strong> contre 19 à la légendaire (les packages <code class="mono">ST_Content_Items</code> et <code class="mono">/Script/DogwoodInventory</code> en plus) : toutes les lignes ajoutées glissent donc de 3 crans (elles commencent à -23, pas à -20).</li>
       <li><strong>5 effets d'origine différents</strong>, dont un que la légendaire n'a pas (la régénération active des charges de focus).</li>
@@ -670,7 +670,7 @@
     <h2><span class="num">2</span> Tableau récapitulatif des statistiques (22 entrées)</h2>
     <div class="card">
     <p>Le build <strong>conserve les 5 effets d'origine en boostant leurs valeurs</strong> (index 0 à 4, comme sur la légendaire) et <strong>ajoute les 16 effets du guide principal plus le focus au blocage</strong> (index 5 à 21). L'arbre final doit indiquer <code class="mono">CustomEffectParameters (22)</code> :</p>
-<p style="font-size:.85rem;color:var(--muted)">→ Logique des valeurs (l'Éveil) : les 5 bénédictions natives s'éveillent ×4 leur valeur dormante (21→84, 21→84, 13→53, 20→79, signature −80 %) ; les grâces ajoutées par le saint coulent à ×3 la lueur fondatrice (+63 %) ; les rendus sont doublés (+100 %) ; les fardeaux divisés par deux (−50 %). La bénédiction fondatrice éveillée pèse 84, comme le plancher de dégâts natifs de la lame.</p>
+<p style="font-size:.85rem;color:var(--muted)">→ Logique des valeurs (l'Éveil) : les 5 bénédictions natives s'éveillent ×4 leur valeur dormante (21→84, 21→84, 13→53, 20→79, signature −80 %) ; les grâces ajoutées par le saint coulent à ×3 la lueur fondatrice (+63 %) ; les rendus sont doublés (+100 %) ; les fardeaux divisés par deux (−50 %). La bénédiction fondatrice éveillée pèse 84, et le tranchant est porté à 90-130 pour ne jamais peser moins que sa bénédiction.</p>
     <table>
       <thead>
         <tr><th>Index</th><th>Statistique visée</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
@@ -767,17 +767,17 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">2</span> Dégâts de base : natifs 84-120 (à conserver)</h3>
-      <p>Quatre propriétés pilotent les dégâts de l'arme : <code class="mono">Weapon_Damage_Min</code>, <code class="mono">Weapon_Damage_Max</code>, <code class="mono">Weapon_Damage_Min_NGP</code> et <code class="mono">Weapon_Damage_Max_NGP</code>, toutes en <code class="inline">FloatProperty</code>. Les deux propriétés <code class="mono">_NGP</code> s'appliquent en New Game Plus. Ce build ne modifie <strong>pas</strong> les dégâts : la 5aB conserve ses valeurs natives, <strong>84-120</strong>. Ouvre la propriété <code class="mono">Value</code> de l'arme et vérifie :</p>
+      <h3><span class="stepnum">2</span> Dégâts de base : natifs 84-120, portés à 90-130</h3>
+      <p>Quatre propriétés pilotent les dégâts de l'arme : <code class="mono">Weapon_Damage_Min</code>, <code class="mono">Weapon_Damage_Max</code>, <code class="mono">Weapon_Damage_Min_NGP</code> et <code class="mono">Weapon_Damage_Max_NGP</code>, toutes en <code class="inline">FloatProperty</code>. Les deux propriétés <code class="mono">_NGP</code> s'appliquent en New Game Plus. Ce build relève les dégâts au-dessus du natif : la 5aB passe de <strong>84-120</strong> (natifs) à <strong>90-130</strong>, et les champs <code class="mono">_NGP</code> passent à <strong>100-140</strong>. Ouvre la propriété <code class="mono">Value</code> de l'arme et entre :</p>
       <table>
         <thead>
-          <tr><th>Propriété</th><th>Type</th><th>Valeur native</th></tr>
+          <tr><th>Propriété</th><th>Type</th><th>Valeur à entrer</th></tr>
         </thead>
         <tbody>
-          <tr><td class="mono">Weapon_Damage_Min</td><td class="mono">FloatProperty</td><td class="mono" data-copy="84"><strong>84</strong></td></tr>
-          <tr><td class="mono">Weapon_Damage_Max</td><td class="mono">FloatProperty</td><td class="mono" data-copy="120"><strong>120</strong></td></tr>
-          <tr><td class="mono">Weapon_Damage_Min_NGP</td><td class="mono">FloatProperty</td><td class="mono">à relever sur ton fichier</td></tr>
-          <tr><td class="mono">Weapon_Damage_Max_NGP</td><td class="mono">FloatProperty</td><td class="mono">à relever sur ton fichier</td></tr>
+          <tr><td class="mono">Weapon_Damage_Min</td><td class="mono">FloatProperty</td><td class="mono" data-copy="90"><strong>90</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Max</td><td class="mono">FloatProperty</td><td class="mono" data-copy="130"><strong>130</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Min_NGP</td><td class="mono">FloatProperty</td><td class="mono" data-copy="100"><strong>100</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Max_NGP</td><td class="mono">FloatProperty</td><td class="mono" data-copy="140"><strong>140</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Pourquoi vérifier sans rien modifier : ces valeurs servent de point de retour si un jour tu changes les dégâts, et leur présence confirme que tu es sur le bon asset (la 5aB, pas la légendaire). Relève aussi tes valeurs <code class="mono">_NGP</code> natives : elles ne sont pas documentées ici, ne les invente jamais à partir de celles de la légendaire (100-130), chaque arme a les siennes. Ne rien saisir à cette étape, referme la propriété.</p>
@@ -1148,7 +1148,7 @@
   </section>
 
   <footer>
-    <p>Page dédiée · Version mythique 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.41</p>
+    <p>Page dédiée · Version mythique 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.42</p>
   </footer>
 </div>
 
@@ -1172,7 +1172,7 @@
     <h2 style="font-size:1.05rem">⏱ In 30 seconds</h2>
     <ul class="checklist">
       <li>Back up <code class="mono">ITM_Weapon_SwordDawnwalker5aB.uasset</code> + its <code class="mono">.uexp</code>.</li>
-      <li>Check the native damage: <code class="mono">Weapon_Damage_Min</code>/<code class="mono">Max</code> = 84-120, nothing to change.</li>
+      <li>Raise the damage to 90-130: <code class="mono">Weapon_Damage_Min</code>/<code class="mono">Max</code> = 90-130, <code class="mono">_NGP</code> fields = 100-140.</li>
 <li>Switch the weapon type from <strong>Great</strong> to <strong>Short</strong> (<code class="mono">EItemWeaponSubtype</code> under <code class="mono">Value2</code>): very fast cadence, size and appearance unchanged.</li>
       <li>Add the 34 import rows from the <a href="#m3-en">corrected table</a> (rows -23 to -56), then close/reopen.</li>
       <li>Boost the Value of the 5 native entries (index 0 to 4): +84 %, +84 %, +53 %, +79 %, −80 %.</li>
@@ -1198,7 +1198,7 @@
   <section class="section" id="m1-en">
     <h2><span class="num">1</span> Overview: the 5aB and its mechanics</h2>
     <div class="card">
-    <p>The 5aB is the mythic version of the sword: <code class="mono">ItemId = SwordDawnwalker5aB</code>, type <strong>Great</strong> native (this build switches it to <strong>Short</strong>), damage 84-120. It lives in the same folder as the legendary one (<code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\</code>) and is modified exactly the same way. What changes is <strong>the numbers</strong>:</p>
+    <p>The 5aB is the mythic version of the sword: <code class="mono">ItemId = SwordDawnwalker5aB</code>, type <strong>Great</strong> native (this build switches it to <strong>Short</strong>), native damage 84-120 raised to 90-130. It lives in the same folder as the legendary one (<code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\</code>) and is modified exactly the same way. What changes is <strong>the numbers</strong>:</p>
     <ul>
       <li><strong>22 native imports</strong> versus 19 on the legendary sword (the extra <code class="mono">ST_Content_Items</code> and <code class="mono">/Script/DogwoodInventory</code> packages): every added row therefore slides by 3 (they start at -23, not -20).</li>
       <li><strong>5 different native effects</strong>, including one the legendary sword does not have (active focus charge regen).</li>
@@ -1236,7 +1236,7 @@
     <h2><span class="num">2</span> Statistics summary table (22 entries)</h2>
     <div class="card">
     <p>The build <strong>keeps the 5 native effects while boosting their values</strong> (index 0 to 4, same as on the legendary sword) and <strong>adds the main guide's 16 effects plus block focus regen</strong> (index 5 to 21). The final tree must show <code class="mono">CustomEffectParameters (22)</code>:</p>
-<p style="font-size:.85rem;color:var(--muted)">→ Value logic (the Awakening): the 5 native blessings awaken ×4 their dormant value (21→84, 21→84, 13→53, 20→79, signature −80 %); the saint's added graces flow at ×3 the founding glow (+63 %); returns are doubled (+100 %); burdens are halved (−50 %). The fully awakened founding blessing weighs 84, the same number as the blade's native damage floor.</p>
+<p style="font-size:.85rem;color:var(--muted)">→ Value logic (the Awakening): the 5 native blessings awaken ×4 their dormant value (21→84, 21→84, 13→53, 20→79, signature −80 %); the saint's added graces flow at ×3 the founding glow (+63 %); returns are doubled (+100 %); burdens are halved (−50 %). The fully awakened founding blessing weighs 84, and the edge is lifted to 90-130 so the blade never weighs less than its blessing.</p>
     <table>
       <thead>
         <tr><th>Index</th><th>Target stat</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
@@ -1333,17 +1333,17 @@
     </div>
 
     <div class="step">
-      <h3><span class="stepnum">2</span> Base damage: native 84-120 (to keep)</h3>
-      <p>Four properties drive the weapon's damage: <code class="mono">Weapon_Damage_Min</code>, <code class="mono">Weapon_Damage_Max</code>, <code class="mono">Weapon_Damage_Min_NGP</code> and <code class="mono">Weapon_Damage_Max_NGP</code>, all <code class="inline">FloatProperty</code>. The two <code class="mono">_NGP</code> properties apply in New Game Plus. This build does <strong>not</strong> modify damage: the 5aB keeps its native values, <strong>84-120</strong>. Open the weapon's <code class="mono">Value</code> property and check:</p>
+      <h3><span class="stepnum">2</span> Base damage: native 84-120, raised to 90-130</h3>
+      <p>Four properties drive the weapon's damage: <code class="mono">Weapon_Damage_Min</code>, <code class="mono">Weapon_Damage_Max</code>, <code class="mono">Weapon_Damage_Min_NGP</code> and <code class="mono">Weapon_Damage_Max_NGP</code>, all <code class="inline">FloatProperty</code>. The two <code class="mono">_NGP</code> properties apply in New Game Plus. This build raises the damage above native: the 5aB goes from <strong>84-120</strong> (native) to <strong>90-130</strong>, and the <code class="mono">_NGP</code> fields go to <strong>100-140</strong>. Open the weapon's <code class="mono">Value</code> property and enter:</p>
       <table>
         <thead>
-          <tr><th>Property</th><th>Type</th><th>Native value</th></tr>
+          <tr><th>Property</th><th>Type</th><th>Value to enter</th></tr>
         </thead>
         <tbody>
-          <tr><td class="mono">Weapon_Damage_Min</td><td class="mono">FloatProperty</td><td class="mono" data-copy="84"><strong>84</strong></td></tr>
-          <tr><td class="mono">Weapon_Damage_Max</td><td class="mono">FloatProperty</td><td class="mono" data-copy="120"><strong>120</strong></td></tr>
-          <tr><td class="mono">Weapon_Damage_Min_NGP</td><td class="mono">FloatProperty</td><td class="mono">to note from your file</td></tr>
-          <tr><td class="mono">Weapon_Damage_Max_NGP</td><td class="mono">FloatProperty</td><td class="mono">to note from your file</td></tr>
+          <tr><td class="mono">Weapon_Damage_Min</td><td class="mono">FloatProperty</td><td class="mono" data-copy="90"><strong>90</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Max</td><td class="mono">FloatProperty</td><td class="mono" data-copy="130"><strong>130</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Min_NGP</td><td class="mono">FloatProperty</td><td class="mono" data-copy="100"><strong>100</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Max_NGP</td><td class="mono">FloatProperty</td><td class="mono" data-copy="140"><strong>140</strong></td></tr>
         </tbody>
       </table>
       <p style="font-size:.85rem;color:var(--muted)">→ Why check without changing anything: these values are your return point if you ever change the damage, and their presence confirms you are on the right asset (the 5aB, not the legendary). Also note your native <code class="mono">_NGP</code> values: they are not documented here, never guess them from the legendary's (100-130), each weapon has its own. Nothing to enter in this step, close the property.</p>
@@ -1714,7 +1714,7 @@
   </section>
 
   <footer>
-    <p>Dedicated page · Mythic 5aB version · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.41</p>
+    <p>Dedicated page · Mythic 5aB version · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.42</p>
   </footer>
 </div>
 
