@@ -1142,7 +1142,20 @@
   <section class="section" id="m5-fr">
     <h2><span class="num">5</span> Compilation avec retoc (format Zen)</h2>
     <div class="card">
-    <p>Le dossier de travail doit reproduire l'arborescence interne du jeu avec <strong>uniquement</strong> la 5aB modifiée : <code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\ITM_Weapon_SwordDawnwalker5aB.uasset</code> + son <code class="mono">.uexp</code>. Ne pas mélanger avec la légendaire : un mod propre ne contient que l'asset visé. Ouvrir <code class="inline">cmd.exe</code> dans le dossier de <code class="inline">retoc.exe</code> et exécuter, sur <strong>une seule ligne continue</strong> :</p>
+    <p>Le dossier de travail doit reproduire l'arborescence interne du jeu avec <strong>uniquement</strong> la 5aB modifiée : <code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\ITM_Weapon_SwordDawnwalker5aB.uasset</code> + son <code class="mono">.uexp</code>. Ne pas mélanger avec la légendaire : un mod propre ne contient que l'asset visé. Ouvrir <code class="inline">cmd.exe</code> dans le dossier de <code class="inline">retoc.exe</code>. La commande, morceau par morceau :</p>
+    <table>
+      <thead>
+        <tr><th>#</th><th>À taper</th><th>Rôle</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">1</td><td class="mono">.\retoc.exe</td><td>Appeler retoc depuis son dossier</td></tr>
+        <tr><td class="mono">2</td><td class="mono">to-zen</td><td>Mode réempaquetage vers le format IoStore / Zen du jeu</td></tr>
+        <tr><td class="mono">3</td><td class="mono">--version UE5_5</td><td>Cibler Unreal Engine 5.5</td></tr>
+        <tr><td class="mono">4</td><td class="mono">"D:\Downloads\dossier_mod_5aB"</td><td>Dossier source contenant l'arborescence du mod <span style="color:var(--muted);font-size:.8rem">(adapte le chemin à ton arborescence réelle)</span></td></tr>
+        <tr><td class="mono">5</td><td class="mono">"SwordDawnwalker5aB_OP_P.utoc"</td><td>Nom du conteneur de sortie</td></tr>
+      </tbody>
+    </table>
+    <p>Commande complète, sur <strong>une seule ligne continue</strong> :</p>
     <pre><code class="cmd">.\retoc.exe to-zen --version UE5_5 "D:\Downloads\dossier_mod_5aB" "SwordDawnwalker5aB_OP_P.utoc"</code></pre>
     <div class="callout warn">
       <p class="callout-title">⚠️ Remarque</p>
@@ -1150,12 +1163,16 @@
     </div>
     <h3>Contrôle des fichiers de sortie</h3>
     <p><code class="inline">retoc</code> génère trois fichiers :</p>
-    <ul class="checklist">
-      <li><code class="mono">SwordDawnwalker5aB_OP_P.utoc</code></li>
-      <li><code class="mono">SwordDawnwalker5aB_OP_P.ucas</code></li>
-      <li><code class="mono">SwordDawnwalker5aB_OP_P.pak</code></li>
-    </ul>
-    <p>Vérifier que les trois fichiers ont une taille <strong>supérieure à 0 Ko</strong>.</p>
+    <table>
+      <thead>
+        <tr><th>Fichier généré</th><th>Rôle</th><th>Contrôle</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">SwordDawnwalker5aB_OP_P.utoc</td><td>Table des matières du conteneur : elle indique au jeu où trouver chaque asset</td><td class="mono">Taille &gt; 0 Ko</td></tr>
+        <tr><td class="mono">SwordDawnwalker5aB_OP_P.ucas</td><td>Données des assets : le contenu binaire modifié</td><td class="mono">Taille &gt; 0 Ko</td></tr>
+        <tr><td class="mono">SwordDawnwalker5aB_OP_P.pak</td><td>Conteneur Pak généré par retoc</td><td class="mono">Taille &gt; 0 Ko</td></tr>
+      </tbody>
+    </table>
     </div>
   </section>
 
@@ -1181,7 +1198,7 @@
   </section>
 
   <footer>
-    <p>Page dédiée · Version mythique 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.30</p>
+    <p>Page dédiée · Version mythique 5aB · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.31</p>
   </footer>
 </div>
 
@@ -1740,7 +1757,20 @@
   <section class="section" id="m5-en">
     <h2><span class="num">5</span> Compilation with retoc (Zen format)</h2>
     <div class="card">
-    <p>The working folder must mirror the game's internal tree with <strong>only</strong> the modified 5aB: <code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\ITM_Weapon_SwordDawnwalker5aB.uasset</code> + its <code class="mono">.uexp</code>. Do not mix with the legendary sword: a clean mod contains only the targeted asset. Open <code class="inline">cmd.exe</code> in the <code class="inline">retoc.exe</code> folder and run, on <strong>a single continuous line</strong>:</p>
+    <p>The working folder must mirror the game's internal tree with <strong>only</strong> the modified 5aB: <code class="mono">Dawnwalker\Content\_Dawnwalker\Inventory\Items\ITM_Weapon_SwordDawnwalker5aB.uasset</code> + its <code class="mono">.uexp</code>. Do not mix with the legendary sword: a clean mod contains only the targeted asset. Open <code class="inline">cmd.exe</code> in the <code class="inline">retoc.exe</code> folder. The command, piece by piece:</p>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Type</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">1</td><td class="mono">.\retoc.exe</td><td>Call retoc from its folder</td></tr>
+        <tr><td class="mono">2</td><td class="mono">to-zen</td><td>Repacking mode into the game's IoStore / Zen format</td></tr>
+        <tr><td class="mono">3</td><td class="mono">--version UE5_5</td><td>Target Unreal Engine 5.5</td></tr>
+        <tr><td class="mono">4</td><td class="mono">"D:\Downloads\dossier_mod_5aB"</td><td>Source folder containing the mod's tree <span style="color:var(--muted);font-size:.8rem">(adapt the path to your real tree)</span></td></tr>
+        <tr><td class="mono">5</td><td class="mono">"SwordDawnwalker5aB_OP_P.utoc"</td><td>Output container name</td></tr>
+      </tbody>
+    </table>
+    <p>Full command, on <strong>a single continuous line</strong>:</p>
     <pre><code class="cmd">.\retoc.exe to-zen --version UE5_5 "D:\Downloads\dossier_mod_5aB" "SwordDawnwalker5aB_OP_P.utoc"</code></pre>
     <div class="callout warn">
       <p class="callout-title">⚠️ Note</p>
@@ -1748,12 +1778,16 @@
     </div>
     <h3>Output files check</h3>
     <p><code class="inline">retoc</code> generates three files:</p>
-    <ul class="checklist">
-      <li><code class="mono">SwordDawnwalker5aB_OP_P.utoc</code></li>
-      <li><code class="mono">SwordDawnwalker5aB_OP_P.ucas</code></li>
-      <li><code class="mono">SwordDawnwalker5aB_OP_P.pak</code></li>
-    </ul>
-    <p>Check that all three files are <strong>larger than 0 KB</strong>.</p>
+    <table>
+      <thead>
+        <tr><th>Generated file</th><th>Role</th><th>Check</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">SwordDawnwalker5aB_OP_P.utoc</td><td>Container's table of contents: tells the game where to find each asset</td><td class="mono">Size &gt; 0 KB</td></tr>
+        <tr><td class="mono">SwordDawnwalker5aB_OP_P.ucas</td><td>Asset data: the modified binary content</td><td class="mono">Size &gt; 0 KB</td></tr>
+        <tr><td class="mono">SwordDawnwalker5aB_OP_P.pak</td><td>Pak container generated by retoc</td><td class="mono">Size &gt; 0 KB</td></tr>
+      </tbody>
+    </table>
     </div>
   </section>
 
@@ -1779,7 +1813,7 @@
   </section>
 
   <footer>
-    <p>Dedicated page · Mythic 5aB version · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.30</p>
+    <p>Dedicated page · Mythic 5aB version · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.31</p>
   </footer>
 </div>
 
