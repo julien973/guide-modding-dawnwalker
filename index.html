@@ -925,3 +925,1711 @@
           <tr><td class="mono">Weapon_Damage_Max_NGP</td><td class="mono">FloatProperty</td><td class="mono" data-copy="130"><strong>130</strong></td></tr>
         </tbody>
       </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider chaque valeur avec Entrée. Si ton asset affiche d'autres valeurs (extraction vanilla non modifiée), note-les d'abord : elles servent de point de retour. Ces valeurs restent la référence des variantes : la Perfect Duelist passe délibérément sous la V1 (58-70), la mythique 5aB conserve ses dégâts natifs 84-120.</p>
+    </div>
+
+      <h3><span class="stepnum">4</span> Ajout des imports dans l'Import Data (motif : 2 lignes par effet)</h3>
+      <p>Pour qu'Unreal Engine sache quelles classes charger, il faut déclarer chaque classe Blueprint (<code class="inline">BlueprintGeneratedClass</code>) <strong>ET</strong> son package parent (<code class="inline">Package</code>). Le tableau ci-dessous montre l'<strong>état final complet</strong> du build à 16 effets (32 lignes) : les 4 lignes des deux premiers effets (Mortels, Animaux), puis les 20 lignes des 10 effets suivants (vol de vie, charges de focus, endurance, parade), puis les 8 lignes des 4 effets magie — soit exactement les 16 effets du tableau de la section 2 (index 4 à 19).</p>
+      <ol>
+        <li>Ouvrir <code class="inline">ITM_Weapon_SwordDawnwalker5a.uasset</code> dans UAssetGUI.</li>
+        <li>Dans le panneau de gauche, cliquer sur <strong>Import Data</strong>.</li>
+        <li>Faire défiler jusqu'à la dernière ligne existante (index <code class="mono">-19</code>).</li>
+        <li>Sur la ligne vide tout en bas (marquée <code class="mono">*</code>), ajouter successivement toutes les entrées du tableau :</li>
+      </ol>
+      <table>
+        <thead>
+          <tr><th>Ligne auto</th><th>ClassPackage</th><th>ClassName</th><th>OuterIndex</th><th>ObjectName</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">-20</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstUntouchedMultiplier</td></tr>
+          <tr><td class="mono">-21</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-20</td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td></tr>
+          <tr><td class="mono">-22</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstAnimalsMultiplier</td></tr>
+          <tr><td class="mono">-23</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-22</td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td></tr>
+          <tr><td class="mono">-24</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ItemLifestealMultiplier</td></tr>
+          <tr><td class="mono">-25</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-24</td><td class="mono">GE_ItemLifestealMultiplier_C</td></tr>
+          <tr><td class="mono">-26</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_VampireFocusAbilityCostMultiplier</td></tr>
+          <tr><td class="mono">-27</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-26</td><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td></tr>
+          <tr><td class="mono">-28</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_FocusChargesOnHitRegenMultiplier</td></tr>
+          <tr><td class="mono">-29</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-28</td><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td></tr>
+          <tr><td class="mono">-30</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_AttackStaminaCostMultiplier</td></tr>
+          <tr><td class="mono">-31</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-30</td><td class="mono">GE_AttackStaminaCostMultiplier_C</td></tr>
+          <tr><td class="mono">-32</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DodgeStaminaCostMultiplier</td></tr>
+          <tr><td class="mono">-33</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-32</td><td class="mono">GE_DodgeStaminaCostMultiplier_C</td></tr>
+          <tr><td class="mono">-34</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_OmniblockStaminaCostMultiplier</td></tr>
+          <tr><td class="mono">-35</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-34</td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td></tr>
+          <tr><td class="mono">-36</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_StaminaAmountMultiplier</td></tr>
+          <tr><td class="mono">-37</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-36</td><td class="mono">GE_StaminaAmountMultiplier_C</td></tr>
+          <tr><td class="mono">-38</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryWindowMultiplier</td></tr>
+          <tr><td class="mono">-39</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-38</td><td class="mono">GE_ParryWindowMultiplier_C</td></tr>
+          <tr><td class="mono">-40</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryStaminaRestoreMultiplier</td></tr>
+          <tr><td class="mono">-41</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-40</td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td></tr>
+          <tr><td class="mono">-42</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_FocusChargesOnParryRegenMultiplier</td></tr>
+          <tr><td class="mono">-43</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-42</td><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td></tr>
+          <tr><td class="mono">-44</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_MagicCostMultiplier</td></tr>
+          <tr><td class="mono">-45</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-44</td><td class="mono">GE_MagicCostMultiplier_C</td></tr>
+          <tr><td class="mono">-46</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_MagicDamageMultiplier</td></tr>
+          <tr><td class="mono">-47</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-46</td><td class="mono">GE_MagicDamageMultiplier_C</td></tr>
+          <tr><td class="mono">-48</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_MagicResistanceMultiplier</td></tr>
+          <tr><td class="mono">-49</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-48</td><td class="mono">GE_MagicResistanceMultiplier_C</td></tr>
+          <tr><td class="mono">-50</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_SpellCooldownMultiplier</td></tr>
+          <tr><td class="mono">-51</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-50</td><td class="mono">GE_SpellCooldownMultiplier_C</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Explications techniques des champs :</strong></p>
+      <ul>
+        <li><strong>OuterIndex</strong> — Lie la classe à son dossier/package parent. La ligne <code class="mono">-21</code> a un <code class="inline">OuterIndex</code> de <code class="mono">-20</code> pour indiquer qu'elle appartient au package de la ligne <code class="mono">-20</code>.</li>
+        <li><strong>Suffixe <code>_C</code></strong> — Désigne la classe Blueprint générée nécessaire à l'exécution GAS.</li>
+        <li><strong>Motif répétable</strong> — Pour tout effet supplémentaire (voir le catalogue de la section 7 et les exemples chiffrés de la page Continuation), même opération : 1 ligne Package + 1 ligne classe <code class="inline">_C</code>, puis une entrée <code class="inline">CustomEffectParameters</code> (répéter les étapes 6 et 7 pour chacun).</li>
+      </ul>
+      <div class="callout warn">
+        <p class="callout-title">🚫 Ne jamais utiliser le préfixe <code>Default__…</code></p>
+        <p>Il pointe vers le <em>Class Default Object</em> (CDO), ce qui ferait échouer l'application de l'effet.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">5</span> Contrôle automatique du Name Map</h3>
+      <p>Cliquer sur <strong>Name Map</strong> dans le menu de gauche :</p>
+      <ul>
+        <li>Vérifier que toutes les nouvelles chaînes de texte figurent bien tout en bas de la table (ex. indices <code class="mono">76</code> à <code class="mono">79</code> pour les deux premiers effets).</li>
+      </ul>
+      <div class="callout tip">
+        <p class="callout-title">💡 Bon à savoir</p>
+        <p>UAssetGUI les ajoute <strong>automatiquement</strong> lors de la création des imports. Ne pas les ajouter à la main.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">6</span> Création des structures parentes dans CustomEffectParameters</h3>
+      <ol>
+        <li>Dérouler l'arborescence à gauche :</li>
+      </ol>
+      <pre><code>Export Data
+└── Export 1 (ITM_Weapon_SwordDawnwalker5a)
+    └── ItemWeaponDataAsset
+        └── CustomEffectParameters (4)</code></pre>
+      <ol start="2">
+        <li>Clic sur <code class="inline">CustomEffectParameters (4)</code>.</li>
+        <li>Sur la ligne <code class="mono">*</code> de la grille de droite, créer l'index 4 :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">4</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">StructProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v">CustomEffectParameter</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée.</p>
+      <ol start="4">
+        <li>Sur la nouvelle ligne <code class="mono">*</code>, créer l'index 5 :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">5</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">StructProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v">CustomEffectParameter</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée.</p>
+      <p>Après les index 4 et 5, <strong>répéter la même opération</strong> pour créer les index 6 à 19 : sur chaque nouvelle ligne <code class="mono">*</code>, saisir le numéro d'index comme Name, puis :</p>
+      <table>
+        <thead>
+          <tr><th>Index créé</th><th>Name</th><th>Type</th><th>Variant</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">6</td><td class="mono">6</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">7</td><td class="mono">7</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">8</td><td class="mono">8</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">9</td><td class="mono">9</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">10</td><td class="mono">10</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">11</td><td class="mono">11</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">12</td><td class="mono">12</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">13</td><td class="mono">13</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">14</td><td class="mono">14</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">15</td><td class="mono">15</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">16</td><td class="mono">16</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">17</td><td class="mono">17</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">18</td><td class="mono">18</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">19</td><td class="mono">19</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        </tbody>
+      </table>
+      <div class="callout info">
+        <p class="callout-title">✔ Résultat attendu</p>
+        <p>L'arbre à gauche doit indiquer au final <code>CustomEffectParameters (20)</code> — les 16 structures créées (index 4 à 19) sont vides, chacune notée <code>(0)</code>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">7</span> Remplissage des champs enfants</h3>
+
+      <h3 style="font-size:1rem">A. Remplir l'index 4 (Mortels / Untouched)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">4 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-21</span><span style="font-size:.8rem;color:var(--muted)">(pointe directement vers la classe Untouched créée dans l'Import Data)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide (UAssetGUI résout automatiquement le nom GE_DamageAgainstUntouchedMultiplier_C)</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée.</p>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.409</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">4 (2)</code>.</p>
+
+      <h3 style="font-size:1rem">B. Remplir l'index 5 (Animaux / Animals)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">5 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-23</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe Animals)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.409</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">5 (2)</code>.</p>
+
+      <h3 style="font-size:1rem">C. Remplir l'index 6 (Vol de vie)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">6 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-25</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_ItemLifestealMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">6 (2)</code>.</p>
+      <h3 style="font-size:1rem">D. Remplir l'index 7 (Coût des capacités de focus)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">7 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-27</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_VampireFocusAbilityCostMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">7 (2)</code>.</p>
+      <h3 style="font-size:1rem">E. Remplir l'index 8 (Charges de focus par coup)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">8 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-29</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_FocusChargesOnHitRegenMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.455</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">8 (2)</code>.</p>
+      <h3 style="font-size:1rem">F. Remplir l'index 9 (Coût d'endurance des attaques)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">9 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-31</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_AttackStaminaCostMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">9 (2)</code>.</p>
+      <h3 style="font-size:1rem">G. Remplir l'index 10 (Coût d'endurance de l'esquive)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">10 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-33</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_DodgeStaminaCostMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">10 (2)</code>.</p>
+      <h3 style="font-size:1rem">H. Remplir l'index 11 (Coût d'endurance du blocage)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">11 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-35</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_OmniblockStaminaCostMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">11 (2)</code>.</p>
+      <h3 style="font-size:1rem">I. Remplir l'index 12 (Endurance maximale)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">12 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-37</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_StaminaAmountMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">12 (2)</code>.</p>
+      <h3 style="font-size:1rem">J. Remplir l'index 13 (Fenêtre de parade)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">13 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-39</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_ParryWindowMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">13 (2)</code>.</p>
+      <h3 style="font-size:1rem">K. Remplir l'index 14 (Endurance restaurée à la parade)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">14 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-41</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_ParryStaminaRestoreMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.455</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">14 (2)</code>.</p>
+      <h3 style="font-size:1rem">L. Remplir l'index 15 (Charges de focus à la parade)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">15 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-43</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_FocusChargesOnParryRegenMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.455</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">15 (2)</code>.</p>
+      <h3 style="font-size:1rem">M. Remplir l'index 16 (Coût des sorts)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">16 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-45</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_MagicCostMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">16 (2)</code>.</p>
+      <h3 style="font-size:1rem">N. Remplir l'index 17 (Dégâts magiques)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">17 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-47</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_MagicDamageMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">17 (2)</code>.</p>
+      <h3 style="font-size:1rem">O. Remplir l'index 18 (Résistance magique)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">18 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-49</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_MagicResistanceMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">18 (2)</code>.</p>
+      <h3 style="font-size:1rem">P. Remplir l'index 19 (Recharge des sorts)</h3>
+      <ol>
+        <li>Sélectionner <code class="mono">19 (0)</code> dans l'arbre de gauche.</li>
+        <li>Sur la ligne <code class="mono">*</code> (1ʳᵉ propriété — Effet) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-51</span><span style="font-size:.8rem;color:var(--muted)">(pointe vers la classe GE_SpellCooldownMultiplier_C)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Laisser vide. Valider avec Entrée.</span></div>
+      <ol start="3">
+        <li>Sur la ligne <code class="mono">*</code> (2ᵉ propriété — Valeur) :</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(laisser vide)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Valider avec Entrée. Le nœud devient <code class="mono">19 (2)</code>.</p>
+      <div class="callout info">
+        <p class="callout-title">✔ Résultat attendu</p>
+        <p>À la fin, chaque nœud de 4 à 19 affiche <code class="mono">(2)</code> enfants, et l'arbre indique <code class="mono">CustomEffectParameters (20)</code>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">8</span> Sauvegarde et vérification d'intégrité</h3>
+      <ol>
+        <li>Faire <strong>File &gt; Save</strong> (Ctrl+S).</li>
+        <li><strong>Fermer complètement UAssetGUI.</strong></li>
+        <li><strong>Rouvrir le fichier.</strong></li>
+        <li>Contrôler que :</li>
+      </ol>
+      <ul class="checklist">
+        <li><code class="inline">CustomEffectParameters (20)</code> est bien conservé.</li>
+        <li>Tous les nœuds de 4 à 19 indiquent bien <code class="mono">(2)</code> enfants.</li>
+        <li>Les noms de classes (ex. <code class="mono">GE_DamageAgainstUntouchedMultiplier_C</code>, <code class="mono">GE_ItemLifestealMultiplier_C</code>, <code class="mono">GE_MagicCostMultiplier_C</code>) s'affichent clairement en vert/bleu à côté de leur <code class="inline">ObjectProperty</code>.</li>
+      </ul>
+      <div class="callout tip">
+        <p class="callout-title">💡 Pourquoi fermer puis rouvrir ?</p>
+        <p>La réouverture force UAssetGUI à relire le fichier tel qu'il a été écrit sur le disque. Si une écriture était corrompue (nom manquant, index orphelin), c'est à ce moment qu'elle apparaît — bien avant le crash potentiel en jeu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 5 ============ -->
+  <section class="section" id="s5-fr">
+    <h2><span class="num">5</span> Compilation avec retoc (format Zen)</h2>
+    <div class="card">
+    <p>retoc fonctionne dans les deux sens : <code class="inline">to-legacy</code> pour extraire l'asset du jeu (section 3), <code class="inline">to-zen</code> pour réempaqueter ton dossier modifié vers le format IoStore / Zen du jeu. Ouvrir une invite de commandes (<code class="inline">cmd.exe</code>) dans le dossier où se trouve <code class="inline">retoc.exe</code>. Exécuter la commande sur <strong>une seule ligne continue</strong> :</p>
+    <pre><code class="cmd">.\retoc.exe to-zen --version UE5_5 "D:\Downloads\dossier_mod_legacy" "Sword_Of_SaintM_OP_P.utoc"</code></pre>
+    <div class="callout warn">
+      <p class="callout-title">⚠️ Remarque</p>
+      <p>Sous <code>cmd.exe</code>, n'utilise pas de caractères de continuation PowerShell comme les backticks <code>`</code>, sous peine de générer des erreurs « commande introuvable ».</p>
+    </div>
+    <h3>Contrôle des fichiers de sortie</h3>
+    <p><code class="inline">retoc</code> génère trois fichiers dans le dossier :</p>
+    <ul class="checklist">
+      <li><code class="mono">Sword_Of_SaintM_OP_P.utoc</code></li>
+      <li><code class="mono">Sword_Of_SaintM_OP_P.ucas</code></li>
+      <li><code class="mono">Sword_Of_SaintM_OP_P.pak</code></li>
+    </ul>
+    <p>Vérifie que les trois fichiers ont une taille <strong>supérieure à 0 Ko</strong>.</p>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 6 ============ -->
+  <section class="section" id="s6-fr">
+    <h2><span class="num">6</span> Installation & procédure de test</h2>
+    <div class="card">
+    <ol>
+      <li>Copier les 3 fichiers générés dans le répertoire de mods du jeu :</li>
+    </ol>
+    <pre><code>...\The Blood of Dawnwalker\Dawnwalker\Content\Paks\~mods\</code></pre>
+    <ol start="2">
+      <li><strong>Important</strong> : supprimer ou déplacer les anciennes versions du mod pour éviter tout conflit de priorité au chargement du conteneur IoStore.</li>
+      <li>Lancer le jeu et tester dans l'ordre :</li>
+    </ol>
+    <ul class="checklist">
+      <li>Absence de crash au chargement du menu / de la sauvegarde.</li>
+      <li>Ouverture de l'inventaire et équipement de l'arme <em>(si la référence binaire était fausse, le jeu crasherait au moment d'équiper)</em>.</li>
+      <li>Vérification des dégâts : frapper un humain (+90 % applicables) puis un animal (+90 % applicables).</li>
+    </ul>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 7 (FR) ============ -->
+  <section class="section" id="s7-fr">
+    <h2><span class="num">7</span> Annexe — Catalogue des effets GE_</h2>
+    <div class="card">
+    <p>Catalogue des effets <code class="inline">GE_...</code> disponibles dans <code class="inline">/Game/_Dawnwalker/Stats/CustomItemModifiers/</code>, relevé dans FModel sur la version 1.2 du jeu. Pour ajouter l'un de ces effets à une arme, suis la <a href="#s4-fr">section 4</a> : deux imports par effet (le Package parent, puis la classe <code class="inline">..._C</code>), puis une entrée dans <code class="inline">CustomEffectParameters</code>. Des exemples chiffrés (Variant, Value) pour la plupart de ces effets : la page dédiée <a href="continuation.html">Continuation du tableau</a>.</p>
+    <table>
+      <thead>
+        <tr><th>Effet (classe)</th><th>Catégorie</th><th>Effet probable</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td>Endurance</td><td>Coût en endurance de chaque attaque</td></tr>
+        <tr><td class="mono">GE_BloodAmountPerSegmentMultiplier_C</td><td>Sang</td><td>Quantité de sang par segment de jauge</td></tr>
+        <tr><td class="mono">GE_BloodDrinkingRestorationMultiplier_C</td><td>Sang</td><td>Restauration obtenue en buvant le sang</td></tr>
+        <tr><td class="mono">GE_BloodPercentRegenPerSecond_C</td><td>Sang</td><td>Régénération de sang par seconde (%)</td></tr>
+        <tr><td class="mono">GE_ClawsCriticalHitChanceMultiplier_C</td><td>Griffes</td><td>Chances de coup critique des griffes</td></tr>
+        <tr><td class="mono">GE_ClawsCriticalHitDamageMultiplier_C</td><td>Griffes</td><td>Dégâts des coups critiques des griffes</td></tr>
+        <tr><td class="mono">GE_ClawsDamageMultiplier_C</td><td>Griffes</td><td>Dégâts des griffes</td></tr>
+        <tr><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td>Dégâts</td><td>Dégâts contre les animaux</td></tr>
+        <tr><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td>Dégâts</td><td>Dégâts contre les Surnaturels (Corrupted)</td></tr>
+        <tr><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td>Dégâts</td><td>Dégâts contre les humains (Untouched)</td></tr>
+        <tr><td class="mono">GE_DodgeStaminaCostMultiplier_C</td><td>Endurance</td><td>Coût en endurance de l'esquive</td></tr>
+        <tr><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td>Focus</td><td>Régénération active des charges de focus</td></tr>
+        <tr><td class="mono">GE_FocusChargesOnBlockRegenMultiplier_C</td><td>Focus</td><td>Charges de focus régénérées lors d'un blocage</td></tr>
+        <tr><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td><td>Focus</td><td>Charges de focus régénérées à chaque coup porté</td></tr>
+        <tr><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td><td>Focus / Parade</td><td>Charges de focus régénérées à la parade</td></tr>
+        <tr><td class="mono">GE_FocusChargesPassiveRegenMultiplier_C</td><td>Focus</td><td>Régénération passive des charges de focus</td></tr>
+        <tr><td class="mono">GE_HealthAmountMultiplier_C</td><td>Vie</td><td>Vie maximale</td></tr>
+        <tr><td class="mono">GE_HealthRegen_C</td><td>Vie</td><td>Régénération de vie</td></tr>
+        <tr><td class="mono">GE_ItemLifestealMultiplier_C</td><td>Vol de vie</td><td>Vol de vie de l'objet (soins par dégâts infligés)</td></tr>
+        <tr><td class="mono">GE_MagicCostMultiplier_C</td><td>Magie</td><td>Coût des sorts</td></tr>
+        <tr><td class="mono">GE_MagicDamageMultiplier_C</td><td>Magie</td><td>Dégâts magiques</td></tr>
+        <tr><td class="mono">GE_MagicResistanceMultiplier_C</td><td>Magie</td><td>Résistance magique</td></tr>
+        <tr><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td>Dégâts</td><td>Chances de coup critique en mêlée</td></tr>
+        <tr><td class="mono">GE_MeleeDamageMultiplier_C</td><td>Dégâts</td><td>Dégâts en mêlée</td></tr>
+        <tr><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td>Endurance</td><td>Coût en endurance du blocage</td></tr>
+        <tr><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td>Parade</td><td>Endurance restaurée après une parade</td></tr>
+        <tr><td class="mono">GE_ParryWindowMultiplier_C</td><td>Parade</td><td>Fenêtre de parade (temps pour réussir la parade)</td></tr>
+        <tr><td class="mono">GE_PhysicalDamageReductionPercentage_C</td><td>Défense</td><td>Réduction des dégâts physiques (%)</td></tr>
+        <tr><td class="mono">GE_SpellCooldownMultiplier_C</td><td>Magie</td><td>Temps de recharge des sorts</td></tr>
+        <tr><td class="mono">GE_StaminaAmountMultiplier_C</td><td>Endurance</td><td>Endurance maximale</td></tr>
+        <tr><td class="mono">GE_SwordCritDamageMultiplier_C</td><td>Dégâts</td><td>Dégâts des coups critiques à l'épée</td></tr>
+        <tr><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td>Dégâts</td><td>Temps de recharge des compétences d'épée</td></tr>
+        <tr><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td><td>Focus</td><td>Coût en charges des capacités de focus du vampire</td></tr>
+        <tr><td class="mono">GE_VampireSkillCooldownMultiplier_C</td><td>Vampire</td><td>Temps de recharge des compétences du vampire</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">
+      <p class="callout-title">📌 Recettes rapides</p>
+      <ul>
+        <li><strong>Vol de vie</strong> → <code class="inline">GE_ItemLifestealMultiplier_C</code></li>
+        <li><strong>Réduire le besoin de charges de focus</strong> → <code class="inline">GE_VampireFocusAbilityCostMultiplier_C</code> (coût) + <code class="inline">GE_FocusChargesOnHitRegenMultiplier_C</code> / <code class="inline">GE_FocusChargesOnParryRegenMultiplier_C</code> (récupération)</li>
+        <li><strong>Endurance</strong> → <code class="inline">GE_AttackStaminaCostMultiplier_C</code>, <code class="inline">GE_DodgeStaminaCostMultiplier_C</code>, <code class="inline">GE_OmniblockStaminaCostMultiplier_C</code>, <code class="inline">GE_StaminaAmountMultiplier_C</code></li>
+        <li><strong>Magie</strong> → <code class="inline">GE_MagicCostMultiplier_C</code> (coût des sorts), <code class="inline">GE_SpellCooldownMultiplier_C</code> (recharge), <code class="inline">GE_MagicDamageMultiplier_C</code> (dégâts), <code class="inline">GE_MagicResistanceMultiplier_C</code> (résistance)</li>
+        <li><strong>Aide à la parade</strong> → <code class="inline">GE_ParryWindowMultiplier_C</code>, <code class="inline">GE_ParryStaminaRestoreMultiplier_C</code>, <code class="inline">GE_FocusChargesOnParryRegenMultiplier_C</code></li>
+        <li><strong>Riposte</strong> → aucun effet dédié dans le jeu 1.2 : la riposte se déclenche via la parade (<code class="inline">GE_ParryWindowMultiplier_C</code> la facilite), ses dégâts passent vraisemblablement par <code class="inline">GE_MeleeDamageMultiplier_C</code> — à vérifier en jeu.</li>
+      </ul>
+    </div>
+    <div class="callout warn">
+      <p class="callout-title">⚠️ Précautions</p>
+      <p>Les descriptions sont déduites des noms d'assets : confirme-les en jeu avant de publier un mod. L'échelle <code class="inline">Value = % ÷ 220</code> est déduite des valeurs observées (+50 % → 0.227, +90 % → 0.409, −80 % → −0.364) : teste en jeu pour les effets non vérifiés, notamment <code class="inline">GE_PhysicalDamageReductionPercentage_C</code> dont le nom suggère un pourcentage direct. La liste correspond au jeu 1.2 et peut évoluer avec les mises à jour — vérifie dans FModel (recherche <code class="inline">GE_</code>) après chaque patch.</p>
+      <p><strong>Dégâts élémentaires</strong> : aucun effet élémentaire (feu, poison, saignement…) n'existe dans <code class="inline">CustomItemModifiers</code> au jeu 1.2. Les dégâts élémentaires passent probablement par un autre système (DamageType) — piste : chercher <code class="inline">DT_</code> ou <code class="inline">Elemental</code> dans FModel.</p>
+    </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <!-- Journal des versions (interne, invisible) :
+         v2.13 design riche · v2.14 drapeaux FR/EN · v2.15 tableaux swipe mobile
+         · v2.16 wrap des noms de classes · v2.17 lightbox schémas 🔍 + correctif Safari
+         · v2.18-2.20 correctifs débordement tableaux desktop (ordre des règles CSS)
+         · v2.21 nettoyage du pied de page (détails de version retirés)
+         · v2.22 section 7 : catalogue complet des 34 effets GE_ + recettes rapides (FR/EN)
+         · v2.23 sections 2/4/7 : build étendu à 16 effets (10 demandés) + catalogue au format tableau continuation, échelle Value = % ÷ 220 (FR/EN)
+         · v2.24 annexe section 7 restaurée + section 8 continuation du tableau (index 20-33) + 4 effets magie dans le tableau principal (FR/EN)
+         · v2.25 continuation déplacée sur une page dédiée (imports + entrées des 14 effets) + section 3 extraction to-legacy & mapping UE4SS + cohérence sections 2/4/5 avec le build 20 entrées (FR/EN)
+         · v2.26 étapes 4 et 5 détaillées pour les 16 effets : table de création des structures 6-19 + remplissages explicites C à P (FR/EN)
+         · v2.27 cartes et étapes repliables (repliées par défaut, état mémorisé, impression toujours complète) + repère persistant des copies + bouton « Tout déplier » (FR/EN)
+         · v2.28 repère de copie PAR LIGNE : les marques s'effacent au changement de ligne (tr / bloc d'effet / pre), re-clic = retire la marque, bouton flottant « ↩ Annuler » (FR/EN)
+         · v2.29 correction de l'identification : la version mythique est ITM_Weapon_SwordDawnwalker5aB (pas _NGP) + page dédiée « La version mythique 5aB » (imports -23 à -54, 21 entrées, correctif OuterIndex) (FR/EN)
+         · v2.30 pages dédiées « Perfect Duelist » : légendaire (10 effets, imports -20 à -31) et mythique allégée (11 entrées, imports -23 à -34), liens dans le sommaire (FR/EN)
+         · v2.31 pages « Perfect Duelist » réécrites v1.1 sur la base des builds existants (correction Julien) : légendaire allégée depuis le build complet (suppression de 9 entrées, vol de vie conservé, 11 entrées) et mythique depuis le dossier 32 imports (12 entrées, vol de vie inclus) ; type Short via EItemWeaponSubtype sous Value2 documenté ; zéro import à ajouter (FR/EN)
+         · v2.32 page Duelist légendaire v1.2 sur l'état réel du fichier de Julien (captures UAssetGUI) : base = 7 entrées déjà réduites (l'étape de suppression devient une vérification), 4 valeurs à 0.182, création documentée des 4 entrées blocage parfait (index 7-10, Variants -31/-35/-39/-41), dégâts 58-70 via Weapon_Damage_Min/Max, réponse à la question des imports (un ajout irait après -51) (FR/EN)
+         · v2.33 page Duelist légendaire v1.3 : tables S1/S2 remises au format du guide principal (pourcentages dans la colonne statistique, lignes créées surlignées avec pastilles « new » sur les Variant), conformément à la demande de Julien (FR/EN)
+         · v2.34 rétroportage des acquis des pages dédiées vers le guide principal : nouvelle étape 2 « Type de l'arme : Great → Short » (EItemWeaponSubtype sous Value2) et nouvelle étape 3 « Dégâts de base : 70-88 » (Weapon_Damage_Min/Max/Min_NGP/Max_NGP en FloatProperty, valeurs V1 70/88/100/130), anciennes étapes 2-6 renumérotées 4-8, références croisées et listes « En 30 secondes » mises à jour (FR/EN) -->
+    <p>Guide de référence — Modding d'arme · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Version bilingue FR/EN · v2.34</p>
+  </footer>
+</div>
+
+<!-- ============================= ENGLISH ============================= -->
+<div class="content en" lang="en">
+
+  <section class="hero">
+    <p class="kicker">Ultimate Guide · Weapon modding under Unreal Engine 5.5</p>
+    <h1>Editing <code class="mono">ITM_Weapon_SwordDawnwalker5a.uasset</code></h1>
+    <p class="lead">A complete, reproducible method for adding combat modifiers (Gameplay Effects) to weapons in <em>The Blood of Dawnwalker</em> — from binary editing in UAssetGUI all the way to in-game testing.</p>
+    <div class="badges">
+      <span class="badge">Unreal Engine 5.5</span>
+      <span class="badge">IoStore / Zen container</span>
+      <span class="badge">UAssetGUI</span>
+      <span class="badge">FModel</span>
+      <span class="badge">retoc.exe</span>
+      <span class="badge neutral">Gameplay Ability System (GAS)</span>
+    </div>
+  </section>
+
+  <div class="quick">
+    <h3>⚡ In 30 seconds — the full workflow</h3>
+    <ol>
+      <li><b>Back up</b> the legacy folder (always, before any binary modification).</li>
+      <li><b>Extract</b> the weapon from the game with <code class="mono">retoc to-legacy</code> (section 3), then <b>back up</b> the resulting legacy folder (always, before any binary modification).</li>
+      <li><b>Switch the weapon type</b> from Great to Short (<code class="mono">EItemWeaponSubtype</code> under <code class="mono">Value2</code>): very fast cadence, size and appearance unchanged.</li>
+      <li><b>Set the base damage</b> to 70-88 (100-130 in NGP+) through the four <code class="mono">Weapon_Damage_*</code> properties.</li>
+      <li><b>Add the 32 imports</b> to the Import Data (16 pairs of Package + <code class="mono">_C</code> Class: 2 missing original effects + 10 requested + 4 magic).</li>
+      <li><b>Create</b> entries 4 to 19 in <code class="mono">CustomEffectParameters</code>, then fill in <code class="mono">Effect</code> and <code class="mono">Value</code> for each (section 2 table).</li>
+      <li><b>Save, close, reopen</b> UAssetGUI and verify integrity.</li>
+      <li><b>Compile</b> with <code class="mono">retoc to-zen --version UE5_5</code>.</li>
+      <li><b>Install</b> the 3 files (<code class="mono">.utoc / .ucas / .pak</code>) into <code class="mono">Paks\~mods\</code> and test in game.</li>
+    </ol>
+  </div>
+
+  <nav class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1-en">Overview &amp; internal mechanics</a></li>
+      <li><a href="#s2-en">Statistics summary table</a></li>
+      <li><a href="#s3-en">Tools and work structure</a></li>
+      <li><a href="#s4-en">Step-by-step technical procedure</a></li>
+      <li><a href="#s5-en">Compiling with retoc</a></li>
+      <li><a href="#s6-en">Installation &amp; in-game testing</a></li>
+      <li><a href="#s7-en">Appendix — GE_ effects catalogue</a></li>
+      <li><a href="continuation.html">Table continuation — further effects (dedicated page)</a></li>
+      <li><a href="mythique.html">The mythic 5aB version — the adapted build (dedicated page)</a></li>
+      <li><a href="duelist-legendaire.html">The Perfect Duelist: the duel-oriented legendary (dedicated page)</a></li>
+      <li><a href="duelist-mythique.html">The Perfect Duelist: the lightweight duel-oriented mythic (dedicated page)</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============ SECTION 1 ============ -->
+  <section class="section" id="s1-en">
+    <h2><span class="num">1</span> Overview &amp; internal mechanics</h2>
+
+    <h3><span class="tag">A.</span> How effects work (Gameplay Effect)</h3>
+    <div class="card">
+    <p>Weapon stats and bonuses are governed by Unreal Engine's <strong>Gameplay Ability System (GAS)</strong>:</p>
+    <ul>
+      <li>The weapon asset exposes an array of structs named <code class="inline">CustomEffectParameters</code>.</li>
+      <li>Each entry in this array associates a derived Blueprint class (<code class="inline">_C</code>) with a floating-point value (<code class="inline">Value</code>) injected into the engine through the <code class="inline">Stats.CustomModifier</code> attribute.</li>
+    </ul>
+    <div class="callout info">
+      <p class="callout-title">📐 Internal value → in-game bonus mapping</p>
+      <p><code>0.409</code> corresponds to the additive multiplier of <strong>+90 %</strong> in game. Other values observed in this asset: <code>0.227</code> → +50 %, <code>-0.364</code> → −80 %.</p>
+    </div>
+    </div>
+
+    <h3><span class="tag">B.</span> Understanding <code class="inline">FPackageIndex</code> (the <code class="inline">Variant</code> field in UAssetGUI)</h3>
+    <div class="card">
+    <p>In UAssetGUI, an <code class="inline">ObjectProperty</code> (such as the <code class="inline">Effect</code> field) does not store the class name as plain text. It uses an <strong><code class="inline">FPackageIndex</code></strong>:</p>
+    <ul>
+      <li><code>0</code>: null reference (<em>null</em>).</li>
+      <li>Positive integer (<code>&gt; 0</code>): points to the <strong>Export Data</strong> table (Index = Export − 1).</li>
+      <li><strong>Negative integer (<code>&lt; 0</code>)</strong>: points to the <strong>Import Data</strong> table.</li>
+    </ul>
+    <div class="formula">Real import index in the table <span class="res">= −Variant − 1</span></div>
+
+    <div class="callout warn">
+      <p class="callout-title">⚠️ Why not use <code>-1</code> on every row?</p>
+      <p>The value <code>-1</code> corresponds to the first import in the table (<code>GE_DamageAgainstCorruptedMultiplier_C</code>). If you set <code>-1</code> for the new entries, the game will apply <strong>the Supernatural bonus again</strong>. To target Mortals or Animals, you must point to their respective import indexes (<code>-21</code> and <code>-23</code>).</p>
+    </div>
+
+    <p><strong>Pointer resolution table for this asset:</strong></p>
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FPackageIndex resolution to the Import Data table">
+        <defs>
+          <marker id="arrE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#78716c"/>
+          </marker>
+          <marker id="arrAccE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#b3222c"/>
+          </marker>
+        </defs>
+        <text x="30" y="34" font-size="13" font-weight="700" fill="#1c1917">Variant (FPackageIndex)</text>
+        <text x="420" y="34" font-size="13" font-weight="700" fill="#1c1917">Import Data — targeted entry</text>
+        <line x1="380" y1="20" x2="380" y2="320" stroke="#e7e5e4" stroke-width="1.5"/>
+
+        <rect x="30" y="52" width="90" height="36" rx="8" fill="#f5f5f4" stroke="#d6d3d1"/>
+        <text x="75" y="75" font-size="14" font-weight="700" fill="#78716c" text-anchor="middle" font-family="monospace">-1</text>
+        <line x1="120" y1="70" x2="415" y2="70" stroke="#78716c" stroke-width="1.5" marker-end="url(#arrE)"/>
+        <text x="425" y="66" font-size="11.5" fill="#78716c" font-family="monospace">Import #0 — GE_DamageAgainstCorruptedMultiplier_C</text>
+        <text x="425" y="80" font-size="10.5" fill="#a8a29e" font-family="monospace">Supernaturals (existing)</text>
+
+        <rect x="30" y="108" width="90" height="36" rx="8" fill="#fdf1f1" stroke="#e7b6b9"/>
+        <text x="75" y="131" font-size="14" font-weight="700" fill="#b3222c" text-anchor="middle" font-family="monospace">-20</text>
+        <line x1="120" y1="126" x2="415" y2="126" stroke="#b3222c" stroke-width="1.5" marker-end="url(#arrAccE)"/>
+        <text x="425" y="122" font-size="11.5" fill="#8f1a22" font-family="monospace">Import #19 — Package …/GE_DamageAgainstUntouchedMultiplier</text>
+        <text x="425" y="136" font-size="10.5" fill="#a8a29e" font-family="monospace">Parent package (added)</text>
+
+        <rect x="30" y="164" width="90" height="36" rx="8" fill="#b3222c"/>
+        <text x="75" y="187" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="monospace">-21</text>
+        <line x1="120" y1="182" x2="415" y2="182" stroke="#b3222c" stroke-width="2" marker-end="url(#arrAccE)"/>
+        <text x="425" y="178" font-size="11.5" font-weight="700" fill="#8f1a22" font-family="monospace">Import #20 — GE_DamageAgainstUntouchedMultiplier_C</text>
+        <text x="425" y="192" font-size="10.5" fill="#a8a29e" font-family="monospace">Mortals class — used for Effect (index 4)</text>
+
+        <rect x="30" y="220" width="90" height="36" rx="8" fill="#fdf1f1" stroke="#e7b6b9"/>
+        <text x="75" y="243" font-size="14" font-weight="700" fill="#b3222c" text-anchor="middle" font-family="monospace">-22</text>
+        <line x1="120" y1="238" x2="415" y2="238" stroke="#b3222c" stroke-width="1.5" marker-end="url(#arrAccE)"/>
+        <text x="425" y="234" font-size="11.5" fill="#8f1a22" font-family="monospace">Import #21 — Package …/GE_DamageAgainstAnimalsMultiplier</text>
+        <text x="425" y="248" font-size="10.5" fill="#a8a29e" font-family="monospace">Parent package (added)</text>
+
+        <rect x="30" y="276" width="90" height="36" rx="8" fill="#b3222c"/>
+        <text x="75" y="299" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" font-family="monospace">-23</text>
+        <line x1="120" y1="294" x2="415" y2="294" stroke="#b3222c" stroke-width="2" marker-end="url(#arrAccE)"/>
+        <text x="425" y="290" font-size="11.5" font-weight="700" fill="#8f1a22" font-family="monospace">Import #22 — GE_DamageAgainstAnimalsMultiplier_C</text>
+        <text x="425" y="304" font-size="10.5" fill="#a8a29e" font-family="monospace">Animals class — used for Effect (index 5)</text>
+      </svg>
+      <figcaption>The negative pointers <code>-21</code> and <code>-23</code> target the Blueprint classes added to the Import Data.</figcaption>
+    </figure>
+
+    <table>
+      <thead>
+        <tr><th>Variant</th><th>Target in the Import Data</th><th>Role</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">-1</td><td class="mono">Import #0 — GE_DamageAgainstCorruptedMultiplier_C</td><td>Existing effect (Supernaturals)</td></tr>
+        <tr class="highlight"><td class="mono">-20</td><td class="mono">Import #19 — Package /Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstUntouchedMultiplier</td><td>Parent package (added)</td></tr>
+        <tr class="highlight"><td class="mono">-21</td><td class="mono">Import #20 — Class GE_DamageAgainstUntouchedMultiplier_C</td><td><strong>Effect of index 4 (Mortals)</strong></td></tr>
+        <tr class="highlight"><td class="mono">-22</td><td class="mono">Import #21 — Package /Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstAnimalsMultiplier</td><td>Parent package (added)</td></tr>
+        <tr class="highlight"><td class="mono">-23</td><td class="mono">Import #22 — Class GE_DamageAgainstAnimalsMultiplier_C</td><td><strong>Effect of index 5 (Animals)</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3><span class="tag">C.</span> The UE5 container format (Zen / IoStore)</h3>
+    <div class="card">
+    <p>UE5.5 uses the IoStore container made of three inseparable files:</p>
+    <ol>
+      <li><code class="inline">.utoc</code> — Table of contents / chunk catalog.</li>
+      <li><code class="inline">.ucas</code> — Compressed binary data.</li>
+      <li><code class="inline">.pak</code> — Compatibility index.</li>
+    </ol>
+    <figure class="zoomable">
+      <svg viewBox="0 0 880 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mod compilation pipeline">
+        <defs>
+          <marker id="arr2E" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#b3222c"/>
+          </marker>
+        </defs>
+        <rect x="15" y="30" width="170" height="62" rx="10" fill="#f5f5f4" stroke="#d6d3d1"/>
+        <text x="100" y="56" font-size="12" font-weight="700" fill="#1c1917" text-anchor="middle" font-family="monospace">mod_legacy_folder\</text>
+        <text x="100" y="74" font-size="10.5" fill="#78716c" text-anchor="middle" font-family="monospace">legacy .uasset tree</text>
+
+        <line x1="185" y1="61" x2="235" y2="61" stroke="#b3222c" stroke-width="2" marker-end="url(#arr2E)"/>
+
+        <rect x="240" y="22" width="200" height="78" rx="10" fill="#b3222c"/>
+        <text x="340" y="48" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" font-family="monospace">retoc.exe to-zen</text>
+        <text x="340" y="66" font-size="11" fill="#fecaca" text-anchor="middle" font-family="monospace">--version UE5_5</text>
+        <text x="340" y="84" font-size="10.5" fill="#fecaca" text-anchor="middle" font-family="monospace">Zen / IoStore conversion</text>
+
+        <line x1="440" y1="61" x2="490" y2="61" stroke="#b3222c" stroke-width="2" marker-end="url(#arr2E)"/>
+
+        <rect x="495" y="14" width="170" height="94" rx="10" fill="#fdf1f1" stroke="#e7b6b9"/>
+        <text x="580" y="36" font-size="11.5" font-weight="700" fill="#8f1a22" text-anchor="middle" font-family="monospace">3 output files</text>
+        <text x="580" y="56" font-size="11" fill="#8f1a22" text-anchor="middle" font-family="monospace">Sword_…_P.utoc</text>
+        <text x="580" y="72" font-size="11" fill="#8f1a22" text-anchor="middle" font-family="monospace">Sword_…_P.ucas</text>
+        <text x="580" y="88" font-size="11" fill="#8f1a22" text-anchor="middle" font-family="monospace">Sword_…_P.pak</text>
+
+        <line x1="665" y1="61" x2="715" y2="61" stroke="#b3222c" stroke-width="2" marker-end="url(#arr2E)"/>
+
+        <rect x="720" y="30" width="145" height="62" rx="10" fill="#1c1917"/>
+        <text x="792" y="54" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" font-family="monospace">Content\Paks\</text>
+        <text x="792" y="72" font-size="11" fill="#fca5a5" text-anchor="middle" font-family="monospace">~mods\</text>
+      </svg>
+      <figcaption>Full pipeline: legacy tree → retoc conversion → IoStore container → game mods folder.</figcaption>
+    </figure>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 ============ -->
+  <section class="section" id="s2-en">
+    <h2><span class="num">2</span> Statistics summary table</h2>
+    <div class="card">
+    <p>Target final state of the <code class="inline">CustomEffectParameters</code> array after modification — full build with <strong>20 entries</strong>: the original 6, then the 10 requested effects (lifesteal, focus charges, stamina, parry) and the 4 magic effects (spell cost, magic damage, magic resistance, spell cooldown). Values are examples: adjust them to your liking:</p>
+    <table>
+      <thead>
+        <tr><th>Index</th><th>Target stat</th><th>Effect</th><th>Variant</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">0</td><td>Swordmastery Cooldown −80 %</td><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td class="mono">-4</td><td class="mono">-0.364</td></tr>
+        <tr><td class="mono">1</td><td>Critical Hit Chance +50 %</td><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td class="mono">-2</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">2</td><td>Critical Hit Damage +50 %</td><td class="mono">GE_SwordCritDamageMultiplier_C</td><td class="mono">-3</td><td class="mono">0.227</td></tr>
+        <tr><td class="mono">3</td><td>Damage vs Supernatural +90 %</td><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td class="mono">-1</td><td class="mono">0.409</td></tr>
+        <tr class="highlight"><td class="mono">4</td><td><strong>Damage vs Mortals +90 %</strong></td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td class="mono"><span class="pill new">-21</span></td><td class="mono"><strong>0.409</strong></td></tr>
+        <tr class="highlight"><td class="mono">5</td><td><strong>Damage vs Animals +90 %</strong></td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td class="mono"><span class="pill new">-23</span></td><td class="mono"><strong>0.409</strong></td></tr>
+        <tr class="highlight"><td class="mono">6</td><td><strong>Lifesteal +50 %</strong></td><td class="mono">GE_ItemLifestealMultiplier_C</td><td class="mono"><span class="pill new">-25</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">7</td><td><strong>Focus ability cost −50 %</strong></td><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td><td class="mono"><span class="pill new">-27</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">8</td><td><strong>Focus charges per hit +100 %</strong></td><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td><td class="mono"><span class="pill new">-29</span></td><td class="mono"><strong>0.455</strong></td></tr>
+        <tr class="highlight"><td class="mono">9</td><td><strong>Attack stamina cost −50 %</strong></td><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-31</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">10</td><td><strong>Dodge stamina cost −50 %</strong></td><td class="mono">GE_DodgeStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-33</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">11</td><td><strong>Block stamina cost −50 %</strong></td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td class="mono"><span class="pill new">-35</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">12</td><td><strong>Maximum stamina +50 %</strong></td><td class="mono">GE_StaminaAmountMultiplier_C</td><td class="mono"><span class="pill new">-37</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">13</td><td><strong>Parry window +50 %</strong></td><td class="mono">GE_ParryWindowMultiplier_C</td><td class="mono"><span class="pill new">-39</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">14</td><td><strong>Stamina restored on parry +100 %</strong></td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td class="mono"><span class="pill new">-41</span></td><td class="mono"><strong>0.455</strong></td></tr>
+        <tr class="highlight"><td class="mono">15</td><td><strong>Focus charges on parry +100 %</strong></td><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td><td class="mono"><span class="pill new">-43</span></td><td class="mono"><strong>0.455</strong></td></tr>
+        <tr class="highlight"><td class="mono">16</td><td><strong>Spell cost −50 %</strong></td><td class="mono">GE_MagicCostMultiplier_C</td><td class="mono"><span class="pill new">-45</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">17</td><td><strong>Magic damage +50 %</strong></td><td class="mono">GE_MagicDamageMultiplier_C</td><td class="mono"><span class="pill new">-47</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">18</td><td><strong>Magic resistance +50 %</strong></td><td class="mono">GE_MagicResistanceMultiplier_C</td><td class="mono"><span class="pill new">-49</span></td><td class="mono"><strong>0.227</strong></td></tr>
+        <tr class="highlight"><td class="mono">19</td><td><strong>Spell cooldown −50 %</strong></td><td class="mono">GE_SpellCooldownMultiplier_C</td><td class="mono"><span class="pill new">-51</span></td><td class="mono"><strong>-0.227</strong></td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">
+      <p class="callout-title">📌 Value scale</p>
+      <p>Observed rule on this asset: <code class="inline">Value = percentage ÷ 220</code> (0.227 = +50 %, 0.409 = +90 %, −0.364 = −80 %). A <strong>negative</strong> value = a reduction. The Variants of entries 6 to 19 assume you continue the imports following the section 4 pattern (2 rows per effect, from −24 to −51); UAssetGUI recalculates the real indexes from your import table.</p>
+    </div>
+    <div class="callout warn">
+      <p class="callout-title">📌 Technical note</p>
+      <p>In the game's internal files, the humans/mortals category is named <strong><code>Untouched</code></strong>. Never use an invented name such as <code>DamageVsMortals</code>.</p>
+    </div>
+    <p>The <strong>14 remaining effects</strong> of the catalogue (blood, claws, active charges, health, melee damage, etc.) are not part of this build: their import rows and <code class="inline">CustomEffectParameters</code> entries are detailed on the dedicated <a href="continuation.html"><strong>Table continuation</strong></a> page. This build targets the legendary <code class="inline">ITM_Weapon_SwordDawnwalker5a</code>; for the mythic version <code class="inline">ITM_Weapon_SwordDawnwalker5aB</code>, follow the dedicated <a href="mythique.html"><strong>Mythic 5aB version</strong></a> page (different import numbers and Variants).</p>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 ============ -->
+  <section class="section" id="s3-en">
+    <h2><span class="num">3</span> Tools and work structure</h2>
+
+    <h3>Required tools</h3>
+    <div class="card">
+      <ol>
+        <li><strong>UAssetGUI</strong> — Binary editor for Unreal assets.<br/>
+          <span class="mono" style="font-size:.83rem;color:var(--muted)">Engine version: 5.5 · Mapping: Dawnwalker</span></li>
+        <li><strong>FModel</strong> — Original asset explorer (used to extract exact package paths).</li>
+        <li><strong>retoc.exe</strong> — Two-way tool: <code class="inline">to-legacy</code> to extract an asset from the game into an editable format, <code class="inline">to-zen</code> to repack the mod into the IoStore / Zen format.</li>
+      </ol>
+    </div>
+
+    <h3>Extracting the asset from the game (retoc to-legacy)</h3>
+    <div class="card">
+    <p>The game ships its assets in the <strong>Zen / IoStore</strong> format (<code class="inline">.utoc</code> / <code class="inline">.ucas</code> containers), which UAssetGUI cannot read directly. The first step of any weapon mod is therefore to extract the asset into the <strong>legacy</strong> format (a classic <code class="inline">.uasset</code> file). Open a command prompt in the folder holding <code class="inline">retoc.exe</code> and run, on <strong>one single continuous line</strong>:</p>
+    <pre><code class="cmd">.\retoc.exe -a 0xE98095DA4BEA0C8C2B916AC25BBDAAB744A410BD409DB56CF6B5035E22489029 to-legacy --version UE5_5 -f "SwordDawnwalker5a" "C:\Games\The Blood of Dawnwalker\Dawnwalker\Content\Paks" "D:\Downloads\dossier_mod_legacy"</code></pre>
+    <ul>
+      <li><strong><code>-a</code></strong> — the game's (public) AES key that decrypts the IoStore containers.</li>
+      <li><strong><code>to-legacy --version UE5_5</code></strong> — converts the Zen format into the editable legacy format, for the game's engine version.</li>
+      <li><strong><code>-f "SwordDawnwalker5a"</code></strong> — filter on the asset name: <strong>mandatory</strong>, without it retoc would convert the whole game (over 100 GB). The filter catches both variants of the weapon: <code class="inline">ITM_Weapon_SwordDawnwalker5a</code> (legendary) and <code class="inline">ITM_Weapon_SwordDawnwalker5aB</code> (the mythic variant introduced with patch 1.2). The build for the mythic version is detailed on the dedicated <a href="mythique.html">Mythic 5aB version</a> page.</li>
+      <li>The last argument is the output folder: retoc recreates the full legacy tree there (see “Strict folder structure” below).</li>
+    </ul>
+    <div class="callout warn">
+      <p class="callout-title">⚠️ Do not use FModel's “Raw Data (uasset)” export</p>
+      <p>That export produces a non-editable Zen stub (“Zen Loader” error when opening it in UAssetGUI). For a truly editable file, always go through <code class="inline">retoc to-legacy</code>. FModel remains the reference tool to <strong>collect exact package paths</strong> (e.g. <code class="inline">/Game/_Dawnwalker/Stats/CustomItemModifiers/</code>) and to list the available <code class="inline">GE_</code> effects.</p>
+    </div>
+    </div>
+
+    <h3>.usmap mapping for UAssetGUI</h3>
+    <div class="card">
+    <p>UAssetGUI needs an up-to-date mapping file (<code class="inline">.usmap</code>) to display property names. Mappings downloaded online often fail to load (“Failed to parse mappings”). The community-validated method:</p>
+    <ol>
+      <li>Download the <strong>Dawnwalker-specific UE4SS build</strong> (Vercadi, on Nexus) — not the generic GitHub release, which crashes the game.</li>
+      <li>Install its files into <code class="inline">Dawnwalker\Binaries\Win64</code>.</li>
+      <li>Launch the game and press <strong>Ctrl+Numpad 6</strong> at the main menu: UE4SS generates an up-to-date mapping dump.</li>
+      <li>Load that dump into UAssetGUI (“Mapping: Dawnwalker” setting).</li>
+    </ol>
+    <div class="callout warn">
+      <p class="callout-title">⚠️ After every game patch</p>
+      <p>Patch 1.2 broke mods embedding pre-1.2 assets (“Bad export index” crash). After every game update: regenerate the mapping (Ctrl+Numpad 6), re-extract the asset with <code class="inline">to-legacy</code>, and retest every mod one by one.</p>
+    </div>
+    </div>
+
+    <h3>Strict folder structure</h3>
+    <div class="card">
+    <p>The tree <strong>must</strong> reproduce the game's internal path from a root folder (e.g. <code class="inline">dossier_mod_legacy</code>):</p>
+    <pre><code>dossier_mod_legacy\
+└── Dawnwalker\
+    └── Content\
+        └── _Dawnwalker\
+            └── Inventory\
+                └── Items\
+                    └── ITM_Weapon_SwordDawnwalker5a.uasset</code></pre>
+    <div class="callout warn">
+      <p class="callout-title">⚠️ Golden rule</p>
+      <p>One folder level too many or too few and the game will not find the replaced asset: the path must reflect <em>exactly</em> the internal structure of the original pak.</p>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4 ============ -->
+  <section class="section" id="s4-en">
+    <h2><span class="num">4</span> Step-by-step technical procedure</h2>
+
+    <div class="step">
+      <h3><span class="stepnum">1</span> Safety backup</h3>
+      <p>Always copy your working folder before any binary modification:</p>
+      <pre><code class="cmd">robocopy "D:\Downloads\dossier_mod_legacy" "D:\Downloads\dossier_mod_legacy_BACKUP" /E</code></pre>
+      <div class="callout tip">
+        <p class="callout-title">💡 Why robocopy instead of xcopy?</p>
+        <p><code>robocopy</code> is Windows' modern copy tool: it does not stop at the first error, preserves file attributes and timestamps, and handles long paths. The <code>/E</code> parameter copies all subdirectories, including empty ones — exactly what you need to back up a complete mod tree.</p>
+      </div>
+    </div>
+
+    <div class="step">
+    <div class="step">
+      <h3><span class="stepnum">2</span> Weapon type: Great → Short</h3>
+      <p>Before the effects, one structural setting: the <strong>weapon type</strong>. Open <code class="inline">ITM_Weapon_SwordDawnwalker5a.uasset</code> in UAssetGUI (engine 5.5, Dawnwalker mapping) and locate the <code class="mono">EItemWeaponSubtype</code> property under <code class="mono">Value2</code>: change its value from <code class="mono">Great</code> to <code class="mono">Short</code>, then confirm with Enter.</p>
+      <div class="callout tip">
+        <p class="callout-title">💡 What it changes (and what it does not)</p>
+        <p><code class="mono">Short</code> makes the sword <strong>very fast</strong> (a short weapon's attack cadence) without touching its size or in-game appearance: the 3D model stays the greatsword's. This is the setting adopted in Version 1 and kept in the Perfect Duelist variants.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">3</span> Base damage: 70-88</h3>
+      <p>Four properties drive the weapon's damage: <code class="mono">Weapon_Damage_Min</code>, <code class="mono">Weapon_Damage_Max</code>, <code class="mono">Weapon_Damage_Min_NGP</code> and <code class="mono">Weapon_Damage_Max_NGP</code>, all as <code class="inline">FloatProperty</code>. The two <code class="mono">_NGP</code> properties apply in New Game Plus. Version 1 sets the weapon to <strong>70-88</strong> (100-130 in NGP+):</p>
+      <table>
+        <thead>
+          <tr><th>Property</th><th>Type</th><th>V1 value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">Weapon_Damage_Min</td><td class="mono">FloatProperty</td><td class="mono" data-copy="70"><strong>70</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Max</td><td class="mono">FloatProperty</td><td class="mono" data-copy="88"><strong>88</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Min_NGP</td><td class="mono">FloatProperty</td><td class="mono" data-copy="100"><strong>100</strong></td></tr>
+          <tr><td class="mono">Weapon_Damage_Max_NGP</td><td class="mono">FloatProperty</td><td class="mono" data-copy="130"><strong>130</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm each value with Enter. If your asset shows different values (an unmodified vanilla extraction), note them down first: they are your rollback point. These values remain the variants' reference: the Perfect Duelist deliberately goes below V1 (58-70), the 5aB mythic keeps its native 84-120 damage.</p>
+    </div>
+
+      <h3><span class="stepnum">4</span> Adding the imports to the Import Data (pattern: 2 rows per effect)</h3>
+      <p>For Unreal Engine to know which classes to load, each Blueprint class (<code class="inline">BlueprintGeneratedClass</code>) <strong>AND</strong> its parent package (<code class="inline">Package</code>) must be declared. The table below shows the <strong>complete final state</strong> of the 16-effect build (32 rows): the 4 rows of the first two effects (Mortals, Animals), then the 20 rows of the next 10 effects (lifesteal, focus charges, stamina, parry), then the 8 rows of the 4 magic effects — exactly the 16 effects of the section 2 table (indexes 4 to 19).</p>
+      <ol>
+        <li>Open <code class="inline">ITM_Weapon_SwordDawnwalker5a.uasset</code> in UAssetGUI.</li>
+        <li>In the left panel, click <strong>Import Data</strong>.</li>
+        <li>Scroll down to the last existing row (index <code class="mono">-19</code>).</li>
+        <li>On the empty row at the very bottom (marked <code class="mono">*</code>), add all the entries from the table in sequence:</li>
+      </ol>
+      <table>
+        <thead>
+          <tr><th>Auto row</th><th>ClassPackage</th><th>ClassName</th><th>OuterIndex</th><th>ObjectName</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">-20</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstUntouchedMultiplier</td></tr>
+          <tr><td class="mono">-21</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-20</td><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td></tr>
+          <tr><td class="mono">-22</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DamageAgainstAnimalsMultiplier</td></tr>
+          <tr><td class="mono">-23</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-22</td><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td></tr>
+          <tr><td class="mono">-24</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ItemLifestealMultiplier</td></tr>
+          <tr><td class="mono">-25</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-24</td><td class="mono">GE_ItemLifestealMultiplier_C</td></tr>
+          <tr><td class="mono">-26</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_VampireFocusAbilityCostMultiplier</td></tr>
+          <tr><td class="mono">-27</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-26</td><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td></tr>
+          <tr><td class="mono">-28</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_FocusChargesOnHitRegenMultiplier</td></tr>
+          <tr><td class="mono">-29</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-28</td><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td></tr>
+          <tr><td class="mono">-30</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_AttackStaminaCostMultiplier</td></tr>
+          <tr><td class="mono">-31</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-30</td><td class="mono">GE_AttackStaminaCostMultiplier_C</td></tr>
+          <tr><td class="mono">-32</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_DodgeStaminaCostMultiplier</td></tr>
+          <tr><td class="mono">-33</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-32</td><td class="mono">GE_DodgeStaminaCostMultiplier_C</td></tr>
+          <tr><td class="mono">-34</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_OmniblockStaminaCostMultiplier</td></tr>
+          <tr><td class="mono">-35</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-34</td><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td></tr>
+          <tr><td class="mono">-36</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_StaminaAmountMultiplier</td></tr>
+          <tr><td class="mono">-37</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-36</td><td class="mono">GE_StaminaAmountMultiplier_C</td></tr>
+          <tr><td class="mono">-38</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryWindowMultiplier</td></tr>
+          <tr><td class="mono">-39</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-38</td><td class="mono">GE_ParryWindowMultiplier_C</td></tr>
+          <tr><td class="mono">-40</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_ParryStaminaRestoreMultiplier</td></tr>
+          <tr><td class="mono">-41</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-40</td><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td></tr>
+          <tr><td class="mono">-42</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_FocusChargesOnParryRegenMultiplier</td></tr>
+          <tr><td class="mono">-43</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-42</td><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td></tr>
+          <tr><td class="mono">-44</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_MagicCostMultiplier</td></tr>
+          <tr><td class="mono">-45</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-44</td><td class="mono">GE_MagicCostMultiplier_C</td></tr>
+          <tr><td class="mono">-46</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_MagicDamageMultiplier</td></tr>
+          <tr><td class="mono">-47</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-46</td><td class="mono">GE_MagicDamageMultiplier_C</td></tr>
+          <tr><td class="mono">-48</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_MagicResistanceMultiplier</td></tr>
+          <tr><td class="mono">-49</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-48</td><td class="mono">GE_MagicResistanceMultiplier_C</td></tr>
+          <tr><td class="mono">-50</td><td class="mono">/Script/CoreUObject</td><td class="mono">Package</td><td class="mono">0</td><td class="mono">/Game/_Dawnwalker/Stats/CustomItemModifiers/GE_SpellCooldownMultiplier</td></tr>
+          <tr><td class="mono">-51</td><td class="mono">/Script/Engine</td><td class="mono">BlueprintGeneratedClass</td><td class="mono">-50</td><td class="mono">GE_SpellCooldownMultiplier_C</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Technical explanation of the fields:</strong></p>
+      <ul>
+        <li><strong>OuterIndex</strong> — Links the class to its parent folder/package. Row <code class="mono">-21</code> has an <code class="inline">OuterIndex</code> of <code class="mono">-20</code> to indicate it belongs to the package of row <code class="mono">-20</code>.</li>
+        <li><strong><code>_C</code> suffix</strong> — Designates the generated Blueprint class required for GAS execution.</li>
+        <li><strong>Repeatable pattern</strong> — For any additional effect (see the section 7 catalogue and the continuation page worked examples), same operation: 1 Package row + 1 <code class="inline">_C</code> class row, then one <code class="inline">CustomEffectParameters</code> entry (repeat steps 6 and 7 for each).</li>
+      </ul>
+      <div class="callout warn">
+        <p class="callout-title">🚫 Never use the <code>Default__…</code> prefix</p>
+        <p>It points to the <em>Class Default Object</em> (CDO), which would cause the effect application to fail.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">5</span> Automatic Name Map check</h3>
+      <p>Click <strong>Name Map</strong> in the left menu:</p>
+      <ul>
+        <li>Verify that all the new text strings appear at the very bottom of the table (e.g. indexes <code class="mono">76</code> to <code class="mono">79</code> for the first two effects).</li>
+      </ul>
+      <div class="callout tip">
+        <p class="callout-title">💡 Good to know</p>
+        <p>UAssetGUI adds them <strong>automatically</strong> when the imports are created. Do not add them manually.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">6</span> Creating the parent structs in CustomEffectParameters</h3>
+      <ol>
+        <li>Expand the tree on the left:</li>
+      </ol>
+      <pre><code>Export Data
+└── Export 1 (ITM_Weapon_SwordDawnwalker5a)
+    └── ItemWeaponDataAsset
+        └── CustomEffectParameters (4)</code></pre>
+      <ol start="2">
+        <li>Click <code class="inline">CustomEffectParameters (4)</code>.</li>
+        <li>On the <code class="mono">*</code> row of the right-hand grid, create index 4:</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">4</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">StructProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v">CustomEffectParameter</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter.</p>
+      <ol start="4">
+        <li>On the new <code class="mono">*</code> row, create index 5:</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">5</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">StructProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v">CustomEffectParameter</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter.</p>
+      <div class="callout info">
+        <p class="callout-title">✔ Expected result</p>
+        <p>The tree on the left now shows <code>CustomEffectParameters (6)</code> with <code>4 (0)</code> and <code>5 (0)</code> — structs created but empty. After indexes 4 and 5, <strong>repeat the same operation</strong> to create indexes 6 to 19: on each new <code class="mono">*</code> row, type the index number as Name, then:</p>
+      </div>
+      <p>After indexes 4 and 5, <strong>repeat the same operation</strong> to create indexes 6 to 19: on each new <code class="mono">*</code> row, type the index number as Name, then:</p>
+      <table>
+        <thead>
+          <tr><th>Index created</th><th>Name</th><th>Type</th><th>Variant</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="mono">6</td><td class="mono">6</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">7</td><td class="mono">7</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">8</td><td class="mono">8</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">9</td><td class="mono">9</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">10</td><td class="mono">10</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">11</td><td class="mono">11</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">12</td><td class="mono">12</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">13</td><td class="mono">13</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">14</td><td class="mono">14</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">15</td><td class="mono">15</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">16</td><td class="mono">16</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">17</td><td class="mono">17</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">18</td><td class="mono">18</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+          <tr><td class="mono">19</td><td class="mono">19</td><td class="mono">StructProperty</td><td class="mono">CustomEffectParameter</td></tr>
+        </tbody>
+      </table>
+      <div class="callout info">
+        <p class="callout-title">✔ Expected result</p>
+        <p>The tree must finally show <code>CustomEffectParameters (20)</code> — the 16 created structs (indexes 4 to 19) are empty, each marked <code>(0)</code>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">7</span> Filling in the child fields</h3>
+
+      <h3 style="font-size:1rem">A. Fill in index 4 (Mortals / Untouched)</h3>
+      <ol>
+        <li>Select <code class="mono">4 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-21</span><span style="font-size:.8rem;color:var(--muted)">(points directly to the Untouched class created in the Import Data)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty (UAssetGUI automatically resolves the name GE_DamageAgainstUntouchedMultiplier_C)</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter.</p>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.409</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">4 (2)</code>.</p>
+
+      <h3 style="font-size:1rem">B. Fill in index 5 (Animals)</h3>
+      <ol>
+        <li>Select <code class="mono">5 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-23</span><span style="font-size:.8rem;color:var(--muted)">(points to the Animals class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.409</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">5 (2)</code>.</p>
+
+      <h3 style="font-size:1rem">C. Fill in index 6 (Lifesteal)</h3>
+      <ol>
+        <li>Select <code class="mono">6 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-25</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_ItemLifestealMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">6 (2)</code>.</p>
+      <h3 style="font-size:1rem">D. Fill in index 7 (Focus ability cost)</h3>
+      <ol>
+        <li>Select <code class="mono">7 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-27</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_VampireFocusAbilityCostMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">7 (2)</code>.</p>
+      <h3 style="font-size:1rem">E. Fill in index 8 (Focus charges per hit)</h3>
+      <ol>
+        <li>Select <code class="mono">8 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-29</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_FocusChargesOnHitRegenMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.455</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">8 (2)</code>.</p>
+      <h3 style="font-size:1rem">F. Fill in index 9 (Attack stamina cost)</h3>
+      <ol>
+        <li>Select <code class="mono">9 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-31</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_AttackStaminaCostMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">9 (2)</code>.</p>
+      <h3 style="font-size:1rem">G. Fill in index 10 (Dodge stamina cost)</h3>
+      <ol>
+        <li>Select <code class="mono">10 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-33</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_DodgeStaminaCostMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">10 (2)</code>.</p>
+      <h3 style="font-size:1rem">H. Fill in index 11 (Block stamina cost)</h3>
+      <ol>
+        <li>Select <code class="mono">11 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-35</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_OmniblockStaminaCostMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">11 (2)</code>.</p>
+      <h3 style="font-size:1rem">I. Fill in index 12 (Maximum stamina)</h3>
+      <ol>
+        <li>Select <code class="mono">12 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-37</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_StaminaAmountMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">12 (2)</code>.</p>
+      <h3 style="font-size:1rem">J. Fill in index 13 (Parry window)</h3>
+      <ol>
+        <li>Select <code class="mono">13 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-39</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_ParryWindowMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">13 (2)</code>.</p>
+      <h3 style="font-size:1rem">K. Fill in index 14 (Stamina restored on parry)</h3>
+      <ol>
+        <li>Select <code class="mono">14 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-41</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_ParryStaminaRestoreMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.455</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">14 (2)</code>.</p>
+      <h3 style="font-size:1rem">L. Fill in index 15 (Focus charges on parry)</h3>
+      <ol>
+        <li>Select <code class="mono">15 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-43</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_FocusChargesOnParryRegenMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.455</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">15 (2)</code>.</p>
+      <h3 style="font-size:1rem">M. Fill in index 16 (Spell cost)</h3>
+      <ol>
+        <li>Select <code class="mono">16 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-45</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_MagicCostMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">16 (2)</code>.</p>
+      <h3 style="font-size:1rem">N. Fill in index 17 (Magic damage)</h3>
+      <ol>
+        <li>Select <code class="mono">17 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-47</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_MagicDamageMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">17 (2)</code>.</p>
+      <h3 style="font-size:1rem">O. Fill in index 18 (Magic resistance)</h3>
+      <ol>
+        <li>Select <code class="mono">18 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-49</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_MagicResistanceMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">18 (2)</code>.</p>
+      <h3 style="font-size:1rem">P. Fill in index 19 (Spell cooldown)</h3>
+      <ol>
+        <li>Select <code class="mono">19 (0)</code> in the left tree.</li>
+        <li>On the <code class="mono">*</code> row (1st property — Effect):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Effect</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">ObjectProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v acc">-51</span><span style="font-size:.8rem;color:var(--muted)">(points to the GE_SpellCooldownMultiplier_C class)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v" style="color:var(--muted)">Leave empty. Confirm with Enter.</span></div>
+      <ol start="3">
+        <li>On the <code class="mono">*</code> row (2nd property — Value):</li>
+      </ol>
+      <div class="fieldrow"><span class="k">Name</span><span class="v">Value</span></div>
+      <div class="fieldrow"><span class="k">Type</span><span class="v">FloatProperty</span></div>
+      <div class="fieldrow"><span class="k">Variant</span><span class="v" style="color:var(--muted)">(leave empty)</span></div>
+      <div class="fieldrow"><span class="k">Value</span><span class="v acc">-0.227</span></div>
+      <p style="font-size:.85rem;color:var(--muted)">→ Confirm with Enter. The node becomes <code class="mono">19 (2)</code>.</p>
+      <div class="callout info">
+        <p class="callout-title">✔ Expected result</p>
+        <p>At the end, every node from 4 to 19 shows <code class="mono">(2)</code> children, and the tree displays <code class="mono">CustomEffectParameters (20)</code>.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <h3><span class="stepnum">8</span> Saving and integrity check</h3>
+      <ol>
+        <li>Do <strong>File &gt; Save</strong> (Ctrl+S).</li>
+        <li><strong>Close UAssetGUI completely.</strong></li>
+        <li><strong>Reopen the file.</strong></li>
+        <li>Check that:</li>
+      </ol>
+      <ul class="checklist">
+        <li><code class="inline">CustomEffectParameters (20)</code> is properly preserved.</li>
+        <li>All nodes from 4 to 19 correctly show <code class="mono">(2)</code> children.</li>
+        <li>The class names (e.g. <code class="mono">GE_DamageAgainstUntouchedMultiplier_C</code>, <code class="mono">GE_ItemLifestealMultiplier_C</code>, <code class="mono">GE_MagicCostMultiplier_C</code>) clearly display in green/blue next to their <code class="inline">ObjectProperty</code>.</li>
+      </ul>
+      <div class="callout tip">
+        <p class="callout-title">💡 Why close and reopen?</p>
+        <p>Reopening forces UAssetGUI to re-read the file as it was written to disk. If a write was corrupted (missing name, orphaned index), that is when it shows up — well before a potential in-game crash.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 5 ============ -->
+  <section class="section" id="s5-en">
+    <h2><span class="num">5</span> Compiling with retoc (Zen format)</h2>
+    <div class="card">
+    <p>retoc works in both directions: <code class="inline">to-legacy</code> to extract the asset from the game (section 3), <code class="inline">to-zen</code> to repack your modified folder into the game's IoStore / Zen format. Open a command prompt (<code class="inline">cmd.exe</code>) in the folder containing <code class="inline">retoc.exe</code>. Run the command on <strong>one single continuous line</strong>:</p>
+    <pre><code class="cmd">.\retoc.exe to-zen --version UE5_5 "D:\Downloads\dossier_mod_legacy" "Sword_Of_SaintM_OP_P.utoc"</code></pre>
+    <div class="callout warn">
+      <p class="callout-title">⚠️ Note</p>
+      <p>Under <code>cmd.exe</code>, do not use PowerShell continuation characters such as backticks <code>`</code>, or you will get "command not found" errors.</p>
+    </div>
+    <h3>Checking the output files</h3>
+    <p><code class="inline">retoc</code> generates three files in the folder:</p>
+    <ul class="checklist">
+      <li><code class="mono">Sword_Of_SaintM_OP_P.utoc</code></li>
+      <li><code class="mono">Sword_Of_SaintM_OP_P.ucas</code></li>
+      <li><code class="mono">Sword_Of_SaintM_OP_P.pak</code></li>
+    </ul>
+    <p>Verify that all three files are <strong>larger than 0 KB</strong>.</p>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 6 ============ -->
+  <section class="section" id="s6-en">
+    <h2><span class="num">6</span> Installation &amp; testing procedure</h2>
+    <div class="card">
+    <ol>
+      <li>Copy the 3 generated files into the game's mods directory:</li>
+    </ol>
+    <pre><code>...\The Blood of Dawnwalker\Dawnwalker\Content\Paks\~mods\</code></pre>
+    <ol start="2">
+      <li><strong>Important</strong>: delete or move old versions of the mod to avoid any loading-priority conflict with the IoStore container.</li>
+      <li>Launch the game and test in this order:</li>
+    </ol>
+    <ul class="checklist">
+      <li>No crash when loading the menu / the save file.</li>
+      <li>Open the inventory and equip the weapon <em>(if the binary reference was wrong, the game would crash when equipping)</em>.</li>
+      <li>Check damage: hit a human (+90 % applies) then an animal (+90 % applies).</li>
+    </ul>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 7 (EN) ============ -->
+  <section class="section" id="s7-en">
+    <h2><span class="num">7</span> Appendix — GE_ effects catalogue</h2>
+    <div class="card">
+    <p>Catalogue of the <code class="inline">GE_...</code> effects available in <code class="inline">/Game/_Dawnwalker/Stats/CustomItemModifiers/</code>, collected with FModel on game version 1.2. To add one of these effects to a weapon, follow <a href="#s4-en">section 4</a>: two imports per effect (the parent Package, then the <code class="inline">..._C</code> class), then one entry in <code class="inline">CustomEffectParameters</code>. Worked examples (Variant, Value) for most of these effects: the dedicated <a href="continuation.html">Table continuation</a> page.</p>
+    <table>
+      <thead>
+        <tr><th>Effect (class)</th><th>Category</th><th>Likely effect</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="mono">GE_AttackStaminaCostMultiplier_C</td><td>Stamina</td><td>Stamina cost of each attack</td></tr>
+        <tr><td class="mono">GE_BloodAmountPerSegmentMultiplier_C</td><td>Blood</td><td>Blood amount per gauge segment</td></tr>
+        <tr><td class="mono">GE_BloodDrinkingRestorationMultiplier_C</td><td>Blood</td><td>Restoration from drinking blood</td></tr>
+        <tr><td class="mono">GE_BloodPercentRegenPerSecond_C</td><td>Blood</td><td>Blood regeneration per second (%)</td></tr>
+        <tr><td class="mono">GE_ClawsCriticalHitChanceMultiplier_C</td><td>Claws</td><td>Claws critical hit chance</td></tr>
+        <tr><td class="mono">GE_ClawsCriticalHitDamageMultiplier_C</td><td>Claws</td><td>Claws critical hit damage</td></tr>
+        <tr><td class="mono">GE_ClawsDamageMultiplier_C</td><td>Claws</td><td>Claws damage</td></tr>
+        <tr><td class="mono">GE_DamageAgainstAnimalsMultiplier_C</td><td>Damage</td><td>Damage against animals</td></tr>
+        <tr><td class="mono">GE_DamageAgainstCorruptedMultiplier_C</td><td>Damage</td><td>Damage against the Corrupted (Supernatural)</td></tr>
+        <tr><td class="mono">GE_DamageAgainstUntouchedMultiplier_C</td><td>Damage</td><td>Damage against humans (Untouched)</td></tr>
+        <tr><td class="mono">GE_DodgeStaminaCostMultiplier_C</td><td>Stamina</td><td>Stamina cost of dodging</td></tr>
+        <tr><td class="mono">GE_FocusChargesActiveRegenMultiplier_C</td><td>Focus</td><td>Active regeneration of focus charges</td></tr>
+        <tr><td class="mono">GE_FocusChargesOnBlockRegenMultiplier_C</td><td>Focus</td><td>Focus charges regenerated when blocking</td></tr>
+        <tr><td class="mono">GE_FocusChargesOnHitRegenMultiplier_C</td><td>Focus</td><td>Focus charges regenerated on each hit</td></tr>
+        <tr><td class="mono">GE_FocusChargesOnParryRegenMultiplier_C</td><td>Focus / Parry</td><td>Focus charges regenerated on parry</td></tr>
+        <tr><td class="mono">GE_FocusChargesPassiveRegenMultiplier_C</td><td>Focus</td><td>Passive regeneration of focus charges</td></tr>
+        <tr><td class="mono">GE_HealthAmountMultiplier_C</td><td>Health</td><td>Maximum health</td></tr>
+        <tr><td class="mono">GE_HealthRegen_C</td><td>Health</td><td>Health regeneration</td></tr>
+        <tr><td class="mono">GE_ItemLifestealMultiplier_C</td><td>Lifesteal</td><td>Item lifesteal (healing from damage dealt)</td></tr>
+        <tr><td class="mono">GE_MagicCostMultiplier_C</td><td>Magic</td><td>Spell cost</td></tr>
+        <tr><td class="mono">GE_MagicDamageMultiplier_C</td><td>Magic</td><td>Magic damage</td></tr>
+        <tr><td class="mono">GE_MagicResistanceMultiplier_C</td><td>Magic</td><td>Magic resistance</td></tr>
+        <tr><td class="mono">GE_MeleeCriticalHitChanceMultiplier_C</td><td>Damage</td><td>Melee critical hit chance</td></tr>
+        <tr><td class="mono">GE_MeleeDamageMultiplier_C</td><td>Damage</td><td>Melee damage</td></tr>
+        <tr><td class="mono">GE_OmniblockStaminaCostMultiplier_C</td><td>Stamina</td><td>Stamina cost of blocking</td></tr>
+        <tr><td class="mono">GE_ParryStaminaRestoreMultiplier_C</td><td>Parry</td><td>Stamina restored after a parry</td></tr>
+        <tr><td class="mono">GE_ParryWindowMultiplier_C</td><td>Parry</td><td>Parry window (time to land a parry)</td></tr>
+        <tr><td class="mono">GE_PhysicalDamageReductionPercentage_C</td><td>Defence</td><td>Physical damage reduction (%)</td></tr>
+        <tr><td class="mono">GE_SpellCooldownMultiplier_C</td><td>Magic</td><td>Spell cooldown</td></tr>
+        <tr><td class="mono">GE_StaminaAmountMultiplier_C</td><td>Stamina</td><td>Maximum stamina</td></tr>
+        <tr><td class="mono">GE_SwordCritDamageMultiplier_C</td><td>Damage</td><td>Sword critical hit damage</td></tr>
+        <tr><td class="mono">GE_SwordSkillCooldownMultiplier_C</td><td>Damage</td><td>Sword skill cooldown</td></tr>
+        <tr><td class="mono">GE_VampireFocusAbilityCostMultiplier_C</td><td>Focus</td><td>Focus-charge cost of vampire focus abilities</td></tr>
+        <tr><td class="mono">GE_VampireSkillCooldownMultiplier_C</td><td>Vampire</td><td>Vampire skill cooldown</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">
+      <p class="callout-title">📌 Quick recipes</p>
+      <ul>
+        <li><strong>Lifesteal</strong> → <code class="inline">GE_ItemLifestealMultiplier_C</code></li>
+        <li><strong>Lower focus-charge needs</strong> → <code class="inline">GE_VampireFocusAbilityCostMultiplier_C</code> (cost) + <code class="inline">GE_FocusChargesOnHitRegenMultiplier_C</code> / <code class="inline">GE_FocusChargesOnParryRegenMultiplier_C</code> (recovery)</li>
+        <li><strong>Stamina</strong> → <code class="inline">GE_AttackStaminaCostMultiplier_C</code>, <code class="inline">GE_DodgeStaminaCostMultiplier_C</code>, <code class="inline">GE_OmniblockStaminaCostMultiplier_C</code>, <code class="inline">GE_StaminaAmountMultiplier_C</code></li>
+        <li><strong>Magic</strong> → <code class="inline">GE_MagicCostMultiplier_C</code> (spell cost), <code class="inline">GE_SpellCooldownMultiplier_C</code> (cooldown), <code class="inline">GE_MagicDamageMultiplier_C</code> (damage), <code class="inline">GE_MagicResistanceMultiplier_C</code> (resistance)</li>
+        <li><strong>Parry help</strong> → <code class="inline">GE_ParryWindowMultiplier_C</code>, <code class="inline">GE_ParryStaminaRestoreMultiplier_C</code>, <code class="inline">GE_FocusChargesOnParryRegenMultiplier_C</code></li>
+        <li><strong>Riposte</strong> → no dedicated effect in game 1.2: riposte triggers off parries (<code class="inline">GE_ParryWindowMultiplier_C</code> makes them easier), and its damage likely scales with <code class="inline">GE_MeleeDamageMultiplier_C</code> — verify in game.</li>
+      </ul>
+    </div>
+    <div class="callout warn">
+      <p class="callout-title">⚠️ Caveats</p>
+      <p>Descriptions are inferred from the asset names: confirm them in game before publishing a mod. The <code class="inline">Value = % ÷ 220</code> scale is inferred from observed values (+50 % → 0.227, +90 % → 0.409, −80 % → −0.364): test in game for unverified effects, notably <code class="inline">GE_PhysicalDamageReductionPercentage_C</code>, whose name suggests a direct percentage. This list matches game version 1.2 and may change with updates — check FModel (search <code class="inline">GE_</code>) after every patch.</p>
+      <p><strong>Elemental damage</strong>: no elemental effect (fire, poison, bleed…) exists in <code class="inline">CustomItemModifiers</code> in game 1.2. Elemental damage likely goes through another system (DamageType) — lead to check: search <code class="inline">DT_</code> or <code class="inline">Elemental</code> in FModel.</p>
+    </div>
+    </div>
+  </section>
+
+  <footer class="site">
+    <p>Reference guide — Weapon modding · The Blood of Dawnwalker (UE 5.5, IoStore/Zen) · Bilingual FR/EN edition · v2.34</p>
+  </footer>
+</div>
+
+</main>
+
+<script>
+  var btnFr = document.getElementById('btn-fr');
+  var btnEn = document.getElementById('btn-en');
+
+  function setLang(l){
+    document.body.classList.toggle('lang-fr', l === 'fr');
+    document.body.classList.toggle('lang-en', l === 'en');
+    document.documentElement.lang = l;
+    btnFr.classList.toggle('active', l === 'fr');
+    btnEn.classList.toggle('active', l === 'en');
+    var els = document.querySelectorAll('[data-fr]');
+    for (var i = 0; i < els.length; i++){
+      els[i].textContent = (l === 'fr') ? els[i].getAttribute('data-fr') : els[i].getAttribute('data-en');
+    }
+    try { localStorage.setItem('dawnwalker-guide-lang', l); } catch(e){}
+  }
+
+  btnFr.addEventListener('click', function(){ setLang('fr'); });
+  btnEn.addEventListener('click', function(){ setLang('en'); });
+
+  var saved = 'fr';
+  try { saved = localStorage.getItem('dawnwalker-guide-lang') || 'fr'; } catch(e){}
+  setLang(saved);
+
+  document.getElementById('btn-print').addEventListener('click', function(){ window.print(); });
+
+  /* Thème jour / nuit : sépia vivant ↔ glassmorphism sombre.
+     Le choix est mémorisé comme la langue. */
+  var btnTheme = document.getElementById('btn-theme');
+  function setTheme(t){
+    document.body.classList.toggle('day', t === 'day');
+    document.body.classList.toggle('night', t === 'night');
+    btnTheme.textContent = (t === 'night') ? '☀️' : '🌙';
+    try { localStorage.setItem('dawnwalker-guide-theme', t); } catch(e){}
+  }
+  btnTheme.addEventListener('click', function(){
+    setTheme(document.body.classList.contains('night') ? 'day' : 'night');
+  });
+  var savedTheme = 'day';
+  try { savedTheme = localStorage.getItem('dawnwalker-guide-theme') || 'day'; } catch(e){}
+  setTheme(savedTheme);
+
+  /* ---- v2.5 ---- */
+
+  /* Copier en un clic : chaque bloc de commande, chaque cellule de donnée
+     (td.mono : ClassName, OuterIndex, ObjectName, valeurs…) et chaque valeur
+     de fiche (.fieldrow .v : Type, Variant, Value…) se copie dans le
+     presse-papier, avec un badge « ✓ Copié » qui s'affiche un instant. */
+  /* ---- v2.28 : repère de copie PAR LIGNE ----
+     Les marques copy-done vivent par « ligne » : la ligne (tr) d'un tableau,
+     le bloc d'effet d'une fiche (entre deux titres h3/h4), ou le bloc pre
+     lui-même. Cliquer une cellule d'une autre ligne efface les marques de la
+     ligne précédente ; re-cliquer une cellule marquée retire sa marque ; le
+     bouton flottant « ↩ Annuler » défait la dernière action (pose, retrait,
+     ou restauration de la ligne précédente effacée par erreur). */
+  var copyDoneEls = [];
+  var copyHistory = [];
+  var btnUndo = document.getElementById('btn-undo');
+  (function(){
+    var conts = document.querySelectorAll('.step, .card');
+    for (var cgS = 0; cgS < conts.length; cgS++){
+      var blk = 0;
+      var kids = conts[cgS].children;
+      for (var cgK = 0; cgK < kids.length; cgK++){
+        var ch = kids[cgK];
+        if (ch.tagName === 'H3' || ch.tagName === 'H4'){ blk++; continue; }
+        if (ch.classList.contains('fieldrow')){ ch.setAttribute('data-cg', 'c' + cgS + 'b' + blk); }
+      }
+    }
+  })();
+  function copyGroup(el){
+    if (el.tagName === 'TD') return el.closest('tr');
+    if (el.classList.contains('v')) return el.parentElement.getAttribute('data-cg') || el.parentElement;
+    return el;
+  }
+  function updateUndoBtn(){
+    if (!btnUndo) return;
+    if (copyHistory.length){ btnUndo.removeAttribute('hidden'); }
+    else { btnUndo.setAttribute('hidden', 'hidden'); }
+  }
+  function markCopyDone(el){
+    var g = copyGroup(el);
+    if (el.classList.contains('copy-done')){
+      el.classList.remove('copy-done');
+      var ki = copyDoneEls.indexOf(el);
+      if (ki !== -1) copyDoneEls.splice(ki, 1);
+      copyHistory.push({ type: 'unmark', el: el });
+    } else {
+      var cleared = [];
+      for (var ci = copyDoneEls.length - 1; ci >= 0; ci--){
+        var e2 = copyDoneEls[ci];
+        if (copyGroup(e2) !== g){
+          e2.classList.remove('copy-done');
+          cleared.push(e2);
+          copyDoneEls.splice(ci, 1);
+        }
+      }
+      if (cleared.length) copyHistory.push({ type: 'clear', els: cleared });
+      el.classList.add('copy-done');
+      copyDoneEls.push(el);
+      copyHistory.push({ type: 'mark', el: el });
+    }
+    if (copyHistory.length > 60) copyHistory.shift();
+    updateUndoBtn();
+  }
+  if (btnUndo){
+    btnUndo.addEventListener('click', function(){
+      var a = copyHistory.pop();
+      if (!a){ updateUndoBtn(); return; }
+      if (a.type === 'mark'){
+        a.el.classList.remove('copy-done');
+        var mi = copyDoneEls.indexOf(a.el);
+        if (mi !== -1) copyDoneEls.splice(mi, 1);
+      } else if (a.type === 'unmark'){
+        a.el.classList.add('copy-done');
+        copyDoneEls.push(a.el);
+      } else if (a.type === 'clear'){
+        for (var ri = 0; ri < a.els.length; ri++){
+          a.els[ri].classList.add('copy-done');
+          copyDoneEls.push(a.els[ri]);
+        }
+      }
+      updateUndoBtn();
+    });
+  }
+  var pres = document.querySelectorAll('pre, td.mono, .fieldrow .v');
+  for (var pi = 0; pi < pres.length; pi++){
+    pres[pi].addEventListener('click', function(){
+      var el = this;
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(el.innerText).then(function(){
+          el.classList.add('copied');
+          setTimeout(function(){ el.classList.remove('copied'); }, 1400);
+          markCopyDone(el);
+        }).catch(function(){});
+      }
+    });
+  }
+
+  /* ---- v2.27 : cartes et étapes repliables ----
+     Chaque .card / .step reçoit un bouton « Déplier / Replier », replié par
+     défaut. L'état est mémorisé dans le navigateur (localStorage) ; le bouton
+     « Tout déplier » de la barre bascule l'ensemble ; l'impression (Ctrl+P ou
+     bouton) affiche toujours le guide complet via beforeprint/afterprint. */
+  var FOLD_KEY = 'dawnwalker-guide-fold';
+  var foldOpen = {};
+  try { foldOpen = JSON.parse(localStorage.getItem(FOLD_KEY) || '{}'); } catch(e){ foldOpen = {}; }
+  var foldBlocks = [].slice.call(document.querySelectorAll('.card, .step'));
+  var btnFold = document.getElementById('btn-fold');
+
+  function refreshFoldBtn(){
+    if (!btnFold) return;
+    var allOpen = foldBlocks.every(function(b){ return !b.classList.contains('collapsed'); });
+    btnFold.setAttribute('data-fr', allOpen ? 'Tout replier' : 'Tout déplier');
+    btnFold.setAttribute('data-en', allOpen ? 'Collapse all' : 'Expand all');
+    btnFold.textContent = document.body.classList.contains('lang-fr') ? btnFold.getAttribute('data-fr') : btnFold.getAttribute('data-en');
+  }
+  function applyFold(b, btn, id, open, save){
+    b.classList.toggle('collapsed', !open);
+    if (btn){
+      var fr = document.body.classList.contains('lang-fr');
+      btn.setAttribute('data-fr', open ? '▾ Replier' : '▸ Déplier');
+      btn.setAttribute('data-en', open ? '▾ Collapse' : '▸ Expand');
+      btn.textContent = fr ? btn.getAttribute('data-fr') : btn.getAttribute('data-en');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if (save){
+      foldOpen[id] = open;
+      try { localStorage.setItem(FOLD_KEY, JSON.stringify(foldOpen)); } catch(e){}
+      refreshFoldBtn();
+    }
+  }
+  for (var fbi = 0; fbi < foldBlocks.length; fbi++){
+    (function(b, id){
+      var btn = document.createElement('button');
+      btn.className = 'card-toggle'; btn.type = 'button';
+      if (b.classList.contains('step')){
+        var h = b.querySelector('h3');
+        if (h){ h.appendChild(btn); } else { b.insertBefore(btn, b.firstChild); }
+      } else {
+        b.insertBefore(btn, b.firstChild);
+      }
+      applyFold(b, btn, id, foldOpen[id] === true, false);
+      btn.addEventListener('click', function(){ applyFold(b, btn, id, b.classList.contains('collapsed'), true); });
+    })(foldBlocks[fbi], 'b' + fbi);
+  }
+  if (btnFold){
+    btnFold.addEventListener('click', function(){
+      var open = !foldBlocks.every(function(b){ return !b.classList.contains('collapsed'); });
+      for (var fj = 0; fj < foldBlocks.length; fj++){
+        applyFold(foldBlocks[fj], null, 'b' + fj, open, false);
+        foldOpen['b' + fj] = open;
+      }
+      try { localStorage.setItem(FOLD_KEY, JSON.stringify(foldOpen)); } catch(e){}
+      refreshFoldBtn();
+    });
+    refreshFoldBtn();
+  }
+  var foldPrintBackup = null;
+  window.addEventListener('beforeprint', function(){
+    foldPrintBackup = foldBlocks.map(function(b){ return !b.classList.contains('collapsed'); });
+    for (var pk = 0; pk < foldBlocks.length; pk++) foldBlocks[pk].classList.remove('collapsed');
+  });
+  window.addEventListener('afterprint', function(){
+    if (!foldPrintBackup) return;
+    for (var pr = 0; pr < foldBlocks.length; pr++) foldBlocks[pr].classList.toggle('collapsed', !foldPrintBackup[pr]);
+    foldPrintBackup = null;
+  });
+
+  /* Sommaire vivant : la section dont le titre vient de passer sous la barre
+     haute devient la section « active » dans le sommaire (les sections de la
+     langue masquée sont ignorées grâce au test offsetParent). */
+  var tocLinks = document.querySelectorAll('.toc a');
+  var secNodes = document.querySelectorAll('section.section[id]');
+  function updateToc(){
+    var current = null;
+    for (var si = 0; si < secNodes.length; si++){
+      var s = secNodes[si];
+      if (s.offsetParent === null) continue;
+      if (s.getBoundingClientRect().top <= 160) current = s.id;
+    }
+    for (var ti = 0; ti < tocLinks.length; ti++){
+      tocLinks[ti].classList.toggle('active', tocLinks[ti].getAttribute('href') === '#' + current);
+    }
+  }
+  window.addEventListener('scroll', updateToc, {passive:true});
+  window.addEventListener('load', updateToc);
+  updateToc();
+
+  /* Zoom plein écran des schémas : au clic sur une figure « zoomable »,
+     son SVG est déplacé dans une superposition sombre, affiché en grand
+     et parcourable au doigt. Un clic n'importe où, le bouton ✕ ou la
+     touche Échap referme et remet le schéma à sa place d'origine. */
+  var lbOverlay = document.createElement('div');
+  lbOverlay.id = 'lightbox';
+  lbOverlay.setAttribute('role', 'dialog');
+  lbOverlay.setAttribute('aria-modal', 'true');
+  lbOverlay.innerHTML = '<button class="lb-close" aria-label="Fermer">✕</button>' +
+                        '<div class="lb-scroll"><figure></figure></div>';
+  document.body.appendChild(lbOverlay);
+  var lbHolder = lbOverlay.querySelector('figure');
+  var lbParent = null, lbNext = null;
+  function lbClose(){
+    var svg = lbHolder.querySelector('svg');
+    if (svg && lbParent){ lbParent.insertBefore(svg, lbNext); }
+    lbOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  lbOverlay.addEventListener('click', function(e){
+    if (e.target === lbOverlay || e.target.classList.contains('lb-scroll') || e.target.classList.contains('lb-close')) lbClose();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') lbClose(); });
+  var zoomFigs = document.querySelectorAll('figure.zoomable');
+  for (var zi = 0; zi < zoomFigs.length; zi++){
+    (function(fig){
+      fig.addEventListener('click', function(){
+        var svg = fig.querySelector('svg');
+        if (!svg) return;
+        lbParent = svg.parentNode; lbNext = svg.nextSibling;
+        lbHolder.appendChild(svg);
+        lbOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    })(zoomFigs[zi]);
+  }
+</script>
+
+<button class="btn" id="btn-undo" data-fr="↩ Annuler la copie" data-en="↩ Undo copy" hidden>↩ Annuler la copie</button>
+</body>
+</html>
